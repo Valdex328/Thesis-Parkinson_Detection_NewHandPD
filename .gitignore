@@ -1,0 +1,90 @@
+# =============================================================
+#  .gitignore — Parkinson Detection / NewHandPD
+# =============================================================
+
+# ── Entorno virtual ──────────────────────────────────────────
+.venv/
+env/
+venv/
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Claude (IDE local) ───────────────────────────────────────
+.claude/
+
+# ── Editor ───────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── Dataset raw (NewHandPD) — descargar por separado ─────────
+Circle/
+Meander/
+Spiral/
+TempSignals/
+AllCompressed/
+Output/
+Output_Fixed/
+
+# ── Datos procesados (generados por preprocesamiento_tesis.ipynb) ──
+tesis_gray_single/
+tesis_gray_dual_rgb/
+tesis_features/
+
+# ── Vectores multimodales (generados por concatenacion_vectores_multimodales.ipynb) ──
+vectores_multimodales/
+
+# ── Resultados generados por los notebooks ───────────────────
+resultados_objetivo3/
+unet_outputs/
+
+# ── Experimentos previos / miscelánea ────────────────────────
+PATRONES/
+
+# ── Archivos temporales de trabajo ───────────────────────────
+prompts.txt
+log_training.txt
+nb_unet_dump.txt
+_nb_dump.txt
+find_cells.py
+inspect_load.py
+modify_clf_nb.py
+modify_clf_nb2.py
+modify_preproc_nb.py
+modify_sobel_hist.py
+
+# ── Archivos de sistema ───────────────────────────────────────
+.DS_Store
+Thumbs.db
+**/__MACOSX/
+
+# ── Archivos binarios grandes (modelos, imágenes NPZ, features) ──
+*.pt
+*.pth
+*.keras
+*.npz
+*.h5
+
+# Vectores de características grandes
+hog_*_features.csv
+hog_*_features.parquet
+sift_bovw_*.csv
+orb_bovw_*.csv
+sobel_hist_*.csv
+
+#Archivos .md de los Notebooks
+analisis_comparativo_segmentacion.md
+analisis_comparativo_unet.md
+extraccion_caracteristicas_clinicas.md
+preprocesamiento_tesis.md
+unet_efficientnet_colab.md
+unet_resnet_colab.md
+clasificadores_pruebas.md
