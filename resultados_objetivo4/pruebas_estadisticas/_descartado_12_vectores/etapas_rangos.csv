@@ -1,0 +1,52 @@
+etapa,entidad,rango_prom_principal,rango_prom_robustez
+Descriptores,HOG 16x16,3.4791666666666665,2.0
+Descriptores,SIFT-BoVW + Sobel-Hist Global,3.8541666666666665,2.0
+Descriptores,HOG 8x8,5.604166666666667,4.25
+Descriptores,HOG 4x4,6.645833333333333,5.875
+Descriptores,ORB-BoVW + Sobel-Hist Global,8.104166666666666,7.375
+Descriptores,Sobel-Hist 4x4,8.145833333333334,6.625
+Descriptores,SIFT-BoVW,8.604166666666666,7.25
+Descriptores,ORB-BoVW,9.645833333333334,8.75
+Descriptores,ORB-BoVW + HOG 8x8,10.333333333333334,10.25
+Descriptores,ORB-BoVW + HOG 16x16,10.5625,10.0
+Descriptores,SIFT-BoVW + HOG 16x16,10.958333333333334,10.125
+Descriptores,ORB-BoVW + HOG 4x4,11.375,11.0
+Descriptores,SIFT-BoVW + Sobel-Hist 4x4,11.4375,11.25
+Descriptores,Sobel-Hist Global,11.458333333333334,11.0
+Descriptores,HOG 16x16 + Sobel-Hist Global,13.895833333333334,14.375
+Descriptores,ORB-BoVW + Sobel-Hist 4x4,15.0625,15.875
+Descriptores,SIFT-BoVW + HOG 8x8,15.270833333333334,16.25
+Descriptores,SIFT-BoVW + HOG 4x4,16.854166666666668,18.25
+Descriptores,HOG 8x8 + Sobel-Hist Global,17.0625,18.5
+Descriptores,HOG 16x16 + Sobel-Hist 4x4,18.083333333333332,19.375
+Descriptores,HOG 4x4 + Sobel-Hist Global,18.833333333333332,21.125
+Descriptores,HOG 8x8 + Sobel-Hist 4x4,20.354166666666668,22.25
+Descriptores,HOG 4x4 + Sobel-Hist 4x4,20.375,22.25
+U-Net,EfficientNet + HSV,1.1666666666666667,1.0
+U-Net,ResNet + HSV,2.25,2.25
+U-Net,EfficientNet + Otsu,2.6666666666666665,2.75
+U-Net,ResNet + Otsu,3.9166666666666665,4.0
+Vectores sin fine tuning,vector_descseg-otsu_hsv_efficientnet_HOG16x16,3.1041666666666665,2.25
+Vectores sin fine tuning,vector_descseg-otsu_hsv_resnet_HOG16x16,3.9166666666666665,3.0
+Vectores sin fine tuning,vector_descseg-otsu_hsv_efficientnet_HOG8x8,4.8125,4.75
+Vectores sin fine tuning,vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,4.9375,4.5
+Vectores sin fine tuning,vector_descseg-otsu_hsv_resnet_HOG8x8,5.395833333333333,5.125
+Vectores sin fine tuning,vector_descseg-otsu_otsu_resnet_SIFT_Sobel,5.895833333333333,5.875
+Vectores sin fine tuning,vector_descseg-otsu_hsv_resnet_SIFT_Sobel,6.3125,6.5
+Vectores sin fine tuning,vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel,7.666666666666667,8.0
+Vectores sin fine tuning,vector_descseg-otsu_otsu_resnet_HOG16x16,7.895833333333333,8.375
+Vectores sin fine tuning,vector_descseg-otsu_otsu_resnet_HOG8x8,9.083333333333334,9.875
+Vectores sin fine tuning,vector_descseg-otsu_otsu_efficientnet_HOG16x16,9.291666666666666,9.75
+Vectores sin fine tuning,vector_descseg-otsu_otsu_efficientnet_HOG8x8,9.6875,10.0
+Vectores con fine tuning,vector_descseg-otsu_hsv_efficientnet_HOG16x16,3.4791666666666665,2.5
+Vectores con fine tuning,vector_descseg-otsu_hsv_efficientnet_HOG8x8,3.4791666666666665,2.5
+Vectores con fine tuning,vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,4.479166666666667,3.25
+Vectores con fine tuning,vector_descseg-otsu_hsv_resnet_HOG8x8,5.125,4.75
+Vectores con fine tuning,vector_descseg-otsu_hsv_resnet_HOG16x16,5.395833333333333,5.75
+Vectores con fine tuning,vector_descseg-otsu_otsu_resnet_SIFT_Sobel,6.083333333333333,5.5
+Vectores con fine tuning,vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel,6.916666666666667,7.25
+Vectores con fine tuning,vector_descseg-otsu_hsv_resnet_SIFT_Sobel,7.270833333333333,7.625
+Vectores con fine tuning,vector_descseg-otsu_otsu_efficientnet_HOG16x16,8.604166666666666,8.875
+Vectores con fine tuning,vector_descseg-otsu_otsu_efficientnet_HOG8x8,8.6875,9.0
+Vectores con fine tuning,vector_descseg-otsu_otsu_resnet_HOG16x16,8.958333333333334,10.0
+Vectores con fine tuning,vector_descseg-otsu_otsu_resnet_HOG8x8,9.520833333333334,11.0

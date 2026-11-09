@@ -1,0 +1,13 @@
+etapa,analisis,N_bloques,k,chi2_Friedman,F_Iman_Davenport,p_Iman_Davenport,p_exacto,p,p_metodo,W_Kendall,significativo,mejor,rango_prom_mejor
+Descriptores,principal: bloques = clasificador x metrica,24,3,6.083333333333314,3.337972166998,0.044294166881192684,,0.044294166881192684,Iman-Davenport,0.12673611111111072,True,HOG 16x16,1.6666666666666667
+Descriptores,"robustez: bloques = clasificador, rank compuesto",4,3,2.0,1.0,0.42187500000000006,0.4305555555555556,0.4305555555555556,exacto,0.25,False,HOG 16x16,1.5
+U-Net,principal: bloques = clasificador x metrica,24,4,55.80000000000001,79.2222222222223,2.6469947746924094e-22,,2.6469947746924094e-22,Iman-Davenport,0.7750000000000001,True,EfficientNet + HSV,1.1666666666666667
+U-Net,"robustez: bloques = clasificador, rank compuesto",4,4,11.099999999999994,36.999999999999744,2.171681000039408e-05,0.0009403935185185185,0.0009403935185185185,exacto,0.9249999999999995,True,EfficientNet + HSV,1.0
+Vectores sin fine tuning,principal: bloques = clasificador x metrica,24,3,4.876404494382002,2.6008337675872726,0.08509336669123715,,0.08509336669123715,Iman-Davenport,0.10159176029962504,False,EfficientNet + HSV + HOG 16x16,1.6458333333333333
+Vectores sin fine tuning,"robustez: bloques = clasificador, rank compuesto",4,3,3.5,2.3333333333333335,0.17797851562500003,0.27314814814814814,0.27314814814814814,exacto,0.4375,False,EfficientNet + HSV + HOG 16x16,1.25
+Vectores con fine tuning,principal: bloques = clasificador x metrica,24,3,1.7954545454545248,0.8937530742744606,0.41610189136343295,,0.41610189136343295,Iman-Davenport,0.0374053030303026,False,EfficientNet + HSV + HOG 8x8,1.7916666666666667
+Vectores con fine tuning,"robustez: bloques = clasificador, rank compuesto",4,3,0.5,0.2,0.823974609375,0.9305555555555556,0.9305555555555556,exacto,0.0625,False,EfficientNet + HSV + HOG 8x8,1.75
+Clasificadores sin fine tuning,principal: bloques = vector x metrica,18,4,26.207865168539342,16.030927835051568,1.809106844141398e-07,,1.809106844141398e-07,Iman-Davenport,0.48533083645443226,True,LDA,1.6388888888888888
+Clasificadores sin fine tuning,"robustez: bloques = vector, rank compuesto",3,4,7.400000000000006,9.25000000000004,0.011439899266339067,0.03298611111111111,0.03298611111111111,exacto,0.8222222222222229,True,LDA,1.3333333333333333
+Clasificadores con fine tuning,principal: bloques = vector x metrica,18,4,17.89887640449437,8.428571428571422,0.00011985958469903594,,0.00011985958469903594,Iman-Davenport,0.3314606741573031,True,LDA,1.6388888888888888
+Clasificadores con fine tuning,"robustez: bloques = vector, rank compuesto",3,4,9.0,inf,0.0,0.001736111111111111,0.001736111111111111,exacto,1.0,True,LDA,1.0

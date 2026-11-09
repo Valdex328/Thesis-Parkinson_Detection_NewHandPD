@@ -1,0 +1,5 @@
+Analisis DESCARTADO (no se usa en el documento).
+Aplicaba las pruebas a los 23 descriptores y a los 12 vectores multimodales, cuyos resultados por clasificador
+no estan en las tablas del documento. Se reemplazo por pruebas solo sobre los candidatos finalistas que si
+aparecen en las tablas de metricas (ver pruebas_estadisticas_objetivo4.ipynb, raiz del repositorio).
+Para reproducirlo, copie el notebook de esta carpeta a la raiz del repositorio y ejecutelo.

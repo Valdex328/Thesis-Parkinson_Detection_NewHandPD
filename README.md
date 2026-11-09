@@ -10,7 +10,7 @@ El sistema implementa un pipeline multimodal que combina:
 
 1. **Preprocesamiento** de imágenes con CLAHE, redimensionamiento, segmentación (Otsu / HSV) y data augmentation.
 2. **Descriptores clásicos** — HOG (4×4, 8×8, 16×16), SIFT-BoVW, ORB-BoVW, Sobel-Hist — evaluados con shallow learning para seleccionar los más discriminantes.
-3. **U-Net como extractor de características** — con backbone EfficientNet-B1 y ResNet-18 (timm), entrenada con PyTorch en Google Colab. El bottleneck sirve como vector de características profundas.
+3. **U-Net como extractor de características** — con backbone EfficientNet-B1 y ResNet-18 (torchvision), entrenada con PyTorch en Google Colab. El bottleneck sirve como vector de características profundas.
 4. **Características clínicas** — edad, género y mano dominante extraídas de las etiquetas del dataset.
 5. **Vector multimodal** — fusión de los mejores descriptores, el bottleneck de la U-Net y las características clínicas.
 6. **Clasificadores de shallow learning** — RF, LDA, QDA y XGBoost con validación cruzada GroupKFold (K=5), rank-sum para selección, y fine-tuning.
@@ -59,7 +59,7 @@ El sistema implementa un pipeline multimodal que combina:
 pip install -r requirements.txt
 ```
 
-Los notebooks de Colab (`unet_efficientnet_colab.ipynb`, `unet_resnet_colab.ipynb`) instalan automáticamente `timm` y `gdown` al ejecutarse en Google Colab.
+Los notebooks de Colab (`unet_efficientnet_colab.ipynb`, `unet_resnet_colab.ipynb`) usan PyTorch y torchvision (ya preinstalados en Colab) e instalan `gdown` si no está disponible, al ejecutarse en Google Colab.
 
 ---
 

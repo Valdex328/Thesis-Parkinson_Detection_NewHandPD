@@ -31,6 +31,6 @@ jupyter_client==8.8.0
 jupyter_core==5.9.1
 
 # Para los notebooks de Colab (unet_efficientnet_colab, unet_resnet_colab):
-# gdown y timm se instalan automáticamente dentro de los notebooks al ejecutarlos en Colab.
+# gdown se instala automáticamente dentro de los notebooks al ejecutarlos en Colab.
 # Si los corres localmente, instala:
-#   pip install timm gdown
+#   pip install gdown
