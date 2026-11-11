@@ -1,0 +1,9 @@
+Configuracion,Clasificador,rango_suma_F1,rango_suma_MCC,rank_sum,n_rangos,rank_sum_avg,posicion
+sin_tuning,LDA,18.0,21.0,39.0,24,1.625,1
+sin_tuning,QDA,23.5,19.5,43.0,24,1.7916666666666667,2
+sin_tuning,RF,30.5,31.5,62.0,24,2.5833333333333335,3
+sin_tuning,XGB,48.0,48.0,96.0,24,4.0,4
+con_tuning,QDA,20.5,19.0,39.5,24,1.6458333333333333,1
+con_tuning,LDA,20.5,22.0,42.5,24,1.7708333333333333,2
+con_tuning,RF,31.0,31.0,62.0,24,2.5833333333333335,3
+con_tuning,XGB,48.0,48.0,96.0,24,4.0,4

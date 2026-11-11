@@ -1,0 +1,13 @@
+comparacion,metrica,n_filas,dif_max,dif_media,n_dif_mayor_0.005
+sin_tuning/originales vs cv_resultados_completos.csv,AUC-ROC,48,0.002187500000000009,0.00024348958333337417,0
+sin_tuning/originales vs cv_resultados_completos.csv,Balanced Accuracy,48,0.0025000000000000577,0.00015625000000004988,0
+sin_tuning/originales vs cv_resultados_completos.csv,F1,48,0.003044140030441289,0.0001589930246114086,0
+sin_tuning/originales vs cv_resultados_completos.csv,Sensibilidad,48,0.0050000000000000044,0.00010416666666667601,1
+sin_tuning/originales vs cv_resultados_completos.csv,Especificidad,48,0.0050000000000001155,0.00020833333333335896,1
+sin_tuning/originales vs cv_resultados_completos.csv,MCC,48,0.004744935727277411,0.00028656127601124165,0
+con_tuning/todas vs fine_tuning_resultados.csv,AUC-ROC,48,0.0011039514462810596,9.218696194907931e-05,0
+con_tuning/todas vs fine_tuning_resultados.csv,Balanced Accuracy,48,0.0011931818181817322,4.616477272729782e-05,0
+con_tuning/todas vs fine_tuning_resultados.csv,F1,48,0.0009433689413118618,3.941922763881176e-05,0
+con_tuning/todas vs fine_tuning_resultados.csv,Sensibilidad,48,0.004772727272727262,0.00026751893939398985,0
+con_tuning/todas vs fine_tuning_resultados.csv,Especificidad,48,0.006022727272727346,0.0003267045454545883,1
+con_tuning/todas vs fine_tuning_resultados.csv,MCC,48,0.002788328651006311,0.00010580518877848176,0

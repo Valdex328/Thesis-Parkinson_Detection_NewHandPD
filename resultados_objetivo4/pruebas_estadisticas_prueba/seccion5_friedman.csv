@@ -1,0 +1,4 @@
+fuente,entidad,Configuracion,Validacion,N_bloques,k,chi2_Friedman,p_chi2,F_Iman_Davenport,p_Iman_Davenport,p,p_metodo,W_Kendall,significativo,primero,primero_etiqueta,rango_prom_primero,empate_en_primero
+cv_descriptores.csv,Descriptores,no aplica,CV 5 folds,8,23,145.44655875447918,3.442177118980636e-20,33.322790159704624,1.702252296868149e-47,1.702252296868149e-47,Iman-Davenport,0.8264009020140862,True,HOG 16x16,HOG 16x16,1.875,False
+eval_desc_otsu.txt,Descriptores,no aplica,CV 5 folds,8,23,145.55801309773878,3.280248378808301e-20,33.470420145555195,1.294459171127067e-47,1.294459171127067e-47,Iman-Davenport,0.8270341653280613,True,HOG 16x16,HOG 16x16,1.875,False
+cv_unet.csv,U-Net,no aplica,CV 5 folds,8,4,22.19999999999999,5.9269748019427376e-05,86.33333333333275,5.634072221340944e-12,5.634072221340944e-12,Iman-Davenport,0.9249999999999995,True,EfficientNet + HSV,EfficientNet + HSV,1.0,False

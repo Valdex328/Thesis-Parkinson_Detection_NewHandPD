@@ -1,0 +1,7 @@
+Configuracion,elegido_F1_MCC,mejor_AUC_prueba,AUC_mejor_prueba,AUC_elegido_prueba,coincide_prueba,mejor_AUC_cv,AUC_mejor_cv,AUC_elegido_cv,coincide_cv,Vector,Vector_etiqueta
+sin_tuning,RF,LDA,0.8853377525252526,0.790719696969697,False,LDA,0.9655312500000001,0.9591875,False,vector_descseg-otsu_hsv_efficientnet_HOG16x16,EfficientNet + HSV + HOG 16x16
+con_tuning,LDA,LDA,0.883364898989899,0.883364898989899,True,LDA,0.9656469524793388,0.9656469524793388,True,vector_descseg-otsu_hsv_efficientnet_HOG16x16,EfficientNet + HSV + HOG 16x16
+sin_tuning,RF,LDA,0.8970959595959596,0.805871212121212,False,LDA,0.9634375000000001,0.957625,False,vector_descseg-otsu_hsv_efficientnet_HOG8x8,EfficientNet + HSV + HOG 8x8
+con_tuning,LDA,LDA,0.8899936868686869,0.8899936868686869,True,LDA,0.9663915289256199,0.9663915289256199,True,vector_descseg-otsu_hsv_efficientnet_HOG8x8,EfficientNet + HSV + HOG 8x8
+sin_tuning,RF,LDA,0.866635101010101,0.772885101010101,False,LDA,0.9640000000000001,0.952625,False,vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,EfficientNet + HSV + SIFT + Sobel Global
+con_tuning,LDA,LDA,0.8671085858585859,0.8671085858585859,True,XGB,0.9586934400826447,0.958599173553719,False,vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,EfficientNet + HSV + SIFT + Sobel Global

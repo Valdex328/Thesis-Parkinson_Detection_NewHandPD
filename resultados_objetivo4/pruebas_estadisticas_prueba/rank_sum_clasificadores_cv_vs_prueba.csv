@@ -1,0 +1,17 @@
+Protocolo,Configuracion,Validacion_CV,Clasificador,rank_sum_cv,posicion_cv,rank_sum_prueba,posicion_prueba,dif_posicion_prueba_menos_cv
+principal,sin_tuning,originales,RF,34.0,1,62.0,3,2
+principal,sin_tuning,originales,LDA,38.0,2,39.0,1,-1
+principal,sin_tuning,originales,QDA,82.0,3,43.0,2,-1
+principal,sin_tuning,originales,XGB,86.0,4,96.0,4,0
+principal,con_tuning,todas,LDA,37.0,1,42.5,2,1
+principal,con_tuning,todas,XGB,52.0,2,96.0,4,2
+principal,con_tuning,todas,RF,55.0,3,62.0,3,0
+principal,con_tuning,todas,QDA,96.0,4,39.5,1,-3
+sensibilidad,sin_tuning,todas,LDA,31.0,1,39.0,1,0
+sensibilidad,sin_tuning,todas,RF,41.0,2,62.0,3,1
+sensibilidad,sin_tuning,todas,QDA,80.0,3,43.0,2,-1
+sensibilidad,sin_tuning,todas,XGB,88.0,4,96.0,4,0
+sensibilidad,con_tuning,originales,LDA,48.0,1,42.5,2,1
+sensibilidad,con_tuning,originales,RF,54.0,2,62.0,3,1
+sensibilidad,con_tuning,originales,XGB,55.0,3,96.0,4,1
+sensibilidad,con_tuning,originales,QDA,83.0,4,39.5,1,-3

@@ -1,0 +1,13 @@
+Vector,Clasificador,Caso,idx_test,filename,y_true,y_pred,p_modelo,shap_descriptor,shap_bottleneck,shap_clinico
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,RF,acierto_confiado,17,sp2-H31.jpg,0,0,0.0,-0.042626596549523395,-0.470372636461426,0.0
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,RF,error,100,mea2-H5.jpg,0,1,0.9391706343568487,0.0,0.35287118229064773,0.07330021905525161
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,RF,caso_limite,58,sp2-P27.jpg,1,0,0.481739295221076,0.0,-0.018625092650502106,-0.012634845139371345
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,LDA,acierto_confiado,14,sp2-H23.jpg,0,0,4.82356948949893e-16,-0.09748374047792815,-0.32023204655991716,-0.11855944020857764
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,LDA,error,111,mea3-H5.jpg,0,1,0.9999999999999913,0.03795685835878983,0.28579945352206004,0.13996846087271814
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,LDA,caso_limite,43,sp4-H9.jpg,0,0,0.47486891654327323,-0.0809287840286605,0.01952247332550853,0.0
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,QDA,acierto_confiado,0,sp1-H16.jpg,0,0,1.1410555554488155e-71,-0.1842895029596473,-0.38327496267139183,0.0
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,QDA,error,5,sp1-H3.jpg,0,1,1.0,0.0,0.39037507484539463,0.04206045952356627
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,QDA,caso_limite,149,mea3-P31.jpg,1,1,0.8416607286021096,0.12233718920374836,0.151759073767324,0.0
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,XGB,acierto_confiado,3,sp1-H23.jpg,0,0,0.06721749156713486,-0.005573144872527358,-0.24223993095547383,-0.17744064946241503
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,XGB,error,111,mea3-H5.jpg,0,1,0.915205180644989,0.0,0.1981813432879282,0.22455262049950964
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,XGB,caso_limite,59,sp2-P3.jpg,1,0,0.41351982951164246,0.002848139111698673,0.18308928412431288,-0.26488881058192026

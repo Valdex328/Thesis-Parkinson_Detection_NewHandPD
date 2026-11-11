@@ -1,0 +1,33 @@
+candidato,Configuracion,entidad,rank_sum_cv,pos_cv,std_F1,std_MCC,std_prom,rank_sum_prueba,pos_prueba,simplicidad,etiqueta,en_pool,elegido
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,sin_tuning,Vectores,18.0,1,0.09638832076500636,0.16851413742309734,0.13245122909405185,35.0,3,459,EfficientNet + HSV + HOG 16x16,True,True
+vector_descseg-otsu_hsv_resnet_HOG16x16,sin_tuning,Vectores,26.0,2,0.1035768274464727,0.18334752731098963,0.14346217737873118,62.0,8,459,ResNet + HSV + HOG 16x16,True,False
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,sin_tuning,Vectores,39.0,3,0.10983329164666236,0.195551218016967,0.1526922548318147,16.0,1,391,EfficientNet + HSV + SIFT + Sobel Global,True,False
+vector_descseg-otsu_hsv_efficientnet_HOG8x8,sin_tuning,Vectores,43.0,4,0.11345532745215038,0.18687395136934531,0.15016463941074784,27.0,2,459,EfficientNet + HSV + HOG 8x8,True,False
+vector_descseg-otsu_otsu_resnet_SIFT_Sobel,sin_tuning,Vectores,43.0,4,0.11151057032937965,0.18853796491486371,0.15002426762212168,74.0,12,391,ResNet + Otsu + SIFT + Sobel Global,True,False
+vector_descseg-otsu_hsv_resnet_HOG8x8,sin_tuning,Vectores,45.0,6,0.10141581910239178,0.17377001709685946,0.13759291809962562,50.0,5,459,ResNet + HSV + HOG 8x8,True,False
+vector_descseg-otsu_hsv_resnet_SIFT_Sobel,sin_tuning,Vectores,50.0,7,0.10994392733810185,0.1964074632914854,0.15317569531479364,58.0,7,391,ResNet + HSV + SIFT + Sobel Global,True,False
+vector_descseg-otsu_otsu_resnet_HOG16x16,sin_tuning,Vectores,60.0,8,0.08093874151838386,0.12325664547111237,0.10209769349474812,68.5,10,459,ResNet + Otsu + HOG 16x16,True,False
+vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel,sin_tuning,Vectores,64.0,9,0.10885038345833628,0.18259746591422588,0.1457239246862811,54.5,6,391,EfficientNet + Otsu + SIFT + Sobel Global,True,False
+vector_descseg-otsu_otsu_efficientnet_HOG16x16,sin_tuning,Vectores,76.0,10,0.0932174371885519,0.14370441975635595,0.11846092847245393,69.0,11,459,EfficientNet + Otsu + HOG 16x16,True,False
+vector_descseg-otsu_otsu_resnet_HOG8x8,sin_tuning,Vectores,78.0,11,0.09935329004844635,0.14259427624464902,0.12097378314654769,62.0,8,459,ResNet + Otsu + HOG 8x8,True,False
+vector_descseg-otsu_otsu_efficientnet_HOG8x8,sin_tuning,Vectores,82.0,12,0.11720724800912906,0.15946015356168292,0.138333700785406,48.0,4,459,EfficientNet + Otsu + HOG 8x8,True,False
+RF,sin_tuning,Clasificadores,34.0,1,0.09562701528403594,0.16811550737132364,0.1318712613276798,62.0,3,3,RF,True,True
+LDA,sin_tuning,Clasificadores,38.0,2,0.08820977214858423,0.1388100267537896,0.11350989945118692,39.0,1,1,LDA,True,False
+QDA,sin_tuning,Clasificadores,82.0,3,0.10489207979909437,0.15983081055730203,0.1323614451781982,43.0,2,2,QDA,False,False
+XGB,sin_tuning,Clasificadores,86.0,4,0.1265015275359563,0.2147820687747961,0.17064179815537622,96.0,4,4,XGB,False,False
+vector_descseg-otsu_hsv_efficientnet_HOG16x16,con_tuning,Vectores,20.0,1,0.08345233825103408,0.14513072188111392,0.11429153006607401,54.0,6,459,EfficientNet + HSV + HOG 16x16,True,True
+vector_descseg-otsu_hsv_efficientnet_HOG8x8,con_tuning,Vectores,23.0,2,0.0830205605776136,0.14237239718536882,0.1126964788814912,31.0,1,459,EfficientNet + HSV + HOG 8x8,True,False
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,con_tuning,Vectores,27.0,3,0.08461299252508872,0.14749114042293313,0.11605206647401092,33.0,2,391,EfficientNet + HSV + SIFT + Sobel Global,True,False
+vector_descseg-otsu_hsv_resnet_HOG8x8,con_tuning,Vectores,41.0,4,0.08151732303561535,0.13997793909836467,0.11074763106699001,62.0,11,459,ResNet + HSV + HOG 8x8,True,False
+vector_descseg-otsu_hsv_resnet_HOG16x16,con_tuning,Vectores,45.0,5,0.08037223348015321,0.13873158889551074,0.10955191118783197,52.0,5,459,ResNet + HSV + HOG 16x16,True,False
+vector_descseg-otsu_otsu_resnet_SIFT_Sobel,con_tuning,Vectores,45.0,5,0.08943991726217791,0.1524674073322505,0.12095366229721422,58.0,10,391,ResNet + Otsu + SIFT + Sobel Global,True,False
+vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel,con_tuning,Vectores,55.0,7,0.07974049342356833,0.13341704784362712,0.10657877063359772,51.0,4,391,EfficientNet + Otsu + SIFT + Sobel Global,True,False
+vector_descseg-otsu_hsv_resnet_SIFT_Sobel,con_tuning,Vectores,57.0,8,0.08887605473045994,0.157165092892179,0.12302057381131948,46.0,3,391,ResNet + HSV + SIFT + Sobel Global,True,False
+vector_descseg-otsu_otsu_efficientnet_HOG16x16,con_tuning,Vectores,72.0,9,0.06495274572679922,0.10244203117040737,0.0836973884486033,56.0,7,459,EfficientNet + Otsu + HOG 16x16,True,False
+vector_descseg-otsu_otsu_efficientnet_HOG8x8,con_tuning,Vectores,72.0,9,0.06206138072685918,0.09498030049779571,0.07852084061232745,67.0,12,459,EfficientNet + Otsu + HOG 8x8,True,False
+vector_descseg-otsu_otsu_resnet_HOG16x16,con_tuning,Vectores,80.0,11,0.05739762912830587,0.09303196612323811,0.07521479762577199,57.0,8,459,ResNet + Otsu + HOG 16x16,True,False
+vector_descseg-otsu_otsu_resnet_HOG8x8,con_tuning,Vectores,87.0,12,0.0564522644606613,0.08888599386102349,0.0726691291608424,57.0,8,459,ResNet + Otsu + HOG 8x8,True,False
+LDA,con_tuning,Clasificadores,37.0,1,0.08427115466706968,0.14207149225427582,0.11317132346067274,42.5,2,1,LDA,True,True
+XGB,con_tuning,Clasificadores,52.0,2,0.08907184869525331,0.13476533205729638,0.11191859037627484,96.0,4,4,XGB,False,False
+RF,con_tuning,Clasificadores,55.0,3,0.0794138856489293,0.14102036851248137,0.11021712708070533,62.0,3,3,RF,False,False
+QDA,con_tuning,Clasificadores,96.0,4,0.05120842209819328,0.09417401624388395,0.07269121917103862,39.5,1,2,QDA,False,False

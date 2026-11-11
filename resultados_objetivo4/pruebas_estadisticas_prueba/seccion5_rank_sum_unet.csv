@@ -1,0 +1,5 @@
+Variante,rango_suma_F1,rango_suma_MCC,rank_sum_F1_MCC,rank_sum_avg_F1_MCC,pos_F1_MCC,rank_sum_6m_recalculado,pos_6m,rank_sum_6m_tesis
+EfficientNet + HSV,4.0,4.0,8.0,1.0,1,28.0,1,28.0
+ResNet + HSV,9.0,9.0,18.0,2.25,2,54.0,2,54.0
+EfficientNet + Otsu,11.0,11.0,22.0,2.75,3,64.0,3,64.0
+ResNet + Otsu,16.0,16.0,32.0,4.0,4,94.0,4,94.0

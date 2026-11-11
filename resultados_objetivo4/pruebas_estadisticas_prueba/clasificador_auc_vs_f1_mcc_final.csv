@@ -1,0 +1,3 @@
+Configuracion,elegido_F1_MCC,mejor_AUC_prueba,AUC_mejor_prueba,AUC_elegido_prueba,coincide_prueba,mejor_AUC_cv,AUC_mejor_cv,AUC_elegido_cv,coincide_cv
+sin_tuning,RF,LDA,0.8853377525252526,0.790719696969697,False,LDA,0.9655312500000001,0.9591875,False
+con_tuning,LDA,LDA,0.883364898989899,0.883364898989899,True,LDA,0.9656469524793388,0.9656469524793388,True

@@ -1,0 +1,9 @@
+Configuracion,Clasificador,pos_F1_MCC,rank_sum_F1_MCC,pos_previa,rank_sum_previo_6metricas,dif_posicion
+sin_tuning,RF,1,34.0,2,126.0,-1
+sin_tuning,LDA,2,38.0,1,118.0,1
+sin_tuning,QDA,3,82.0,3,236.0,0
+sin_tuning,XGB,4,86.0,4,240.0,0
+con_tuning,LDA,1,37.0,1,129.0,0
+con_tuning,XGB,2,52.0,2,167.0,0
+con_tuning,RF,3,55.0,3,180.0,0
+con_tuning,QDA,4,96.0,4,244.0,0

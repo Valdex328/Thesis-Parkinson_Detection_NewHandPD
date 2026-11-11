@@ -1,0 +1,25 @@
+Configuracion,Vector,Vector_etiqueta,pos_F1_MCC,rank_sum_F1_MCC,pos_previa,rank_sum_previo_6metricas,dif_posicion
+sin_tuning,vector_descseg-otsu_hsv_efficientnet_HOG16x16,EfficientNet + HSV + HOG 16x16,1,18.0,1,75.5,0
+sin_tuning,vector_descseg-otsu_hsv_resnet_HOG16x16,ResNet + HSV + HOG 16x16,2,26.0,2,93.5,0
+sin_tuning,vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,EfficientNet + HSV + SIFT + Sobel Global,3,39.0,4,117.5,-1
+sin_tuning,vector_descseg-otsu_hsv_efficientnet_HOG8x8,EfficientNet + HSV + HOG 8x8,4,43.0,3,116.5,1
+sin_tuning,vector_descseg-otsu_otsu_resnet_SIFT_Sobel,ResNet + Otsu + SIFT + Sobel Global,4,43.0,6,142.0,-2
+sin_tuning,vector_descseg-otsu_hsv_resnet_HOG8x8,ResNet + HSV + HOG 8x8,6,45.0,5,130.0,1
+sin_tuning,vector_descseg-otsu_hsv_resnet_SIFT_Sobel,ResNet + HSV + SIFT + Sobel Global,7,50.0,7,150.5,0
+sin_tuning,vector_descseg-otsu_otsu_resnet_HOG16x16,ResNet + Otsu + HOG 16x16,8,60.0,9,189.5,-1
+sin_tuning,vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel,EfficientNet + Otsu + SIFT + Sobel Global,9,64.0,8,183.5,1
+sin_tuning,vector_descseg-otsu_otsu_efficientnet_HOG16x16,EfficientNet + Otsu + HOG 16x16,10,76.0,11,222.5,-1
+sin_tuning,vector_descseg-otsu_otsu_resnet_HOG8x8,ResNet + Otsu + HOG 8x8,11,78.0,10,218.0,1
+sin_tuning,vector_descseg-otsu_otsu_efficientnet_HOG8x8,EfficientNet + Otsu + HOG 8x8,12,82.0,12,233.0,0
+con_tuning,vector_descseg-otsu_hsv_efficientnet_HOG16x16,EfficientNet + HSV + HOG 16x16,1,20.0,2,85.5,-1
+con_tuning,vector_descseg-otsu_hsv_efficientnet_HOG8x8,EfficientNet + HSV + HOG 8x8,2,23.0,1,83.0,1
+con_tuning,vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,EfficientNet + HSV + SIFT + Sobel Global,3,27.0,3,106.5,0
+con_tuning,vector_descseg-otsu_hsv_resnet_HOG8x8,ResNet + HSV + HOG 8x8,4,41.0,4,121.0,0
+con_tuning,vector_descseg-otsu_hsv_resnet_HOG16x16,ResNet + HSV + HOG 16x16,5,45.0,5,132.0,0
+con_tuning,vector_descseg-otsu_otsu_resnet_SIFT_Sobel,ResNet + Otsu + SIFT + Sobel Global,5,45.0,6,147.0,-1
+con_tuning,vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel,EfficientNet + Otsu + SIFT + Sobel Global,7,55.0,7,167.0,0
+con_tuning,vector_descseg-otsu_hsv_resnet_SIFT_Sobel,ResNet + HSV + SIFT + Sobel Global,8,57.0,8,172.0,0
+con_tuning,vector_descseg-otsu_otsu_efficientnet_HOG16x16,EfficientNet + Otsu + HOG 16x16,9,72.0,9,205.0,0
+con_tuning,vector_descseg-otsu_otsu_efficientnet_HOG8x8,EfficientNet + Otsu + HOG 8x8,9,72.0,10,210.0,-1
+con_tuning,vector_descseg-otsu_otsu_resnet_HOG16x16,ResNet + Otsu + HOG 16x16,11,80.0,11,214.0,0
+con_tuning,vector_descseg-otsu_otsu_resnet_HOG8x8,ResNet + Otsu + HOG 8x8,12,87.0,12,229.0,0

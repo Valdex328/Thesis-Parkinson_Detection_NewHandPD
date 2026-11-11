@@ -1,0 +1,13 @@
+Vector,Clasificador,bloque,AUC_baseline,caida_AUC_media,caida_AUC_std,n_repeticiones,n_imagenes,semilla
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,RF,bottleneck,0.773989898989899,0.1972458964646465,0.03580764710463043,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,RF,descriptor,0.773989898989899,-0.006833964646464635,0.012499272613644037,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,RF,clinico,0.773989898989899,-0.0385811237373737,0.011422611393751716,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,LDA,descriptor,0.8671085858585859,0.1682883522727273,0.021152780309054826,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,LDA,bottleneck,0.8671085858585859,0.09595170454545456,0.019725534809700084,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,LDA,clinico,0.8671085858585859,-0.009469696969697,0.008919741888222721,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,QDA,bottleneck,0.8404356060606061,0.22150804924242423,0.039286511693445575,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,QDA,descriptor,0.8404356060606061,-0.001807133838383812,0.019196437078815506,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,QDA,clinico,0.8404356060606061,-0.00529908459595958,0.002480877244385795,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,XGB,bottleneck,0.7615214646464646,0.18312026515151514,0.03272613782207633,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,XGB,descriptor,0.7615214646464646,0.005500315656565663,0.007938507680857241,20,160,42
+vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,XGB,clinico,0.7615214646464646,-0.05227272727272729,0.020122895621795298,20,160,42

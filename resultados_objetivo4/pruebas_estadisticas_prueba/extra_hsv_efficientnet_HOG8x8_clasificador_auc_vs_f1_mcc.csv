@@ -1,0 +1,3 @@
+Vector,Configuracion,elegido_F1_MCC,mejor_AUC_prueba,AUC_mejor_prueba,AUC_elegido_prueba,coincide_prueba,mejor_AUC_cv,AUC_mejor_cv,AUC_elegido_cv,coincide_cv
+vector_descseg-otsu_hsv_efficientnet_HOG8x8,sin_tuning,RF,LDA,0.8970959595959596,0.805871212121212,False,LDA,0.9634375000000001,0.957625,False
+vector_descseg-otsu_hsv_efficientnet_HOG8x8,con_tuning,LDA,LDA,0.8899936868686869,0.8899936868686869,True,LDA,0.9663915289256199,0.9663915289256199,True

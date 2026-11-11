@@ -1,0 +1,308 @@
+{
+ "fecha": "2026-11-11T10:59:36",
+ "duracion_s": 510,
+ "python": "3.12.5",
+ "plataforma": "Windows-11-10.0.26200-SP0",
+ "numpy": "2.4.4",
+ "pandas": "3.0.2",
+ "scikit-learn": "1.8.0",
+ "xgboost": "3.2.0",
+ "k_folds": 5,
+ "semilla": 42,
+ "folds_identicos_entre_vectores": true,
+ "fine_tuning_csv": {
+  "ruta": "resultados_objetivo3\\fine_tuning_resultados.csv",
+  "sha256": "b96d77c7ee653128b90c76a4f899883f144932beba8ded5df9ec06b3f730e22f",
+  "filas": 48
+ },
+ "vectores": {
+  "vector_descseg-otsu_hsv_efficientnet_HOG16x16": {
+   "archivo": "vector_descseg-otsu_hsv_efficientnet_HOG16x16.npz",
+   "bytes": 7061753,
+   "sha256": "88a82c02abf6d7d9a0f605e346d510a5462faaaab0fe80496ea1ad4edb18a359",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_hsv_efficientnet_HOG8x8": {
+   "archivo": "vector_descseg-otsu_hsv_efficientnet_HOG8x8.npz",
+   "bytes": 7060237,
+   "sha256": "b451eae9b7a9a9ad92a7f64adb42436adca8b4deb93565b84d7579959f181e33",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel": {
+   "archivo": "vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel.npz",
+   "bytes": 4745159,
+   "sha256": "3f7e6bacbcf18aa4409c613642d15c16ca1a183d8f72097841e652c7e4df0f84",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    391
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_hsv_resnet_HOG16x16": {
+   "archivo": "vector_descseg-otsu_hsv_resnet_HOG16x16.npz",
+   "bytes": 7002522,
+   "sha256": "85bca956a7860eb959f13800b719ddb4a696c0128eb75cf08b6a1d51b5a87fe4",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_hsv_resnet_HOG8x8": {
+   "archivo": "vector_descseg-otsu_hsv_resnet_HOG8x8.npz",
+   "bytes": 7002774,
+   "sha256": "fec64cfa17b5aeb22c63ddaa94638f51b8adcffe04ef755db21591d549e5fae4",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_hsv_resnet_SIFT_Sobel": {
+   "archivo": "vector_descseg-otsu_hsv_resnet_SIFT_Sobel.npz",
+   "bytes": 4682163,
+   "sha256": "56765c7c5d47af18e7fab720bc8677dc9d8152fd78e08e1445a2b8d558205b6f",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    391
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_otsu_efficientnet_HOG16x16": {
+   "archivo": "vector_descseg-otsu_otsu_efficientnet_HOG16x16.npz",
+   "bytes": 7059288,
+   "sha256": "9b043addb54eb9f1757ef7437ed66980a70419466edb87e19d7eb42ad96c272d",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_otsu_efficientnet_HOG8x8": {
+   "archivo": "vector_descseg-otsu_otsu_efficientnet_HOG8x8.npz",
+   "bytes": 7055269,
+   "sha256": "8669ad2d118524f359bc8a742951c9ce414d70a1de0b278d22c184f7331c0ec3",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel": {
+   "archivo": "vector_descseg-otsu_otsu_efficientnet_SIFT_Sobel.npz",
+   "bytes": 4739089,
+   "sha256": "be8bef3ff9cccd307f4db46f861d333a2740f1d5a1d6a458fcc6870f5d8b77b1",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    391
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_otsu_resnet_HOG16x16": {
+   "archivo": "vector_descseg-otsu_otsu_resnet_HOG16x16.npz",
+   "bytes": 6999690,
+   "sha256": "a82f28ba5f0fc42e1dd703944c32c423645a1f2748e006c6d8967abc5c82c2d0",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_otsu_resnet_HOG8x8": {
+   "archivo": "vector_descseg-otsu_otsu_resnet_HOG8x8.npz",
+   "bytes": 7000163,
+   "sha256": "b7903c9b217044c12f46331bb913ed119fc224f9e401614d6d1911f1b7370e1f",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    459
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  },
+  "vector_descseg-otsu_otsu_resnet_SIFT_Sobel": {
+   "archivo": "vector_descseg-otsu_otsu_resnet_SIFT_Sobel.npz",
+   "bytes": 4678114,
+   "sha256": "b69ca21a3d382745d10022b36c799a867ace14179973e35447af5a3b470be9bf",
+   "claves": [
+    "X",
+    "label",
+    "split",
+    "filename",
+    "subject",
+    "task",
+    "is_augmented"
+   ],
+   "shape_X": [
+    4208,
+    391
+   ],
+   "n_train": 4048,
+   "n_test": 160,
+   "n_aumentadas_train": 3680,
+   "sujetos_train": 46,
+   "sujetos_test": 20,
+   "scale_pos_weight": 1.0909090909090908
+  }
+ }
+}

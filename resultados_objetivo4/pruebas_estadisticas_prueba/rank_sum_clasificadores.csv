@@ -1,0 +1,17 @@
+Protocolo,Configuracion,Validacion,Clasificador,rango_suma_F1,rango_suma_MCC,rank_sum,n_rangos,rank_sum_avg,posicion
+principal,sin_tuning,originales,RF,16.0,18.0,34.0,24,1.4166666666666667,1
+principal,sin_tuning,originales,LDA,20.0,18.0,38.0,24,1.5833333333333333,2
+principal,sin_tuning,originales,QDA,41.0,41.0,82.0,24,3.4166666666666665,3
+principal,sin_tuning,originales,XGB,43.0,43.0,86.0,24,3.5833333333333335,4
+principal,con_tuning,todas,LDA,18.0,19.0,37.0,24,1.5416666666666667,1
+principal,con_tuning,todas,XGB,32.0,20.0,52.0,24,2.1666666666666665,2
+principal,con_tuning,todas,RF,22.0,33.0,55.0,24,2.2916666666666665,3
+principal,con_tuning,todas,QDA,48.0,48.0,96.0,24,4.0,4
+sensibilidad,sin_tuning,todas,LDA,17.0,14.0,31.0,24,1.2916666666666667,1
+sensibilidad,sin_tuning,todas,RF,19.0,22.0,41.0,24,1.7083333333333333,2
+sensibilidad,sin_tuning,todas,QDA,38.0,42.0,80.0,24,3.3333333333333335,3
+sensibilidad,sin_tuning,todas,XGB,46.0,42.0,88.0,24,3.6666666666666665,4
+sensibilidad,con_tuning,originales,LDA,27.0,21.0,48.0,24,2.0,1
+sensibilidad,con_tuning,originales,RF,22.0,32.0,54.0,24,2.25,2
+sensibilidad,con_tuning,originales,XGB,34.0,21.0,55.0,24,2.2916666666666665,3
+sensibilidad,con_tuning,originales,QDA,37.0,46.0,83.0,24,3.4583333333333335,4
