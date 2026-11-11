@@ -80,13 +80,14 @@ sift_bovw_*.csv
 orb_bovw_*.csv
 sobel_hist_*.csv
 
-#Archivos .md de los Notebooks
-analisis_comparativo_segmentacion.md
-analisis_comparativo_unet.md
-extraccion_caracteristicas_clinicas.md
-preprocesamiento_tesis.md
-unet_efficientnet_colab.md
-unet_resnet_colab.md
-clasificadores_pruebas.md
-# Parciales de reanudacion de exportar_resultados_multimodal.py
+# Exportaciones .md de los notebooks (duplican los .ipynb): se ignoran todos los .md de la raiz salvo el README
+/*.md
+!/README.md
+
+# Articulos de referencia (PDF con derechos de autor): no se versionan
+docs/references/*.pdf
+
+# Parciales de reanudacion de scripts/exportar_resultados_multimodal.py
+resultados/03_clasificacion/exportados/_parciales/
+# (ubicacion anterior, por si queda alguna carpeta local)
 resultados_exportados/_parciales/

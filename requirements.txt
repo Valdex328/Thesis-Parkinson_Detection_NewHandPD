@@ -15,6 +15,7 @@ scipy==1.17.1
 scikit-learn==1.8.0
 scikit-image==0.26.0
 xgboost==3.2.0
+shap==0.52.0
 
 matplotlib==3.10.9
 seaborn==0.13.2
