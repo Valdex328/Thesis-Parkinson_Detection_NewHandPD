@@ -1,0 +1,9 @@
+{
+  "orden": [
+    "otsu_resnet",
+    "hsv_efficientnet",
+    "hsv_resnet",
+    "otsu_efficientnet"
+  ],
+  "mejor": "otsu_resnet"
+}
