@@ -1,0 +1,13 @@
+Candidato,rangos_F1,rangos_MCC,rank_sum,posicion
+ORB|k=50|puntos=250,11.0,11.0,22.0,1
+ORB|k=50|puntos=1000,17.0,16.0,33.0,2
+ORB|k=10|puntos=500,18.0,20.0,38.0,3
+ORB|k=100|puntos=1000,20.0,20.0,40.0,4
+ORB|k=100|puntos=500,22.0,26.0,48.0,5
+ORB|k=150|puntos=500,25.0,24.0,49.0,6
+ORB|k=50|puntos=500,24.0,25.0,49.0,6
+ORB|k=10|puntos=1000,26.0,27.0,53.0,8
+ORB|k=150|puntos=1000,34.0,29.0,63.0,9
+ORB|k=150|puntos=250,33.0,32.0,65.0,10
+ORB|k=100|puntos=250,36.0,35.0,71.0,11
+ORB|k=10|puntos=250,46.0,47.0,93.0,12

@@ -1,0 +1,25 @@
+{
+  "sujetos_entrenamiento": 46,
+  "sujetos_prueba": 20,
+  "val_unet": [
+    "H18",
+    "H22",
+    "H29",
+    "H36",
+    "P20",
+    "P23",
+    "P30",
+    "P9"
+  ],
+  "val_unet_por_clase": {
+    "0": 4,
+    "1": 4
+  },
+  "sujetos_por_fold_r0": {
+    "1": 10,
+    "2": 9,
+    "3": 9,
+    "4": 9,
+    "5": 9
+  }
+}

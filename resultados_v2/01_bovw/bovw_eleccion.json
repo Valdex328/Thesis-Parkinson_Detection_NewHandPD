@@ -1,0 +1,23 @@
+{
+  "SIFT": {
+    "k": 150,
+    "puntos": 1000,
+    "rank_sum": 18.0
+  },
+  "ORB": {
+    "k": 50,
+    "puntos": 250,
+    "rank_sum": 22.0
+  },
+  "antes": {
+    "SIFT": {
+      "k": 100,
+      "puntos": 500
+    },
+    "ORB": {
+      "k": 100,
+      "puntos": 500
+    },
+    "criterio_antes": "desempeño en el conjunto de prueba"
+  }
+}
