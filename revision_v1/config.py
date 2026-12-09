@@ -69,8 +69,8 @@ AUG_BRILLO = (1.20, 0.80)
 AUG_MEDIANAS = [3, 5]
 
 # ---------------------------------------------------------------------------- BoVW (obs. 1)
-BOVW_K = [10, 50] if PRUEBA else [10, 50, 100, 150]        # 10, 50, 100: Monroy; 150: probado antes
-BOVW_PUNTOS = [100, 250] if PRUEBA else [250, 500, 1000]    # máximo de puntos clave por imagen
+BOVW_K = [10, 50] if PRUEBA else [10, 50, 100, 150, 200, 300]   # 10, 50, 100: Monroy; 150: probado antes; 200 y 300: ampliación (SIFT quedó en el borde)
+BOVW_PUNTOS = [100, 250] if PRUEBA else [250, 500, 1000, 1500, 2000]   # máximo de puntos clave por imagen (1500 y 2000: ampliación)
 BOVW_LOTE_KMEANS = 4096
 BOVW_MAX_DESCRIPTORES_KMEANS = 200_000      # submuestra aleatoria para ajustar k-means (memoria)
 

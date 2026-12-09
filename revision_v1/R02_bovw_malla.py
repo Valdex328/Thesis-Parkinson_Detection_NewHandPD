@@ -1,7 +1,7 @@
 # %% [markdown]
 # # R02. Malla de BoVW con validación cruzada (obs. 1, parte A del P1 del director)
-# Para SIFT y ORB, y para cada combinación de tamaño de vocabulario (10, 50, 100, 150) y máximo de
-# puntos clave (250, 500, 1000): el vocabulario (k-means) se ajusta dentro de cada fold con las
+# Para SIFT y ORB, y para cada combinación de tamaño de vocabulario (10 a 300) y máximo de
+# puntos clave (250 a 2000): el vocabulario (k-means) se ajusta dentro de cada fold con las
 # imágenes originales de entrenamiento del fold; los 4 clasificadores con la configuración inicial
 # se validan con las originales del fold de validación. Se elige la combinación de menor Rank Sum
 # (F1 y MCC) por descriptor. El conjunto de prueba no interviene.

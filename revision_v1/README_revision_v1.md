@@ -52,7 +52,7 @@ Las ramas A (Colab) y B (local) corren **en paralelo**. B4 necesita que A haya t
 | **A2** | Colab | `notebooks/R04_unet_resnet_colab.ipynb`, igual que A1 (en otra sesión o cuenta, en paralelo) | 3 entrenamientos | tasa elegida para ResNet-18 |
 | **A3** | Colab | Cada notebook con `MASCARA='gray_single'` y `LR_CANDIDATAS=[tasa elegida en A1/A2]` | 1 entrenamiento cada uno | — |
 | **B1** | Local | `python revision_v1/R01_bovw_descriptores_locales.py` | 15–40 min | `revision_v1_datos/bovw/` |
-| **B2** | Local | `python revision_v1/R02_bovw_malla.py` | 30–60 min | `resultados_v2/01_bovw/` |
+| **B2** | Local | `python revision_v1/R02_bovw_malla.py` | 1,5–3 h (malla ampliada: 6 vocabularios × 5 máximos de puntos) | `resultados_v2/01_bovw/` |
 | **B3** | Local | `python revision_v1/R03_descriptores_seleccion.py` | 1–2 h | `resultados_v2/02_descriptores/` (3 descriptores) |
 | **B4** | Local | Copiar de Drive (ver abajo) y `python revision_v1/R05_unet_seleccion.py` | 5–10 min | `resultados_v2/03_unet/` |
 | **B5** | Local | `python revision_v1/R06_vectores_ajuste_cv.py` (reanudable) | 2–4 h | `resultados_v2/04_vectores/` |
