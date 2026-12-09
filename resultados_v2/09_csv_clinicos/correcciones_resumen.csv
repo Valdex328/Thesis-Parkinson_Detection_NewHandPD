@@ -1,8 +1,8 @@
 tarea,variable,registros_original,registros_corregido,solo_en_original,solo_en_corregido,registros_cambiados,sujetos_afectados
-spiral,(registros),264.0,264.0,124.0,124.0,,
-spiral,GENDER,,,,,8.0,2.0
-spiral,RIGH/LEFT-HANDED,,,,,12.0,3.0
-spiral,AGE,,,,,20.0,5.0
+spiral,(registros),264.0,264.0,0.0,0.0,,
+spiral,GENDER,,,,,20.0,5.0
+spiral,RIGH/LEFT-HANDED,,,,,24.0,6.0
+spiral,AGE,,,,,52.0,13.0
 spiral,CLASS_TYPE,,,,,0.0,0.0
 spiral,ID_PATIENT,,,,,0.0,0.0
 meander,(registros),264.0,264.0,0.0,0.0,,

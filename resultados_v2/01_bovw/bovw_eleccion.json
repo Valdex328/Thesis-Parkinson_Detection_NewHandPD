@@ -2,12 +2,12 @@
   "SIFT": {
     "k": 150,
     "puntos": 1000,
-    "rank_sum": 18.0
+    "rank_sum": 54.0
   },
   "ORB": {
     "k": 50,
     "puntos": 250,
-    "rank_sum": 22.0
+    "rank_sum": 55.0
   },
   "antes": {
     "SIFT": {
