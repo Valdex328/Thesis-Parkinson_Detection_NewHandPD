@@ -33,7 +33,27 @@ for t in ('spiral', 'meander'):
         continue
     o, f = leer(orig_p), leer(fix_p)
     clave = 'IMAGE_NAME' if 'IMAGE_NAME' in o.columns and 'IMAGE_NAME' in f.columns else o.columns[0]
-    m = o.merge(f, on=clave, how='outer', suffixes=('_original', '_corregido'), indicator=True)
+    # Los nombres de imagen pueden escribirse distinto en el original y en el corregido (mayúsculas,
+    # separadores, ceros a la izquierda): se empareja por sujeto y número de repetición.
+    import re
+
+    def normalizar(n):
+        n = str(n)
+        s = re.search(r'([HPhp])\s*0*(\d+)', n.split('-')[-1] if '-' in n else n)
+        r = re.search(r'(?:sp|mea|me)\D*(\d+)', n, re.I)
+        return f'{s.group(1).upper()}{int(s.group(2))}-{int(r.group(1))}' if s and r else n
+    sin_emparejar = set(o[clave].astype(str)) ^ set(f[clave].astype(str))
+    if sin_emparejar:
+        log(f'{t}: {len(sin_emparejar)} nombres no coinciden literalmente; ejemplos:', sorted(sin_emparejar)[:6])
+        o['_clave'] = o[clave].map(normalizar)
+        f['_clave'] = f[clave].map(normalizar)
+        assert o['_clave'].is_unique and f['_clave'].is_unique, 'la clave normalizada no es única; revisar nombres'
+        o = o.rename(columns={clave: f'{clave}_orig_nombre'})
+        clave_m = '_clave'
+    else:
+        clave_m = clave
+    m = o.merge(f, on=clave_m, how='outer', suffixes=('_original', '_corregido'), indicator=True)
+    clave = clave_m if clave_m != '_clave' else clave
     resumen.append({'tarea': t, 'variable': '(registros)', 'registros_original': len(o), 'registros_corregido': len(f),
                     'solo_en_original': int((m._merge == 'left_only').sum()),
                     'solo_en_corregido': int((m._merge == 'right_only').sum())})
