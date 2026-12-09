@@ -91,3 +91,6 @@ docs/references/*.pdf
 resultados/03_clasificacion/exportados/_parciales/
 # (ubicacion anterior, por si queda alguna carpeta local)
 resultados_exportados/_parciales/
+
+# ── Revisión V1: datos pesados intermedios (no se versionan) ──
+revision_v1_datos/

@@ -1,0 +1,76 @@
+# %% [markdown]
+# # R01. Descriptores locales SIFT y ORB (obs. 1 del director)
+# Recalcula, desde las imágenes originales del dataset, los descriptores locales de cada imagen
+# (originales y las 10 aumentadas de entrenamiento) para cada máximo de puntos clave de la malla.
+# No ajusta ningún vocabulario: eso se hace dentro de cada fold en R02 y R03.
+#
+# Antes de extraer, comprueba que el preprocesamiento replicado es idéntico al de
+# `01_preprocesamiento`: el HOG 16x16 de unas imágenes debe coincidir con la tabla existente.
+#
+# Requiere: carpetas `Spiral/` y `Meander/` del dataset en la raíz del repositorio y las tablas de
+# descriptores en `tesis_gray_dual_rgb/`. Tiempo estimado: 5 a 15 min por configuración.
+
+# %%
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else (os.path.join(os.getcwd(), 'revision_v1') if os.path.isdir('revision_v1') else os.getcwd()))  # noqa
+import numpy as np
+import cv2
+from skimage.feature import hog
+
+import config as C
+from comun import indice, imagenes_preprocesadas, bloque_fijo, log
+
+ind = indice()
+pos = dict(zip(ind['filename'], range(len(ind))))
+out = C.DIR_DATOS / 'bovw'
+out.mkdir(parents=True, exist_ok=True)
+
+# %% 1. Verificación del preprocesamiento contra el HOG 16x16 guardado
+hog16 = bloque_fijo('HOG 16x16')
+n_ok = n = 0
+for nombre, img in imagenes_preprocesadas():
+    if n >= 30:
+        break
+    if nombre not in pos:
+        continue
+    h = hog(img, orientations=9, pixels_per_cell=(16, 16), cells_per_block=(2, 2), block_norm='L2-Hys',
+            feature_vector=True).astype(np.float32)
+    n += 1
+    n_ok += np.allclose(h, hog16[pos[nombre]], atol=1e-4)
+log(f'verificación HOG 16x16: {n_ok}/{n} imágenes idénticas')
+assert n_ok == n, ('El preprocesamiento replicado no coincide con el de 01_preprocesamiento. '
+                   'Revisar parámetros en config.py antes de seguir.')
+
+# %% 2. Extracción (una pasada por imagen para todas las configuraciones)
+detectores = {}
+for p in C.BOVW_PUNTOS:
+    detectores[('SIFT', p)] = cv2.SIFT_create(nfeatures=p)
+    detectores[('ORB', p)] = cv2.ORB_create(nfeatures=p)
+pendientes = [k for k in detectores if not (out / f'{k[0]}_{k[1]}.npz').exists()]
+log('configuraciones pendientes:', pendientes)
+
+if pendientes:
+    porfila = {k: [None] * len(ind) for k in pendientes}
+    vistos = 0
+    for nombre, img in imagenes_preprocesadas():
+        i = pos.get(nombre)
+        if i is None:
+            continue
+        for k in pendientes:
+            _, des = detectores[k].detectAndCompute(img, None)
+            if des is None:
+                des = np.zeros((0, 128 if k[0] == 'SIFT' else 32), np.uint8)
+            # SIFT de OpenCV entrega valores enteros en [0, 255]: uint8 no pierde información
+            porfila[k][i] = np.clip(np.rint(des), 0, 255).astype(np.uint8)
+        vistos += 1
+        if vistos % 500 == 0:
+            log(f'  {vistos}/{len(ind)} imágenes')
+    faltan = [ind['filename'][i] for i in range(len(ind)) if porfila[pendientes[0]][i] is None]
+    assert not faltan, f'{len(faltan)} imágenes del índice no se encontraron en el dataset: {faltan[:5]}'
+    for k in pendientes:
+        largos = np.array([len(d) for d in porfila[k]])
+        desp = np.concatenate([[0], np.cumsum(largos)])
+        np.savez(out / f'{k[0]}_{k[1]}.npz', descriptores=np.vstack(porfila[k]), desplazamientos=desp)
+        log(f'{k}: {desp[-1]:,} descriptores; media {largos.mean():.0f} por imagen; '
+            f'{(largos == 0).sum()} imágenes sin puntos')
+        del porfila[k]
+log('listo')
