@@ -1,0 +1,14 @@
+{
+  "edad_minima": 38,
+  "sujetos_prueba": {
+    "EP": 9,
+    "sanos": 10
+  },
+  "sujetos_entrenamiento": {
+    "EP": 22,
+    "sanos": 14
+  },
+  "AUC_sistema_prueba": 0.8234374999999999,
+  "AUC_solo_edad_LDA_prueba": 0.538888888888889,
+  "AUC_sistema_cv_fuera_de_fold": 0.9429484577922078
+}

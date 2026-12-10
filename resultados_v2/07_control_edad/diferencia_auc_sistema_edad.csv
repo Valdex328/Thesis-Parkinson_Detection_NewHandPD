@@ -1,0 +1,3 @@
+comparacion,dif_auc,ic_inf,ic_sup,supera_demostrablemente
+sistema - solo edad (LDA),0.25868055555555547,0.04730113636363638,0.48997001262626266,True
+sistema - solo edad (LogReg),0.25868055555555547,0.04730113636363638,0.48997001262626266,True

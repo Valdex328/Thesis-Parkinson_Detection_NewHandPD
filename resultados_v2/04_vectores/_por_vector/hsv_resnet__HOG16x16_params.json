@@ -1,0 +1,34 @@
+{
+  "Vector": "hsv_resnet + HOG 16x16",
+  "mejores": {
+    "RF": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "MCC_malla": 0.770303499061908
+    },
+    "LDA": {
+      "params": {
+        "solver": "lsqr",
+        "shrinkage": "auto"
+      },
+      "MCC_malla": 0.8012249932720057
+    },
+    "QDA": {
+      "params": {
+        "reg_param": 0.05
+      },
+      "MCC_malla": 0.721644125092922
+    },
+    "XGB": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.005
+      },
+      "MCC_malla": 0.8174218405483307
+    }
+  }
+}

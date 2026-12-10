@@ -1,0 +1,13 @@
+Vector,rangos_F1,rangos_MCC,rank_sum,posicion
+otsu_resnet + SIFT-BoVW + HOG 8x8,13.0,13.0,26.0,1
+otsu_resnet + HOG 8x8,14.5,15.5,30.0,2
+otsu_resnet + HOG 16x16,22.0,21.0,43.0,3
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,21.0,24.0,45.0,4
+hsv_efficientnet + HOG 16x16,25.5,24.5,50.0,5
+hsv_efficientnet + SIFT-BoVW + HOG 8x8,26.0,24.0,50.0,5
+hsv_resnet + HOG 8x8,26.0,25.0,51.0,7
+hsv_resnet + SIFT-BoVW + HOG 8x8,28.0,25.0,53.0,8
+hsv_efficientnet + HOG 8x8,33.5,31.5,65.0,9
+hsv_resnet + HOG 16x16,34.0,33.0,67.0,10
+otsu_efficientnet + HOG 16x16,32.5,36.5,69.0,11
+otsu_efficientnet + HOG 8x8,36.0,39.0,75.0,12

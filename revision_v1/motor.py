@@ -53,10 +53,15 @@ def evaluar_candidatos(candidatos: dict, clfs=None, rep=0, params=None, guardar_
 
 # ------------------------------------------------------------------------------- ajuste de hiperparámetros
 def _evaluar_combo(c, params, mats, spw):
-    """MCC medio de una combinación de hiperparámetros sobre los folds precalculados."""
+    """MCC medio de una combinación de hiperparámetros sobre los folds precalculados.
+    Si la combinación no puede ajustarse en algún fold (p. ej. QDA sin regularización con covarianza
+    singular), se marca como no ajustable (NaN) y queda fuera de la selección."""
     vals = []
     for Xtr, ytr, Xval, yval in mats:
-        prob = ajustar_y_predecir(['scaler'], clasificador(c, params, spw), Xtr, ytr, Xval)
+        try:
+            prob = ajustar_y_predecir(['scaler'], clasificador(c, params, spw), Xtr, ytr, Xval)
+        except np.linalg.LinAlgError:
+            return float('nan')
         vals.append(metricas(yval, (prob >= C.UMBRAL_DEFECTO).astype(int), prob)[C.CRITERIO_AJUSTE])
     return float(np.mean(vals))
 
@@ -74,6 +79,9 @@ def ajustar_hiperparametros(componentes, clfs=None, n_jobs=None):
     tareas = [(c, p) for c in clfs for p in combinaciones(C.MALLAS[c])]
     vals = Parallel(n_jobs=n_jobs or C.N_JOBS)(delayed(_evaluar_combo)(c, p, mats, spw) for c, p in tareas)
     tabla = pd.DataFrame([{'Clasificador': c, 'params': p, C.CRITERIO_AJUSTE: v} for (c, p), v in zip(tareas, vals)])
+    tabla['ajustable'] = tabla[C.CRITERIO_AJUSTE].notna()
+    for _, f in tabla[~tabla.ajustable].iterrows():
+        log(f'  no ajustable: {f.Clasificador} {f.params}')
     mejores = {}
     for c in clfs:
         sub = tabla[tabla.Clasificador == c]

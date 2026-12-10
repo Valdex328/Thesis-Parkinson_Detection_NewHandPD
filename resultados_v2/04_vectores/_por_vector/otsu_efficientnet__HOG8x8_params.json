@@ -1,0 +1,34 @@
+{
+  "Vector": "otsu_efficientnet + HOG 8x8",
+  "mejores": {
+    "RF": {
+      "params": {
+        "n_estimators": 500,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "MCC_malla": 0.7793084473147672
+    },
+    "LDA": {
+      "params": {
+        "solver": "lsqr",
+        "shrinkage": "auto"
+      },
+      "MCC_malla": 0.8096866293269731
+    },
+    "QDA": {
+      "params": {
+        "reg_param": 0.05
+      },
+      "MCC_malla": 0.7620293766085864
+    },
+    "XGB": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 2,
+        "learning_rate": 0.005
+      },
+      "MCC_malla": 0.8174218405483307
+    }
+  }
+}

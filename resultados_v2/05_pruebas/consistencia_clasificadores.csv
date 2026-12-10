@@ -1,0 +1,5 @@
+Clasificador,rank_sum_cv,posicion_cv,rank_sum_prueba,posicion_prueba
+LDA,49.0,1,54.0,2
+RF,51.0,2,66.0,3
+XGB,56.0,3,96.0,4
+QDA,84.0,4,24.0,1

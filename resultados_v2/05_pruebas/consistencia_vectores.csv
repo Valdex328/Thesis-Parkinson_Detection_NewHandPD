@@ -1,0 +1,13 @@
+Vector,rank_sum_cv,posicion_cv,rank_sum_prueba,posicion_prueba
+otsu_resnet + SIFT-BoVW + HOG 8x8,26.0,1,46.0,4
+otsu_resnet + HOG 8x8,30.0,2,62.0,11
+otsu_resnet + HOG 16x16,43.0,3,54.0,7
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,45.0,4,48.0,5
+hsv_efficientnet + HOG 16x16,50.0,5,52.0,6
+hsv_efficientnet + SIFT-BoVW + HOG 8x8,50.0,5,41.0,2
+hsv_resnet + HOG 8x8,51.0,7,57.0,10
+hsv_resnet + SIFT-BoVW + HOG 8x8,53.0,8,55.0,8
+hsv_efficientnet + HOG 8x8,65.0,9,33.0,1
+hsv_resnet + HOG 16x16,67.0,10,76.0,12
+otsu_efficientnet + HOG 16x16,69.0,11,56.0,9
+otsu_efficientnet + HOG 8x8,75.0,12,44.0,3

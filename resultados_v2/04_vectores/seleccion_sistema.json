@@ -1,0 +1,15 @@
+{
+  "vector": "otsu_resnet + SIFT-BoVW + HOG 8x8",
+  "clasificador": "LDA",
+  "descriptor": "SIFT-BoVW + HOG 8x8",
+  "cuello": "otsu_resnet",
+  "top3_vectores": [
+    "otsu_resnet + SIFT-BoVW + HOG 8x8",
+    "otsu_resnet + HOG 8x8",
+    "otsu_resnet + HOG 16x16"
+  ],
+  "params": {
+    "solver": "lsqr",
+    "shrinkage": "auto"
+  }
+}
