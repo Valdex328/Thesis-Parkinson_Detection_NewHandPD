@@ -8,7 +8,7 @@
     "EP": 22,
     "sanos": 14
   },
-  "AUC_sistema_prueba": 0.8234374999999999,
+  "AUC_sistema_prueba": 0.8404513888888889,
   "AUC_solo_edad_LDA_prueba": 0.538888888888889,
-  "AUC_sistema_cv_fuera_de_fold": 0.9429484577922078
+  "AUC_sistema_cv_fuera_de_fold": 0.9578064123376623
 }

@@ -53,61 +53,141 @@ otsu_efficientnet + SIFT-BoVW + HOG 8x8,RF,"{'n_estimators': 500, 'max_depth': 1
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,RF,"{'n_estimators': 500, 'max_depth': None, 'min_samples_leaf': 1}",0.7729323266735613,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,RF,"{'n_estimators': 500, 'max_depth': None, 'min_samples_leaf': 4}",0.7816239168114325,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,RF,"{'n_estimators': 500, 'max_depth': None, 'min_samples_leaf': 8}",0.8019888715787358,True
-otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'svd', 'shrinkage': None}",0.7703101920548628,True
-otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'svd', 'shrinkage': 'auto'}",0.7703101920548628,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': None}",0.7703101920548628,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': 'auto'}",0.779541160848345,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': 0.01}",0.768251400268874,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': 0.1}",0.8010464780015034,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': 0.3}",0.7935366033605606,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': 0.5}",0.8043822346977448,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': 0.7}",0.7599356671075777,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,LDA,"{'solver': 'lsqr', 'shrinkage': 0.9}",0.744332082028001,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.0},,False
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.01},0.7690960022154165,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.02},0.7628677204803701,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.05},0.7713805025119053,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.1},0.7585589682905753,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.3},0.7625781493447835,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.5},0.7612047055077553,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.7},0.7791277303415646,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.9},0.7759980242358319,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.95},0.7387070021396415,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,QDA,{'reg_param': 0.99},0.6542272166584031,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.001}",0.7465490228883469,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.0025}",0.7046629058967658,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.005}",0.7046629058967658,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.01}",0.7446629058967659,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.05}",0.785531535584689,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.1}",0.7689257785312446,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.001}",0.8174218405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.0025}",0.8174218405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.005}",0.8174218405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.01}",0.8174218405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.05}",0.7315578021987879,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.1}",0.7010252278274139,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.001}",0.8129696529765983,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.0025}",0.8129696529765983,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.005}",0.8129696529765983,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.01}",0.7957983575514996,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.05}",0.6718871404450458,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1}",0.6733641658653472,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.001}",0.7968951037129534,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.0025}",0.8035082912335694,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.005}",0.7935635773520253,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.01}",0.7267337348832077,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.05}",0.6764008354028188,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.1}",0.6913133119425542,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.001}",0.754924094371556,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.0025}",0.7646293331502708,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.005}",0.746376950921583,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.01}",0.7288295625578771,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.05}",0.672590609061249,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1}",0.6609598686232463,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.001}",0.7046629058967658,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.0025}",0.7046629058967658,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.005}",0.7446629058967659,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.01}",0.7755357235567496,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.05}",0.7741818573071425,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.1}",0.7386840383052823,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.001}",0.8174218405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.0025}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.005}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.01}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.05}",0.6951989771570876,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.1}",0.6836309878321577,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.001}",0.8129696529765983,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.0025}",0.8129696529765983,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.005}",0.7913461699797673,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.01}",0.7623491410858142,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.05}",0.6589075886020873,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.1}",0.6896708091899999,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.001}",0.8061718405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.0025}",0.7970121327409961,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.005}",0.7433876989143581,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.01}",0.707467831871097,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.05}",0.67058985054497,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.1}",0.6913133119425542,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.001}",0.7748316246068114,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.0025}",0.7586285357850311,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.005}",0.7346270335271564,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.01}",0.6984727429119089,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.05}",0.655780326100987,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.1}",0.6666896277020837,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.001}",0.7046629058967658,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.0025}",0.7446629058967659,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.005}",0.7446629058967659,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.01}",0.7755357235567496,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.05}",0.7475630851503713,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.1}",0.7194118858830866,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.001}",0.8174218405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.0025}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.005}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.01}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.05}",0.7013695158118731,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.1}",0.6855879115725214,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.001}",0.8129696529765983,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.0025}",0.8019518894812119,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.005}",0.7755357235567496,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.01}",0.721894009676584,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.05}",0.6638242531138833,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.1}",0.7002765286914446,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.001}",0.8035082912335694,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.0025}",0.7605451771685655,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.005}",0.710927666663822,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.01}",0.6883697306392682,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.05}",0.67058985054497,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.1}",0.6855023270847054,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.001}",0.7750948127915829,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.0025}",0.7396807341415955,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.005}",0.7037586800309616,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.01}",0.7037586800309615,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.05}",0.6715275866481091,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1}",0.6666896277020837,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.001}",0.7046629058967658,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.0025}",0.7446629058967659,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.005}",0.7755357235567496,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.01}",0.785531535584689,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.05}",0.7245833221293678,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.1}",0.6924604262354895,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.001}",0.8174218405483307,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.0025}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.005}",0.8174218405483307,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.01}",0.760439829857539,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.05}",0.7071957664821994,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.1}",0.7072291674041852,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.001}",0.8129696529765983,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.0025}",0.7755357235567496,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.005}",0.7374655109961422,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.01}",0.6589075886020873,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}",0.6687923883688249,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.1}",0.6928468328522207,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.001}",0.8075304326519677,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.0025}",0.7178689861437102,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.005}",0.700535897040421,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.01}",0.67058985054497,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.05}",0.6647635998746437,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.1}",0.6824953987975281,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.001}",0.7577482501498212,True
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.0025}",0.7037586800309616,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.005}",0.7090446171500144,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.01}",0.6920294430133607,True
 otsu_efficientnet + SIFT-BoVW + HOG 8x8,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.05}",0.6618786659625031,True

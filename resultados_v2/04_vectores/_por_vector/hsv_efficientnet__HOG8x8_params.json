@@ -12,15 +12,15 @@
     "LDA": {
       "params": {
         "solver": "lsqr",
-        "shrinkage": "auto"
+        "shrinkage": 0.1
       },
-      "MCC_malla": 0.8077166531042431
+      "MCC_malla": 0.8476014418634061
     },
     "QDA": {
       "params": {
-        "reg_param": 0.05
+        "reg_param": 0.01
       },
-      "MCC_malla": 0.7570929221751918
+      "MCC_malla": 0.7785762162636104
     },
     "XGB": {
       "params": {

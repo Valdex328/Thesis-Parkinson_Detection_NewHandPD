@@ -1,25 +1,25 @@
 {
-  "spearman_rho": 0.014010529366766925,
-  "spearman_p": 0.9655299853727576,
+  "spearman_rho": -0.26970269031026334,
+  "spearman_p": 0.3965800331472625,
   "consistente_vectores": false,
-  "posicion_prueba_vector": 4,
+  "posicion_prueba_vector": 11,
   "posicion_prueba_clasificador": 2,
   "consistente_clasificador": true,
   "friedman_vectores_prueba": {
     "N": 8,
     "k": 12,
-    "chi2": 13.389550870760775,
-    "F_ID": 1.2562162162162167,
-    "p": 0.26603041195788385,
-    "W": 0.1521539871677361
+    "chi2": 16.700000000000014,
+    "F_ID": 1.6395511921458643,
+    "p": 0.10432681661409428,
+    "W": 0.18977272727272743
   },
   "friedman_clasificadores_prueba": {
     "N": 24,
     "k": 4,
-    "chi2": 66.60000000000002,
-    "F_ID": 283.666666666668,
-    "p": 9.982048165496765e-39,
-    "W": 0.9250000000000003
+    "chi2": 61.400000000000034,
+    "F_ID": 133.22641509434013,
+    "p": 1.2234648183744753e-28,
+    "W": 0.8527777777777783
   },
   "p_holm_minimo_alcanzable_vectores_prueba": 0.015625,
   "p_holm_minimo_alcanzable_clasificadores_prueba": 3.5762786865234375e-07,

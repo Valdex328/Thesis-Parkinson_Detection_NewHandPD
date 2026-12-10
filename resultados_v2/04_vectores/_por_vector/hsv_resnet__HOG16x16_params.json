@@ -12,23 +12,23 @@
     "LDA": {
       "params": {
         "solver": "lsqr",
-        "shrinkage": "auto"
+        "shrinkage": 0.3
       },
-      "MCC_malla": 0.8012249932720057
+      "MCC_malla": 0.8246527153886068
     },
     "QDA": {
       "params": {
-        "reg_param": 0.05
+        "reg_param": 0.01
       },
-      "MCC_malla": 0.721644125092922
+      "MCC_malla": 0.737968264517584
     },
     "XGB": {
       "params": {
-        "n_estimators": 200,
-        "max_depth": 3,
-        "learning_rate": 0.005
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.001
       },
-      "MCC_malla": 0.8174218405483307
+      "MCC_malla": 0.8198560941519457
     }
   }
 }

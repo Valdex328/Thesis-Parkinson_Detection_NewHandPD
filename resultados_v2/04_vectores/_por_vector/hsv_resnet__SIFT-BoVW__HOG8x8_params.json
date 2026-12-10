@@ -12,9 +12,9 @@
     "LDA": {
       "params": {
         "solver": "lsqr",
-        "shrinkage": "auto"
+        "shrinkage": 0.5
       },
-      "MCC_malla": 0.7840585774131071
+      "MCC_malla": 0.8126861575192654
     },
     "QDA": {
       "params": {
@@ -24,7 +24,7 @@
     },
     "XGB": {
       "params": {
-        "n_estimators": 200,
+        "n_estimators": 100,
         "max_depth": 3,
         "learning_rate": 0.005
       },

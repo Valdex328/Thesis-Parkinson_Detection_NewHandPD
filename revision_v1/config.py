@@ -117,7 +117,10 @@ MALLAS = {
     # LDA: contracción fija además de la automática (Ledoit-Wolf); 'svd' se quita porque equivale a lsqr sin contracción
     'LDA': {'solver': ['lsqr'], 'shrinkage': [None, 'auto', 0.01, 0.1, 0.3, 0.5, 0.7, 0.9]},
     # QDA: más valores junto a 0 (0,05 se elegía al lado de 0, no ajustable) y por encima de 0,9
-    'QDA': {'reg_param': [0.0, 0.01, 0.02, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95, 0.99]},
+    # 0.0 (sin regularización) se quitó el 2026-12-10: la covarianza de la clase 0 es singular y no se pudo
+    # ajustar en ninguno de los 12 vectores, ni en la primera corrida ni en el reajuste (motor.py la marcó NaN,
+    # así que nunca fue elegible; quitarla no cambia ningún resultado). Ver resultados_v2/decisiones_reajuste.md
+    'QDA': {'reg_param': [0.01, 0.02, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95, 0.99]},
     # XGB: tasa de aprendizaje, profundidad y árboles por debajo de los mínimos elegidos (0,005; 2; 200)
     'XGB': {'n_estimators': [100, 200, 300, 500], 'max_depth': [1, 2, 3, 4, 6],
             'learning_rate': [0.001, 0.0025, 0.005, 0.01, 0.05, 0.1]},
