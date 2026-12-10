@@ -53,6 +53,47 @@ for i, (nombre, (desc, cuello)) in enumerate(vecs.items(), 1):
         filas.append(pd.DataFrame({'Candidato': nombre, 'Clasificador': c, 'fila': te, 'prob': prob}))
     pd.concat(filas).to_parquet(parc / f'{clave}_prueba.parquet', index=False)
 
+# %% reajuste parcial (malla ampliada de algunos clasificadores, 2026-12-09)
+# Con REVISION_REAJUSTAR=LDA,QDA,XGB se repiten la búsqueda en malla, la CV 5x5 y la prueba SOLO de esos
+# clasificadores y se reemplazan sus filas; los demás (RF) se conservan: las particiones y los Bloques son
+# deterministas (mismas semillas), así que sus resultados no cambian.
+REAJ = [c for c in os.environ.get('REVISION_REAJUSTAR', '').split(',') if c]
+if REAJ:
+    marca = '_'.join(sorted(REAJ))
+    for i, (nombre, (desc, cuello)) in enumerate(vecs.items(), 1):
+        clave = nombre.replace(' ', '').replace('+', '__')
+        if (parc / f'{clave}_reajuste_{marca}.ok').exists():
+            log(f'[{i}/{len(vecs)}] {nombre}: reajuste ya hecho')
+            continue
+        log(f'[{i}/{len(vecs)}] {nombre}: reajuste de {REAJ}')
+        comp = componentes_vector(desc, cuello)
+        mejores, malla_n = ajustar_hiperparametros(comp, clfs=REAJ)
+        malla_n.insert(0, 'Vector', nombre)
+        malla_n['params'] = malla_n['params'].astype(str)
+        malla_v = pd.read_csv(parc / f'{clave}_malla.csv')
+        pd.concat([malla_v[~malla_v.Clasificador.isin(REAJ)], malla_n]).to_csv(parc / f'{clave}_malla.csv', index=False)
+        pj = leer_json(parc / f'{clave}_params.json')
+        for c, (p, v) in mejores.items():
+            pj['mejores'][c] = {'params': p, 'MCC_malla': v}
+        guardar_json(pj, parc / f'{clave}_params.json')
+        params = {c: pj['mejores'][c]['params'] for c in REAJ}
+        met_n, pred_n = evaluar_candidatos({nombre: (comp, ['scaler'])}, clfs=REAJ, rep=None,
+                                           params={nombre: params}, guardar_pred=True)
+        met_v = pd.read_csv(parc / f'{clave}_cv.csv')
+        pd.concat([met_v[~met_v.Clasificador.isin(REAJ)], met_n]).to_csv(parc / f'{clave}_cv.csv', index=False)
+        oof_v = pd.read_parquet(parc / f'{clave}_oof.parquet')
+        pd.concat([oof_v[~oof_v.Clasificador.isin(REAJ)], pred_n]).to_parquet(parc / f'{clave}_oof.parquet', index=False)
+        te = filas_prueba()
+        filas = []
+        for c in REAJ:
+            b, modelo = entrenar_final(comp, c, params[c])
+            filas.append(pd.DataFrame({'Candidato': nombre, 'Clasificador': c, 'fila': te,
+                                       'prob': modelo.predict_proba(b.transform(te))[:, 1]}))
+        pru_v = pd.read_parquet(parc / f'{clave}_prueba.parquet')
+        pd.concat([pru_v[~pru_v.Clasificador.isin(REAJ)]] + filas).to_parquet(parc / f'{clave}_prueba.parquet',
+                                                                            index=False)
+        (parc / f'{clave}_reajuste_{marca}.ok').write_text('ok')
+
 # %% consolidar
 met = pd.concat([pd.read_csv(p) for p in sorted(parc.glob('*_cv.csv'))]).rename(columns={'Candidato': 'Vector'})
 oof = pd.concat([pd.read_parquet(p) for p in sorted(parc.glob('*_oof.parquet'))]).rename(columns={'Candidato': 'Vector'})

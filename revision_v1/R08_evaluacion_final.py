@@ -59,12 +59,28 @@ for nombre, df in (('cv_fuera_de_fold', o), ('prueba', pru[(pru.Vector == V) & (
     umbrales[f'brier_{nombre}'] = float(brier_score_loss(df['y'], df['prob']))
 pd.concat(cal).to_csv(out / 'calibracion_curva.csv', index=False)
 sat = []
+oof_v = oof[oof.Vector == V]
 for c, g in pru[pru.Vector == V].groupby('Clasificador'):
     p = g['prob'].values
+    q = oof_v[oof_v.Clasificador == c]['prob'].values
     sat.append({'Clasificador': c, 'saturadas_prueba_pct': 100 * float(((p < 0.01) | (p > 0.99)).mean()),
-                'brier_prueba': float(brier_score_loss(g['y'], p))})
+                'saturadas_cv_pct': 100 * float(((q < 0.01) | (q > 0.99)).mean()),
+                'entre_005_095_cv_pct': 100 * float(((q > 0.05) & (q < 0.95)).mean()),
+                'brier_prueba': float(brier_score_loss(g['y'], p)),
+                'brier_cv': float(brier_score_loss(oof_v[oof_v.Clasificador == c]['y'], q))})
 pd.DataFrame(sat).to_csv(out / 'saturacion_y_brier_por_clasificador.csv', index=False)
 guardar_json(umbrales, out / 'umbral_youden.json')
+
+# sensibilidad del umbral: J de Youden fuera de fold en función del umbral (todas las repeticiones y cada una)
+filas_j = []
+for u in np.round(np.concatenate([[0.01, 0.025], np.arange(0.05, 0.951, 0.05), [0.975, 0.99]]), 3):
+    for r, g in [('todas', o)] + [(int(r), g) for r, g in o.groupby('rep')]:
+        pr = g['prob'].values >= u
+        yy = g['y'].values
+        se = (pr & (yy == 1)).sum() / (yy == 1).sum()
+        es = (~pr & (yy == 0)).sum() / (yy == 0).sum()
+        filas_j.append({'umbral': u, 'repeticion': r, 'Sensibilidad': se, 'Especificidad': es, 'J': se + es - 1})
+pd.DataFrame(filas_j).to_csv(out / 'youden_curva_J.csv', index=False)
 
 # %% 3. prueba por imagen con IC por bootstrap por sujeto
 y_suj = pru.drop_duplicates('sujeto').set_index('sujeto')['y'].to_dict()

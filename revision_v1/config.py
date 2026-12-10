@@ -113,13 +113,18 @@ CONFIG_INICIAL = {
 CRITERIO_AJUSTE = 'MCC'
 MALLAS = {
     'RF': {'n_estimators': [200, 300, 500], 'max_depth': [3, 4, 6, 8, 12, None], 'min_samples_leaf': [1, 4, 8]},
-    'LDA': {'solver': ['svd', 'lsqr'], 'shrinkage': [None, 'auto']},
-    'QDA': {'reg_param': [0.0, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9]},
-    'XGB': {'n_estimators': [200, 300, 500], 'max_depth': [2, 3, 4, 6], 'learning_rate': [0.005, 0.01, 0.05, 0.1]},
+    # Ampliación 2026-12-09 (probabilidades saturadas y valores en el borde en la primera corrida):
+    # LDA: contracción fija además de la automática (Ledoit-Wolf); 'svd' se quita porque equivale a lsqr sin contracción
+    'LDA': {'solver': ['lsqr'], 'shrinkage': [None, 'auto', 0.01, 0.1, 0.3, 0.5, 0.7, 0.9]},
+    # QDA: más valores junto a 0 (0,05 se elegía al lado de 0, no ajustable) y por encima de 0,9
+    'QDA': {'reg_param': [0.0, 0.01, 0.02, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95, 0.99]},
+    # XGB: tasa de aprendizaje, profundidad y árboles por debajo de los mínimos elegidos (0,005; 2; 200)
+    'XGB': {'n_estimators': [100, 200, 300, 500], 'max_depth': [1, 2, 3, 4, 6],
+            'learning_rate': [0.001, 0.0025, 0.005, 0.01, 0.05, 0.1]},
 }
 if PRUEBA:
     MALLAS = {'RF': {'n_estimators': [50], 'max_depth': [3, None], 'min_samples_leaf': [1]},
-              'LDA': {'solver': ['svd', 'lsqr'], 'shrinkage': [None, 'auto']},
+              'LDA': {'solver': ['lsqr'], 'shrinkage': [None, 'auto', 0.5]},
               'QDA': {'reg_param': [0.1, 0.9]},
               'XGB': {'n_estimators': [50], 'max_depth': [2], 'learning_rate': [0.1]}}
 N_JOBS = int(os.environ.get('REVISION_N_JOBS', '4'))   # procesos en paralelo (16 GB de RAM: 4 es seguro)

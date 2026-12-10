@@ -99,3 +99,23 @@ Toda la carpeta `resultados_v2/` (CSV y JSON pequeños; se versiona con `git add
 - **R06 se interrumpe:** volver a ejecutarlo; salta los vectores ya terminados (`_por_vector/`).
 - **Prueba rápida del flujo completo con datos sintéticos** (no toca los datos reales):
   `python revision_v1/prueba_sintetica.py <carpeta_temporal>` (≈ 10 min).
+
+## Reajuste con mallas ampliadas (9 de diciembre)
+
+Tras la primera corrida, LDA y QDA tienen probabilidades saturadas (umbral de Youden inestable) y XGB quedó
+en el mínimo de su malla. Se amplían las mallas de LDA (contracción fija 0,01-0,9 además de `auto`), QDA
+(0,01; 0,02; 0,95; 0,99) y XGB (100 árboles, profundidad 1, tasas 0,001 y 0,0025). RF no cambia y se conserva.
+
+```
+git pull
+$env:REVISION_REAJUSTAR="LDA,QDA,XGB"
+python revision_v1/R06_vectores_ajuste_cv.py
+Remove-Item Env:REVISION_REAJUSTAR
+python revision_v1/R07_pruebas_estadisticas.py
+python revision_v1/R08_evaluacion_final.py
+python revision_v1/R09_control_edad.py
+python revision_v1/R10_interpretabilidad.py
+git add resultados_v2; git commit -m "Resultados del reajuste LDA, QDA y XGB"; git push
+```
+
+R06 en modo reajuste se puede reanudar (marca `_reajuste_LDA_QDA_XGB.ok` por vector).
