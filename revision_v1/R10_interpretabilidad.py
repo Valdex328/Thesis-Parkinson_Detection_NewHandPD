@@ -142,12 +142,14 @@ for fi, (c, m) in enumerate(modelos.items()):
         s_tr = pcas[g].transform(Xtr[:, sl]).ravel()
         grid = np.linspace(*np.percentile(s_tr, [5, 95]), C.ICE_PUNTOS)
         rec = pcas[g].inverse_transform(grid.reshape(-1, 1))
-        filas_ice = list(idx_shap) + [int(i) for i in casos_df[casos_df.Clasificador == c]['indice']]
-        for i in filas_ice:
+        # (indice, tipo): la muestra de SHAP y, aparte, los casos individuales. Si un caso también está en la muestra,
+        # se registra dos veces, una como 'muestra' y otra con el nombre del caso (antes quedaba solo como 'muestra').
+        filas_ice = [(int(i), 'muestra') for i in idx_shap] + \
+            [(int(i), t) for i, t in zip(casos_df[casos_df.Clasificador == c]['indice'], casos_df[casos_df.Clasificador == c]['caso'])]
+        for i, tipo in filas_ice:
             Xg = np.tile(Xte[i], (len(grid), 1))
             Xg[:, sl] = rec
             pr = m.predict_proba(Xg)[:, 1]
-            tipo = 'muestra' if i in idx_shap else casos_df[(casos_df.Clasificador == c) & (casos_df.indice == i)]['caso'].iloc[0]
             for gv, pv in zip(grid, pr):
                 ice_rows.append({'Clasificador': c, 'grupo': g, 'indice': int(i), 'tipo': tipo, 'meta': gv, 'prob': pv})
         dfi = pd.DataFrame([r for r in ice_rows if r['Clasificador'] == c and r['grupo'] == g])
