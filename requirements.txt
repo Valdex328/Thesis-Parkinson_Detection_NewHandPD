@@ -31,7 +31,7 @@ ipykernel==7.2.0
 jupyter_client==8.8.0
 jupyter_core==5.9.1
 
-# Para los notebooks de Colab (unet_efficientnet_colab, unet_resnet_colab):
+# Para los notebooks de Colab (03_unet_efficientnet_colab, 04_unet_resnet_colab):
 # gdown se instala automáticamente dentro de los notebooks al ejecutarlos en Colab.
 # Si los corres localmente, instala:
 #   pip install gdown

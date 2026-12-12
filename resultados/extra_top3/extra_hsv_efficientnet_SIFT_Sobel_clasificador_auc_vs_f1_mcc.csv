@@ -1,3 +1,0 @@
-Vector,Configuracion,elegido_F1_MCC,mejor_AUC_prueba,AUC_mejor_prueba,AUC_elegido_prueba,coincide_prueba,mejor_AUC_cv,AUC_mejor_cv,AUC_elegido_cv,coincide_cv
-vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,sin_tuning,RF,LDA,0.866635101010101,0.772885101010101,False,LDA,0.9640000000000001,0.952625,False
-vector_descseg-otsu_hsv_efficientnet_SIFT_Sobel,con_tuning,LDA,LDA,0.8671085858585859,0.8671085858585859,True,XGB,0.9586934400826447,0.958599173553719,False

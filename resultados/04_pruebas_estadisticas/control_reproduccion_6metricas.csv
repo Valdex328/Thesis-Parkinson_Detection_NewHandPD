@@ -1,5 +1,0 @@
-Configuracion,Validacion,entidad,n,dif_max_rank_sum,n_posiciones_distintas,mismo_primero
-sin_tuning,originales,Vector,12,6.0,0,True
-sin_tuning,originales,Clasificador,4,1.0,0,True
-con_tuning,todas,Vector,12,2.5,0,True
-con_tuning,todas,Clasificador,4,0.0,0,True

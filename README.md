@@ -2,7 +2,7 @@
 
 Trabajo de grado: sistema que clasifica a una persona como **sana** o **con enfermedad de Parkinson (EP)** a partir de imágenes de espirales y meandros dibujados a mano (dataset **NewHandPD with Signals**, Universidade Estadual de Londrina), combinando visión artificial clásica, una U-Net como extractor de características y clasificadores de *shallow learning*.
 
-El repositorio contiene el código, los notebooks, los resultados necesarios para la tesis y la documentación metodológica. **No incluye los datos** (imágenes, descriptores ni vectores, ~16 GB); ver [Reproducibilidad](#reproducibilidad).
+El repositorio contiene el código del pipeline completo, los notebooks y los resultados que usa la tesis. **No incluye los datos** (imágenes, descriptores ni cuellos de botella, varios GB); ver [Datos y entorno](#datos-y-entorno).
 
 ---
 
@@ -10,101 +10,186 @@ El repositorio contiene el código, los notebooks, los resultados necesarios par
 
 ```
 imágenes (espiral / meandro)
-   │  CLAHE · redimensión 224×224 · segmentación (Otsu o HSV) · data augmentation (solo entrenamiento)
+   │  CLAHE · redimensión 224×224 · segmentación (Otsu o HSV) · aumento de datos (solo entrenamiento)
    ▼
 ┌───────────────────────┬──────────────────────────────┬─────────────────────────┐
-│ Descriptor clásico    │ Bottleneck de una U-Net      │ Características clínicas │
-│ HOG 16x16 / 8x8 /     │ (EfficientNet-B1 o ResNet-18 │ edad, género, mano       │
-│ SIFT-BoVW + Sobel     │  con ASPP + CBAM)            │ dominante                │
-│ (HOG: PCA a 200 comp.)│                              │                          │
+│ Descriptor clásico    │ Cuello de botella de una     │ Características clínicas │
+│ HOG 4x4 / 8x8 / 16x16 │ U-Net (EfficientNet-B1 o     │ edad, género, mano       │
+│ Sobel-Hist · SIFT/ORB │ ResNet-18, con ASPP + CBAM)  │ dominante                │
+│ con BoVW · fusiones   │ 256 dimensiones              │                          │
 └───────────┬───────────┴──────────────┬───────────────┴────────────┬────────────┘
-            └──────────────── vector multimodal (459 columnas con HOG) ─────────┘
+            └──────────────── vector multimodal (12 candidatos) ───┘
                                          │
-              RF · LDA · QDA · XGBoost  (StratifiedGroupKFold K=5 por sujeto, GridSearchCV)
+              RF · LDA · QDA · XGBoost  (validación cruzada por sujeto, búsqueda en malla, criterio MCC)
                                          │
               Rank Sum (F1 + MCC) · Friedman · Wilcoxon-Holm · evaluación en el conjunto de prueba
                                          │
-              Interpretabilidad por bloque: permutación · SHAP · LIME · ICE/PDP
+              Interpretabilidad por grupo: permutación · SHAP · LIME · ICE/PDP
 ```
 
-**Protocolo.** División por sujeto: 66 personas (31 con EP y 35 sanas); **46 para entrenamiento** (4 048 imágenes: 368 originales + 3 680 aumentadas) y **20 para prueba** (160 imágenes originales: 72 de EP y 88 de sanos). La validación cruzada (K = 5, semilla 42) agrupa por sujeto, por lo que no hay fuga entre imágenes aumentadas y sus originales. El conjunto de prueba **no se usa para seleccionar**, solo para comparar y verificar. Las decisiones metodológicas están en [`docs/decisiones_metodologicas.md`](docs/decisiones_metodologicas.md).
+**Protocolo.** División por sujeto: 66 personas (31 con EP y 35 sanas); **46 para entrenamiento** (4 048 imágenes: 368 originales y 3 680 aumentadas) y **20 para prueba** (160 imágenes originales). El conjunto de prueba **no interviene en ninguna decisión**: ni en el ajuste de hiperparámetros, ni en la elección del descriptor, de la U-Net, del vector, del clasificador o del umbral; solo se usa para evaluar y para verificar. Reglas que lo garantizan:
+
+- Toda transformación que se ajusta con datos (vocabulario BoVW, PCA, escalador) se ajusta **dentro de cada fold**, solo con el entrenamiento de ese fold.
+- En cada fold se entrena con originales y aumentadas de los sujetos de entrenamiento y se valida **solo con las imágenes originales** de los sujetos de validación. La división es por sujeto, de modo que no hay fuga entre una imagen aumentada y su original.
+- La U-Net se entrena con 38 sujetos y se valida internamente con 8 (4 sanos y 4 con EP); su tasa de aprendizaje y su punto de control se eligen con esa validación.
+- Validación cruzada de 5 folds repetida 5 veces (25 particiones; la repetición 0 usa los folds base y las demás, semilla 42 + r), con los sujetos de cada fold congelados en `resultados/00_particiones/particiones.csv`.
+- El criterio de ajuste de hiperparámetros es el MCC y el umbral de Youden se estima con predicciones fuera de fold.
 
 ## Resultados principales
 
-Detalle completo y archivos en [`resultados/`](resultados/README.md).
+Detalle completo en [`resultados/`](resultados) (CSV y JSON sin redondear).
 
 | Etapa | Resultado |
 |---|---|
-| Descriptores (23 candidatos, Rank Sum F1+MCC) | HOG 16x16 (15) < SIFT-BoVW + Sobel-Hist Global (16) < HOG 8x8 (33,5). Sin ganador significativo. |
-| U-Net (4 variantes) | **EfficientNet + HSV** (Rank Sum 8; el rango posible es 8–32); ganador significativo (Wilcoxon-Holm p = 0,023). |
-| Vector multimodal con *fine tuning* (12 candidatos) | **EfficientNet + HSV + HOG 16x16** (Rank Sum 20), seguido de HOG 8x8 (23) y SIFT+Sobel (27). Las diferencias no son significativas; se resolvió con la regla de desempate (menor Rank Sum). |
-| Clasificador | **LDA** con *fine tuning* (ganador significativo en CV); sin *fine tuning*, RF por Rank Sum (sin ganador significativo). |
+| BoVW (script 02) | SIFT: k = 150 y 1 000 puntos clave; ORB: k = 50 y 250 puntos clave (elegidos con validación cruzada). |
+| Descriptores (23 candidatos, Rank Sum F1 + MCC) | HOG 16x16 (30), SIFT-BoVW + HOG 8x8 (51) y HOG 8x8 (53) pasan a los vectores multimodales. |
+| U-Net (4 variantes) | **ResNet-18 + Otsu** (Rank Sum 11), seguida de EfficientNet + HSV (16), ResNet + HSV (23) y EfficientNet + Otsu (30). |
+| Vector multimodal (12 candidatos) | **`otsu_resnet + HOG 8x8`**: empata en el primer puesto (Rank Sum 29) con `otsu_resnet + SIFT-BoVW + HOG 8x8`; se desempata por estabilidad (ver [`resultados/decisiones.md`](resultados/decisiones.md)). Las diferencias no son significativas. |
+| Clasificador | **LDA** (Rank Sum 34; RF 56, XGB 67, QDA 83). Friedman no significativo (p = 0,25). |
 
-**Sistema final** (EfficientNet + HSV + HOG 16x16, LDA con *fine tuning*):
+**Sistema final** (`otsu_resnet + HOG 8x8`, LDA), en el conjunto de prueba (20 sujetos, 160 imágenes) con umbral 0,5: sensibilidad 0,931; especificidad 0,659; F1 0,793; MCC 0,600; AUC-ROC 0,855 (IC 95 % por *bootstrap* por sujeto: 0,687 a 0,975). Por sujeto: 9 de 9 con EP y 7 de 11 sanos clasificados correctamente.
 
-| | AUC-ROC | F1 | MCC | Sensibilidad | Especificidad |
-|---|---|---|---|---|---|
-| Validación cruzada (46 sujetos) | 0,966 | 0,892 | 0,808 | 0,880 | 0,924 |
-| Prueba (20 sujetos, umbral 0,5) | 0,883 [IC 95 %: 0,738; 0,985] | 0,810 | 0,636 | 0,944 | 0,682 |
-
-![Curvas ROC en prueba](resultados/04_evaluacion_final/roc_vector_final.png)
-
-**Limitaciones que conviene tener presentes** (se discuten en los notebooks):
-- El rendimiento en prueba es menor que en validación cruzada (AUC medio 0,81 frente a 0,95), principalmente por la especificidad.
-- La selección del vector **no se confirma** con el conjunto de prueba (correlación de Spearman entre el Rank Sum en CV y en prueba no significativa); el conjunto de prueba es pequeño (20 sujetos, 160 imágenes no independientes) y los intervalos son anchos.
-- Con 8 bloques (4 clasificadores × 2 métricas) la prueba de Wilcoxon no puede alcanzar significancia frente a 11 rivales (p mínimo ajustado de Holm: 0,086).
-- El *fine tuning* usa `GridSearchCV` sin validación cruzada anidada.
+**Limitaciones que conviene tener presentes:**
+- El rendimiento en prueba es menor que en validación cruzada, principalmente por la especificidad.
+- La selección del vector **no se confirma** con el conjunto de prueba (correlación de Spearman entre el Rank Sum en CV y en prueba no significativa: `resultados/05_pruebas/verificacion_prueba.json`); el conjunto de prueba es pequeño y sus 160 imágenes no son independientes.
 - Los modelos entrenados (PCA, escalador y clasificador) no se guardan en el repositorio.
 
 ## Estructura del repositorio
 
 ```
 .
-├── notebooks/                  Pipeline completo, numerado en el orden de ejecución
-│   ├── 01_preprocesamiento.ipynb
-│   ├── 02a_descriptores_cv.ipynb · 02b_descriptores_rank_sum.ipynb · 02c_caracteristicas_clinicas.ipynb
-│   ├── 02d_unet_efficientnet_colab.ipynb · 02e_unet_resnet_colab.ipynb · 02f_clasificadores_bottleneck_colab.ipynb
-│   ├── 02g_unet_rank_sum.ipynb · 02h_vectores_multimodales.ipynb
-│   ├── 03a_clasificadores_multimodal.ipynb · 03b_evaluacion_manual_vectores.ipynb
-│   ├── 04a_pruebas_estadisticas.ipynb · 04b_interpretabilidad_hog16x16.ipynb
-│   └── extra/                  Interpretabilidad de los otros dos vectores del top 3 (HOG 8x8, SIFT+Sobel)
-├── scripts/
-│   ├── exportar_resultados_multimodal.py     Métricas por fold y predicciones de prueba (12 vectores × 4 clasificadores)
-│   └── figuras_importancia_bloques.py        Figuras de importancia por bloque con orden fijo de filas
-├── resultados/                 Solo lo necesario para la tesis (ver resultados/README.md)
-├── docs/                       Objetivos y decisiones metodológicas
-├── archivo/                    Resultados y notebooks obsoletos o no usados (conservados por trazabilidad)
-└── requirements.txt
+├── README.md
+├── requirements.txt
+├── notebooks/                      Entradas del pipeline que no son scripts
+│   ├── 01_preprocesamiento.ipynb           imágenes procesadas, máscaras, aumento de datos, HOG y Sobel-Hist
+│   ├── 02_caracteristicas_clinicas.ipynb   edad, género y mano dominante por imagen
+│   ├── 03_unet_efficientnet_colab.ipynb    U-Net EfficientNet-B1 (Colab, GPU)
+│   └── 04_unet_resnet_colab.ipynb          U-Net ResNet-18 (Colab, GPU)
+├── src/                            Código compartido
+│   ├── config.py                           semillas, rutas, mallas, criterio de ajuste, repeticiones
+│   ├── comun.py                            índice de imágenes, particiones, bloques por fold, BoVW, Rank Sum
+│   ├── motor.py                            búsqueda en malla y validación cruzada en paralelo
+│   └── vectores.py                         definición de los vectores multimodales
+├── scripts/                        Pipeline numerado en el orden de ejecución
+│   ├── 00_particiones.py … 11_csv_clinicos.py
+│   └── prueba_sintetica.py                 prueba de punta a punta con datos sintéticos
+├── resultados/                     Resultados de cada etapa (se versionan)
+└── datos/                          Salidas pesadas intermedias (no se versionan)
 ```
 
-## Reproducibilidad
+La numeración de los scripts deja libre el **04**: es el entrenamiento de la U-Net, que se hace en los notebooks `03` y `04` (Google Colab) y se ejecuta entre el script 03 y el 05. Los números de los notebooks y los de los scripts son independientes.
 
-1. **Datos (no incluidos).** Descargar *NewHandPD with Signals* y colocar en la raíz del proyecto `Spiral/`, `Meander/` (con `NewSpiral_fixed.csv` y `NewMeander_fixed.csv`), `Circle/` y `TempSignals/`.
-2. **Entorno.** Python 3.12 y `pip install -r requirements.txt`. Los notebooks `02d`, `02e` y `02f` se ejecutan en Google Colab (U-Net con PyTorch).
-3. **Orden de ejecución** (los notebooks localizan la raíz del repositorio por sí mismos, se pueden abrir desde la raíz o desde `notebooks/`):
+## Datos y entorno
 
-   | Paso | Notebook | Produce |
-   |---|---|---|
-   | 1 | `01_preprocesamiento` (ejecutar con `MASK_MODE='single'` y con `'dual_rgb'`) | imágenes procesadas, `train/test_images.npz` y descriptores en `tesis_gray_single/` (Otsu) y `tesis_gray_dual_rgb/` (HSV) |
-   | 2 | `02a`, `02b`, `02c` | selección de descriptores (Rank Sum) y características clínicas en `tesis_features/` |
-   | 3 | `02d`, `02e` (Colab), `02f`, `02g` | bottlenecks de la U-Net (`bottleneck_*.npz`) y Rank Sum de las 4 variantes |
-   | 4 | `02h_vectores_multimodales` | `vectores_multimodales/*.npz` |
-   | 5 | `03a_clasificadores_multimodal` | CV, *fine tuning* (3–4 h) → `resultados/03_clasificacion/` |
-   | 6 | `python scripts/exportar_resultados_multimodal.py` | `resultados/03_clasificacion/exportados/` (reanuda desde `_parciales/` si se interrumpe) |
-   | 7 | `04a_pruebas_estadisticas` | Rank Sum, Friedman, Wilcoxon-Holm, consistencia CV–prueba, ROC, Youden, AUC con IC |
-   | 8 | `04b_interpretabilidad_hog16x16` | permutación, SHAP, LIME, ICE/PDP del vector final |
+1. **Dataset (no incluido).** Descargar *NewHandPD with Signals* y colocar en la raíz del repositorio `Spiral/` y `Meander/` (imágenes y los CSV corregidos `NewSpiral_fixed.csv` y `NewMeander_fixed.csv`). Para el script 11 también se necesitan los CSV **originales** (`Spiral/NewSpiral.csv` y `Meander/NewMeander.csv`); si están en otra carpeta, ajustar `CSV_CLINICOS_ORIGINALES` en `src/config.py`.
+2. **Entorno.** Python 3.12 y `pip install -r requirements.txt`. Los notebooks `03` y `04` se ejecutan en Google Colab (GPU T4, PyTorch).
+3. **Variables de entorno** (opcionales):
 
-   Los pasos 5 y 8 son los más lentos; `04a` se ejecuta en minutos a partir de los CSV exportados.
-4. **Semillas.** 42 en divisiones, modelos, SHAP, LIME y bootstrap.
+   | Variable | Efecto |
+   |---|---|
+   | `TESIS_RAIZ` | Carpeta raíz de los datos y de las salidas (por defecto, la del repositorio, donde está `requirements.txt`). |
+   | `TESIS_N_JOBS` | Procesos en paralelo (4 por defecto; con 16 GB de RAM, bajar a 2 si la memoria se llena). |
+   | `TESIS_REAJUSTAR` | Lista de clasificadores (por ejemplo `LDA,QDA,XGB`) cuya búsqueda en malla, validación cruzada 5 × 5 y prueba se repiten en el script 06 conservando los demás. |
+   | `TESIS_PRUEBA` | Con `1` reduce mallas y repeticiones; lo usa `scripts/prueba_sintetica.py`. |
 
-> Los archivos `.npz`, los descriptores (130 MB – 3,6 GB cada uno) y las imágenes están excluidos por tamaño (`.gitignore`). Los resultados ya calculados sí están en `resultados/`, de modo que el análisis estadístico y las figuras se pueden revisar sin repetir el pipeline.
+4. Todos los comandos se ejecutan **desde la raíz del repositorio y en una terminal** (más estable que el modo interactivo en corridas largas). En PowerShell: `$env:TESIS_N_JOBS=2`; en cmd: `set TESIS_N_JOBS=2`.
 
-## Documentación
+## Orden de ejecución
 
-- [`docs/Project_context.md`](docs/Project_context.md): objetivos de la tesis.
-- [`docs/decisiones_metodologicas.md`](docs/decisiones_metodologicas.md): protocolo, criterios de selección y de desempate, y transparencia sobre qué se vio antes de fijar cada criterio.
-- [`resultados/README.md`](resultados/README.md): dónde está cada resultado y qué notebook lo produce.
-- [`archivo/README.md`](archivo/README.md): qué se archivó y por qué.
+Los pasos 4 y 5 (Colab) corren en paralelo con los pasos 6 a 8 (local). El paso 9 necesita los cuellos de botella del paso 5.
+
+| Paso | Dónde | Qué se ejecuta | Tiempo aprox. | Produce |
+|---|---|---|---|---|
+| 1 | Local | `notebooks/01_preprocesamiento.ipynb`, con `MASK_MODE='single'` (Otsu) y con `'dual_rgb'` (HSV) | horas (HOG 4x4 es lo más lento) | `tesis_gray_single/` y `tesis_gray_dual_rgb/` con las tablas HOG y Sobel-Hist (`.parquet`/`.csv`) y `processed_images/{train,test}_images.npz` |
+| 2 | Local | `notebooks/02_caracteristicas_clinicas.ipynb` | segundos | `tesis_features/clinical_features_{spiral,meander}.csv` |
+| 3 | Local | `python scripts/00_particiones.py` | segundos | `resultados/00_particiones/` (imprime los 8 sujetos de validación de la U-Net) |
+| 4 | Colab | `notebooks/03_unet_efficientnet_colab.ipynb` con `MASCARA='gray_dual_rgb'` y `LR_CANDIDATAS=[1e-3, 3e-4, 1e-4]` | 3 entrenamientos | tasa elegida para EfficientNet-B1 |
+| 5 | Colab | `notebooks/04_unet_resnet_colab.ipynb`, igual (otra sesión o cuenta, en paralelo); después, cada notebook con `MASCARA='gray_single'` y `LR_CANDIDATAS=[tasa elegida]` | 1 entrenamiento cada uno | `bottleneck_features.npz`, `metricas_prueba.json` y `seleccion_lr.json` en Drive |
+| 6 | Local | `python scripts/01_bovw_descriptores_locales.py` | 15–40 min | `datos/bovw/` |
+| 7 | Local | `python scripts/02_bovw_malla.py` | 1,5–3 h | `resultados/01_bovw/` |
+| 8 | Local | `python scripts/03_descriptores_seleccion.py` | 1–2 h | `resultados/02_descriptores/` (3 descriptores) |
+| 9 | Local | copiar los cuellos de botella (ver abajo) y `python scripts/05_unet_seleccion.py` | 5–10 min | `resultados/03_unet/` |
+| 10 | Local | `python scripts/06_vectores_ajuste_cv.py` (reanudable) | 2–4 h | `resultados/04_vectores/` |
+| 11 | Local | `python scripts/07_pruebas_estadisticas.py` | segundos | `resultados/05_pruebas/` |
+| 12 | Local | `python scripts/08_evaluacion_final.py` | 1–3 min | `resultados/06_evaluacion_final/` |
+| 13 | Local | `python scripts/09_control_edad.py` | 20–40 min | `resultados/07_control_edad/` |
+| 14 | Local | `python scripts/10_interpretabilidad.py` | 30–90 min | `resultados/08_interpretabilidad/` |
+| 15 | Local | `python scripts/11_csv_clinicos.py` (en cualquier momento) | segundos | `resultados/09_csv_clinicos/` |
+
+### Colab (pasos 4 y 5)
+
+1. Abrir el notebook desde GitHub o subirlo. Entorno con GPU T4.
+2. En la celda **CONFIGURAR AQUÍ** pegar el enlace de la carpeta de Drive con `train_images.npz` y `test_images.npz` de la máscara elegida (`GDRIVE_URLS`).
+3. Comprobar que la lista de sujetos de validación que imprime la celda de *DataLoader* coincide con la que imprimió `scripts/00_particiones.py`. Si no coincide, pegar la del script 00 en `VAL_SUJETOS_MANUAL`.
+4. Ejecutar todo. Cada tasa queda guardada en Drive (`MyDrive/Tesis_Parkinson/unet_<backbone>_<máscara>/`); si Colab se desconecta, al volver a ejecutar se salta lo que ya terminó.
+5. La tasa elegida está en `seleccion_lr.json` (menor pérdida de la validación interna).
+
+### Cuellos de botella al equipo local (antes del script 05)
+
+De cada carpeta de Drive `unet_<backbone>_<máscara>/`, copiar `bottleneck_features.npz`, `metricas_prueba.json` y `seleccion_lr.json` a:
+
+| Drive | Local |
+|---|---|
+| `unet_efficientnet_gray_single/` | `datos/unet/efficientnet_gray_single/` |
+| `unet_resnet_gray_single/` | `datos/unet/resnet_gray_single/` |
+| `unet_efficientnet_gray_dual_rgb/` | `datos/unet/efficientnet_gray_dual_rgb/` |
+| `unet_resnet_gray_dual_rgb/` | `datos/unet/resnet_gray_dual_rgb/` |
+
+### Prueba de punta a punta con datos sintéticos
+
+```
+python scripts/prueba_sintetica.py <carpeta_temporal>
+```
+
+Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falsos en una carpeta temporal, ejecuta los scripts 00 a 11 con mallas y repeticiones reducidas (≈ 10 min) y no toca los datos reales ni `resultados/`.
+
+## Qué hace cada script
+
+| Script | Qué hace |
+|---|---|
+| `00_particiones.py` | Congela las particiones: clase, conjunto, fold de cada repetición (el 0 sale de `resultados/00_particiones/folds_base.csv`) y sujetos de validación interna de la U-Net. |
+| `01_bovw_descriptores_locales.py` | Extrae los descriptores locales SIFT y ORB de cada imagen para cada máximo de puntos clave; comprueba antes que el preprocesamiento replicado coincide con el del notebook 01 (HOG 16x16). No ajusta vocabularios. |
+| `02_bovw_malla.py` | Malla de BoVW (vocabulario 10 a 300, 250 a 2 000 puntos) con el vocabulario ajustado dentro de cada fold; elige la combinación de menor Rank Sum por descriptor. |
+| `03_descriptores_seleccion.py` | 23 descriptores candidatos (individuales y fusiones) con 4 clasificadores; PCA y vocabulario dentro de cada fold; elige los 3 de menor Rank Sum. |
+| `05_unet_seleccion.py` | Validación cruzada de las 4 variantes de U-Net y Rank Sum; reúne Dice e IoU en prueba. |
+| `06_vectores_ajuste_cv.py` | 12 vectores multimodales: búsqueda en malla (criterio MCC), validación cruzada 5 × 5, modelo final y predicciones en prueba, Rank Sum de vectores y de clasificadores. |
+| `07_pruebas_estadisticas.py` | Friedman con Iman-Davenport, W de Kendall y Wilcoxon-Holm con bloques = particiones; verificación de la selección en el conjunto de prueba. |
+| `08_evaluacion_final.py` | Umbral de Youden con predicciones fuera de fold, calibración, métricas con IC por *bootstrap* por sujeto, evaluación por sujeto. |
+| `09_control_edad.py` | Piso de la edad, ablación por grupos, ¿el cuello de botella codifica la edad?, subconjunto de 38 años o más. |
+| `10_interpretabilidad.py` | Permutación, SHAP, LIME e ICE/PDP por grupo (descriptor, cuello de botella, clínico) del sistema seleccionado. |
+| `11_csv_clinicos.py` | Documenta las correcciones de los CSV clínicos originales de NewHandPD. |
+
+## Criterios de decisión
+
+- **Rank Sum.** Menor es mejor; los empates comparten posición. Métricas: F1 y MCC. En la verificación con el conjunto de prueba hay 8 bloques (4 clasificadores × 2 métricas); con 8 bloques el p mínimo de Wilcoxon es 0,0078, por lo que Wilcoxon-Holm frente a 11 rivales no puede dar significancia: se reporta con esa limitación. En validación cruzada los bloques son las 25 particiones.
+- **Regla de desempate** cuando no hay ganador significativo (Friedman no significativo, o Wilcoxon-Holm no separa al primero del resto), en este orden: (1) menor suma de rangos F1 + MCC; (2) mayor estabilidad (menor desviación estándar de F1 y MCC entre folds); (3) mayor simplicidad (menor dimensión del vector o modelo más simple); (4) el conjunto de prueba solo como último desempate. Sin diferencias significativas es una conclusión válida.
+- **Consistencia CV frente a prueba** (definida antes de ver los resultados de prueba): para los vectores, correlación de Spearman entre el Rank Sum en CV y en prueba con p < 0,05 **y** el vector elegido queda entre los 3 mejores en prueba; para los clasificadores (n = 4), el elegido debe quedar entre los 2 primeros. Si no se cumple se dice "la selección no se confirma".
+- **Semillas.** 42 en divisiones, modelos, SHAP, LIME y *bootstrap*; las repeticiones de la validación cruzada usan 42 + r.
+
+## Resultados
+
+[`resultados/`](resultados) se versiona y es la base de las tablas y figuras de la tesis.
+
+| Carpeta | Contenido | Script |
+|---|---|---|
+| `00_particiones/` | `particiones.csv` (sujeto, clase, conjunto, fold de cada repetición, validación interna de la U-Net), `resumen_particiones.json` y `folds_base.csv` (folds de la repetición 0) | `00` |
+| `01_bovw/` | Métricas por fold de la malla de BoVW, Rank Sum de SIFT y ORB, combinación elegida | `02` |
+| `02_descriptores/` | Métricas por fold y Rank Sum de los 23 candidatos, los 3 seleccionados | `03` |
+| `03_unet/` | Métricas por fold y Rank Sum de las 4 variantes, Dice e IoU en prueba, la variante elegida | `05` |
+| `04_vectores/` | Hiperparámetros elegidos y malla completa, métricas por partición (25), predicciones fuera de fold y en prueba, Rank Sum de vectores y clasificadores, sistema seleccionado (`_por_vector/` guarda el avance por vector) | `06` |
+| `05_pruebas/` | Friedman, Wilcoxon-Holm, W de Kendall, p mínimos, consistencia CV–prueba y métricas en prueba con umbral 0,5 | `07` |
+| `06_evaluacion_final/` | Umbral de Youden, calibración (Brier), métricas por imagen y por sujeto con IC, curvas ROC y diferencias de AUC | `08` |
+| `07_control_edad/` | Piso de la edad, ablación por grupos, regresión de la edad desde el cuello de botella | `09` |
+| `08_interpretabilidad/` | Importancia por grupo (permutación, SHAP), LIME (casos y 160 imágenes), ICE y PDP | `10` |
+| `09_csv_clinicos/` | Correcciones de los CSV clínicos y consistencia por sujeto | `11` |
+| `decisiones.md` | Situaciones que aparecieron al ejecutar el ajuste (QDA no ajustable, empate en el primer puesto) | |
+
+## Si algo falla
+
+- **El script 01 se detiene en la verificación del HOG:** el preprocesamiento replicado no coincide con el del notebook 01; revisar que las imágenes sean las mismas y los parámetros de `src/config.py`.
+- **Memoria llena en el script 03:** bajar `TESIS_N_JOBS` a 2 (los candidatos con HOG 4x4 ya corren en serie).
+- **El script 06 se interrumpe:** volver a ejecutarlo; salta los vectores ya terminados (`resultados/04_vectores/_por_vector/`).
+- **Faltan las carpetas de descriptores:** `src/config.py` busca `tesis_gray_dual_rgb/` y, si no existe, `tesis_gray_single/` (los HOG y Sobel son idénticos en ambas).
 
 ## Autor
 

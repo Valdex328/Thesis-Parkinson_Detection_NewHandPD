@@ -34,7 +34,7 @@ AllCompressed/
 Output/
 Output_Fixed/
 
-# ── Datos procesados (generados por preprocesamiento_tesis.ipynb) ──
+# ── Datos procesados (generados por el notebook 01_preprocesamiento) ──
 tesis_gray_single/
 tesis_gray_dual_rgb/
 tesis_features/
@@ -87,10 +87,9 @@ sobel_hist_*.csv
 # Articulos de referencia (PDF con derechos de autor): no se versionan
 docs/references/*.pdf
 
-# Parciales de reanudacion de scripts/exportar_resultados_multimodal.py
-resultados/03_clasificacion/exportados/_parciales/
-# (ubicacion anterior, por si queda alguna carpeta local)
-resultados_exportados/_parciales/
+# Restos locales de versiones anteriores del repositorio (carpetas que ya no se versionan)
+resultados/03_clasificacion/
+resultados_exportados/
 
-# ── Revisión V1: datos pesados intermedios (no se versionan) ──
-revision_v1_datos/
+# ── Salidas pesadas intermedias de los scripts (cuellos de botella, BoVW, índice): no se versionan ──
+datos/
