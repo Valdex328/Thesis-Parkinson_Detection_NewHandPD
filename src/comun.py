@@ -408,9 +408,18 @@ def ajustar_y_predecir(pasos, clf, Xtr, ytr, Xev):
 
 
 # =============================================================================== Rank Sum
-def rank_sum(df, entidad, por, metricas=C.METRICAS_RANK_SUM, sufijo='_mean'):
+def rank_sum(df, entidad, por, metricas=C.METRICAS_RANK_SUM, sufijo='_mean', dimensiones=None, costo=None):
     """Ordena `entidad` dentro de cada grupo de `por` en cada métrica (rango 1 = mejor) y suma los
-    rangos. Devuelve también la suma de rangos por métrica."""
+    rangos. Devuelve también la suma de rangos por métrica.
+
+    El orden final aplica la regla de desempate del protocolo (README, "Criterios de decisión"):
+      1. menor suma de rangos (`rank_sum`);
+      2. mayor estabilidad: menor `std_prom`, el promedio sobre los grupos de `por` de la desviación
+         estándar de las métricas (columnas `<métrica>_std` de `df`; si faltan, se omite este criterio);
+      3. mayor simplicidad: menor dimensión, si se pasa `dimensiones` ({entidad: dimensión});
+      4. menor costo, si se pasa `costo` ({entidad: número o tupla}; p. ej. (puntos clave, palabras) en BoVW);
+      5. nombre (solo para que el orden sea determinista).
+    La columna `posicion` sigue reportando los empates de la suma de rangos (método 'min')."""
     cols = [f'{m}{sufijo}' for m in metricas]
     marcos = []
     for _, sub in df.groupby(por):
@@ -420,8 +429,27 @@ def rank_sum(df, entidad, por, metricas=C.METRICAS_RANK_SUM, sufijo='_mean'):
     out = pd.concat(marcos).groupby(entidad)[cols].sum()
     out.columns = [f'rangos_{m}' for m in metricas]
     out['rank_sum'] = out.sum(axis=1)
-    out = out.sort_values('rank_sum').reset_index()
-    out['posicion'] = out['rank_sum'].rank(method='min').astype(int)
+    out = out.reset_index()
+    cols_std = [f'{m}_std' for m in metricas]
+    if all(c in df.columns for c in cols_std):
+        est = df.assign(_s=df[cols_std].mean(axis=1)).groupby(entidad)['_s'].mean()
+        out['std_prom'] = out[entidad].map(est).values
+    if dimensiones is not None:
+        out['dimension'] = out[entidad].map(dimensiones).values
+    costo_t = {k: tuple(np.atleast_1d(v).tolist()) for k, v in costo.items()} if costo is not None else None
+    claves = []
+    for _, f in out.iterrows():
+        k = [round(float(f['rank_sum']), 9)]
+        if 'std_prom' in out:
+            k.append(round(float(f['std_prom']), 12))
+        if dimensiones is not None:
+            k.append(float(f['dimension']) if pd.notna(f['dimension']) else np.inf)
+        if costo_t is not None:
+            k.extend(costo_t.get(f[entidad], (np.inf,)))
+        k.append(str(f[entidad]))
+        claves.append(tuple(k))
+    out = out.iloc[sorted(range(len(out)), key=lambda i: claves[i])].reset_index(drop=True)
+    out['posicion'] = out['rank_sum'].round(9).rank(method='min').astype(int)
     return out
 
 

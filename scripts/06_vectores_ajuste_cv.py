@@ -16,7 +16,7 @@ import pandas as pd
 import config as C
 from comun import filas_prueba, guardar_json, indice, leer_json, log, rank_sum, resumen_cv, y_todas
 from motor import ajustar_hiperparametros, entrenar_final, evaluar_candidatos
-from vectores import componentes_vector, vectores_seleccionados
+from vectores import componentes_vector, dimension_vector, vectores_seleccionados
 
 out = C.DIR_RES / '04_vectores'
 parc = out / '_por_vector'
@@ -115,7 +115,9 @@ res = resumen_cv(met, ['Vector', 'Clasificador'])
 res.to_csv(out / 'cv_resumen_25_particiones.csv', index=False)
 res0 = resumen_cv(met[met.rep == 0], ['Vector', 'Clasificador'])
 res0.to_csv(out / 'cv_resumen_folds_base.csv', index=False)
-rs_v = rank_sum(res, 'Vector', 'Clasificador')
+# desempate (ver comun.rank_sum): suma de rangos, estabilidad, dimensión
+dims = {n: dimension_vector(d, k) for n, (d, k) in vecs.items()}
+rs_v = rank_sum(res, 'Vector', 'Clasificador', dimensiones=dims)
 rs_c = rank_sum(res, 'Clasificador', 'Vector')
 rs_c_todas = rank_sum(res, 'Clasificador', 'Vector', metricas=C.METRICAS)   # descriptivo: las 6 métricas
 rs_v.to_csv(out / 'rank_sum_vectores.csv', index=False)

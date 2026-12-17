@@ -34,21 +34,29 @@ Notas sobre tres situaciones que aparecieron al ejecutar el ajuste de LDA, QDA y
   (`TESIS_N_JOBS` = 4 por defecto; sin avisos "worker stopped").
 - Scripts 07 a 10: 01:52 a 02:08, código de salida 0 en los cuatro, sin errores ni avisos de memoria.
 
-## 3. Empate en el primer puesto del Rank Sum de vectores (sin cambio de código)
+## 3. Empate en el primer puesto del Rank Sum de vectores (desempate ahora en el código)
 
 - **Qué pasó.** Con las mallas ampliadas, `otsu_resnet + HOG 8x8` y `otsu_resnet + SIFT-BoVW + HOG 8x8`
-  empatan exactamente en Rank Sum (29). `comun.rank_sum` ordena con `sort_values` sin criterio de desempate,
-  así que el script eligió el primero por orden alfabético del nombre (`otsu_resnet + HOG 8x8`), no por la
-  regla de desempate del protocolo (sección "Criterios de decisión" del `README.md`: Rank Sum, estabilidad,
-  simplicidad, prueba).
+  empatan exactamente en Rank Sum (29). Cuando se ejecutó el script 06, `comun.rank_sum` ordenaba solo por la
+  suma de rangos (`sort_values`), así que el empate se resolvió por orden alfabético del nombre
+  (`otsu_resnet + HOG 8x8`), no por la regla de desempate del protocolo (sección "Criterios de decisión" del
+  `README.md`: Rank Sum, estabilidad, simplicidad, prueba).
 - **Análisis.** Se aplicó a mano la regla con la definición de estabilidad (media sobre los 4 clasificadores
   de la desviación estándar de F1 y de MCC; `std_prom` = promedio de ambas), sin mirar la prueba:
   - con las 25 particiones: `otsu_resnet + HOG 8x8` 0,1037 frente a 0,1080 → gana HOG 8x8;
   - con los 5 folds base: 0,1136 frente a 0,1204 → gana HOG 8x8;
   - simplicidad (criterio 3, no hace falta llegar): HOG 8x8 solo tiene menos dimensiones que
     SIFT-BoVW + HOG 8x8.
-- **Qué se hizo.** Nada en el código: la regla da el mismo vector que eligió el script, así que
-  `04_vectores/seleccion_sistema.json` es correcto. Se documenta aquí que la coincidencia no es por diseño
-  del script.
-- **Efecto.** Ninguno en esta corrida. Si en una futura corrida hubiera empate, conviene implementar el
-  desempate en `rank_sum` (no se hizo para no tocar la regla de selección sin pedirlo).
+- **Qué se hizo.** La regla se pasó al código: `comun.rank_sum` ahora ordena por (1) menor suma de rangos,
+  (2) menor `std_prom` (columna nueva en la salida), (3) menor dimensión si se pasa un diccionario de
+  dimensiones (script 06 lo pasa para los vectores) y (4) menor costo en BoVW (menos puntos clave y menos
+  palabras; script 02). La columna `posicion` sigue reportando los empates de la suma de rangos.
+- **Verificación.** Se recalcularon los Rank Sum desde los CSV de resultados (`cv_resumen_25_particiones.csv`,
+  `descriptores_resumen_cv.csv`, `unet_resumen_cv.csv`, `bovw_resumen_cv.csv`), sin reescribirlos: ninguna
+  selección cambia (vector `otsu_resnet + HOG 8x8` con 0,1037 frente a 0,1080; clasificador LDA; descriptores
+  HOG 16x16, SIFT-BoVW + HOG 8x8 y HOG 8x8; U-Net `otsu_resnet`; SIFT k = 150 con 1 000 puntos y ORB k = 50 con
+  250 puntos). En SIFT, las configuraciones con 1 000, 1 500 y 2 000 puntos empatan en todo salvo el costo, y el
+  desempate por costo deja 1 000.
+- **Efecto.** El mismo resultado de antes, pero ahora por la regla del protocolo y no por el orden alfabético.
+  `04_vectores/seleccion_sistema.json` no cambia. Los CSV de Rank Sum de una próxima corrida traerán columnas
+  adicionales (`std_prom` y, en vectores, `dimension`).

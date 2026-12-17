@@ -34,7 +34,10 @@ res = resumen_cv(met, ['Candidato', 'Descriptor', 'k', 'puntos', 'Clasificador']
 res.to_csv(out / 'bovw_resumen_cv.csv', index=False)
 eleccion = {}
 for desc in ['SIFT', 'ORB']:
-    rs = rank_sum(res[res.Descriptor == desc], 'Candidato', 'Clasificador')
+    sub = res[res.Descriptor == desc]
+    # desempate final: menor costo = menos puntos clave y, luego, menos palabras (ver comun.rank_sum)
+    costo = {c: (int(p), int(k)) for c, p, k in sub[['Candidato', 'puntos', 'k']].drop_duplicates().itertuples(index=False)}
+    rs = rank_sum(sub, 'Candidato', 'Clasificador', costo=costo)
     rs.to_csv(out / f'bovw_rank_sum_{desc}.csv', index=False)
     mejor = rs.iloc[0]['Candidato']
     _, k, p = mejor.split('|')

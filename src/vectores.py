@@ -1,6 +1,6 @@
 """Definición de los vectores multimodales (ajustados dentro de cada partición)."""
 import config as C
-from comun import leer_json
+from comun import bloque_fijo, leer_json
 
 
 def componentes_descriptor(nombre_descriptor):
@@ -28,6 +28,18 @@ def componentes_vector(descriptor, cuello, con_descriptor=True, con_cuello=True,
     if con_clinico:
         comps.append({'tipo': 'clinico', 'grupo': 'clinico'})
     return comps
+
+
+def dimension_vector(descriptor, cuello):
+    """Dimensión nominal del vector completo (criterio de simplicidad del desempate): BoVW = k;
+    descriptor con PCA = PCA_COMPONENTES; descriptor sin PCA, su ancho; cuello de botella = 256 y 3 clínicas."""
+    d = 0
+    for c in componentes_descriptor(descriptor):
+        if c['tipo'] == 'bovw':
+            d += c['k']
+        else:
+            d += C.PCA_COMPONENTES if c['pca'] else bloque_fijo(c['nombre']).shape[1]
+    return d + 256 + len(C.COLUMNAS_CLINICAS)
 
 
 def nombre_vector(descriptor, cuello):
