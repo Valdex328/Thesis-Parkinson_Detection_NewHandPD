@@ -1,6 +1,6 @@
 # Detección automática de la enfermedad de Parkinson a partir de trazados manuales
 
-Trabajo de grado: sistema que clasifica a una persona como **sana** o **con enfermedad de Parkinson (EP)** a partir de imágenes de espirales y meandros dibujados a mano (dataset **NewHandPD with Signals**, Universidade Estadual de Londrina), combinando visión artificial clásica, una U-Net como extractor de características y clasificadores de *shallow learning*.
+Trabajo de grado: sistema que clasifica a una persona como **sana** o **con enfermedad de Parkinson (EP)** a partir de imágenes de espirales y meandros dibujados a mano (dataset **NewHandPD with Signals**, Universidade Estadual Paulista (UNESP)), combinando visión artificial clásica, una U-Net como extractor de características y clasificadores de *shallow learning*.
 
 El repositorio contiene el código del pipeline completo, los notebooks y los resultados que usa la tesis. **No incluye los datos** (imágenes, descriptores ni cuellos de botella, varios GB); ver [Datos y entorno](#datos-y-entorno).
 
@@ -24,7 +24,7 @@ imágenes (espiral / meandro)
                                          │
               Rank Sum (F1 + MCC) · Friedman · Wilcoxon-Holm · evaluación en el conjunto de prueba
                                          │
-              Interpretabilidad por grupo: permutación · SHAP · LIME · ICE/PDP
+              Interpretabilidad por grupo: permutación · Shapley por grupos · LIME · ICE/PDP
 ```
 
 **Protocolo.** División por sujeto: 66 personas (31 con EP y 35 sanas); **46 para entrenamiento** (4 048 imágenes: 368 originales y 3 680 aumentadas) y **20 para prueba** (160 imágenes originales). El conjunto de prueba **no interviene en ninguna decisión**: ni en el ajuste de hiperparámetros, ni en la elección del descriptor, de la U-Net, del vector, del clasificador o del umbral; solo se usa para evaluar y para verificar. Reglas que lo garantizan:
@@ -112,9 +112,9 @@ Los pasos 4 y 5 (Colab) corren en paralelo con los pasos 6 a 8 (local). El paso 
 | 10 | Local | `python scripts/06_vectores_ajuste_cv.py` (reanudable) | 2–4 h | `resultados/04_vectores/` |
 | 11 | Local | `python scripts/07_pruebas_estadisticas.py` | segundos | `resultados/05_pruebas/` |
 | 12 | Local | `python scripts/08_evaluacion_final.py` | 1–3 min | `resultados/06_evaluacion_final/` |
-| 13 | Local | `python scripts/09_control_edad.py` | 20–40 min | `resultados/07_control_edad/` |
-| 14 | Local | `python scripts/10_interpretabilidad.py` | 30–90 min | `resultados/08_interpretabilidad/` |
-| 15 | Local | `python scripts/11_csv_clinicos.py` (en cualquier momento) | segundos | `resultados/09_csv_clinicos/` |
+| 13 | Local | `python scripts/09_control_edad.py` (reanudable; necesita antes el paso 15) | 30–60 min | `resultados/07_control_edad/` |
+| 14 | Local | `python scripts/10_interpretabilidad.py` | 10–30 min | `resultados/08_interpretabilidad/` |
+| 15 | Local | `python scripts/11_csv_clinicos.py` (antes del paso 13: el 09 usa `correcciones_detalle.csv`) | segundos | `resultados/09_csv_clinicos/` |
 
 ### Colab (pasos 4 y 5)
 
@@ -141,22 +141,22 @@ De cada carpeta de Drive `unet_<backbone>_<máscara>/`, copiar `bottleneck_featu
 python scripts/prueba_sintetica.py <carpeta_temporal>
 ```
 
-Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falsos en una carpeta temporal, ejecuta los scripts 00 a 11 con mallas y repeticiones reducidas (≈ 10 min) y no toca los datos reales ni `resultados/`.
+Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falsos en una carpeta temporal, ejecuta los scripts 00 a 11 (el 11 antes del 09) con mallas y repeticiones reducidas (≈ 10 min) y no toca los datos reales ni `resultados/`.
 
 ## Qué hace cada script
 
 | Script | Qué hace |
 |---|---|
 | `00_particiones.py` | Congela las particiones: clase, conjunto, fold de cada repetición (el 0 sale de `resultados/00_particiones/folds_base.csv`) y sujetos de validación interna de la U-Net. |
-| `01_bovw_descriptores_locales.py` | Extrae los descriptores locales SIFT y ORB de cada imagen para cada máximo de puntos clave; comprueba antes que el preprocesamiento replicado coincide con el del notebook 01 (HOG 16x16). No ajusta vocabularios. |
+| `01_bovw_descriptores_locales.py` | Extrae los descriptores locales SIFT y ORB de cada imagen para cada máximo de puntos clave; comprueba antes que el preprocesamiento replicado coincide con el del notebook 01 (HOG 16x16). No ajusta vocabularios. Al final (también cuando los `.npz` ya existen: entonces no extrae ni verifica nada) escribe `resultados/01_bovw/puntos_por_imagen.csv`. |
 | `02_bovw_malla.py` | Malla de BoVW (vocabulario 10 a 300, 250 a 2 000 puntos) con el vocabulario ajustado dentro de cada fold; elige la combinación de menor Rank Sum por descriptor. |
 | `03_descriptores_seleccion.py` | 23 descriptores candidatos (individuales y fusiones) con 4 clasificadores; PCA y vocabulario dentro de cada fold; elige los 3 de menor Rank Sum. |
 | `05_unet_seleccion.py` | Validación cruzada de las 4 variantes de U-Net y Rank Sum; reúne Dice e IoU en prueba. |
 | `06_vectores_ajuste_cv.py` | 12 vectores multimodales: búsqueda en malla (criterio MCC), validación cruzada 5 × 5, modelo final y predicciones en prueba, Rank Sum de vectores y de clasificadores. |
 | `07_pruebas_estadisticas.py` | Friedman con Iman-Davenport, W de Kendall y Wilcoxon-Holm con bloques = particiones; verificación de la selección en el conjunto de prueba. |
 | `08_evaluacion_final.py` | Umbral de Youden con predicciones fuera de fold, calibración, métricas con IC por *bootstrap* por sujeto, evaluación por sujeto. |
-| `09_control_edad.py` | Piso de la edad, ablación por grupos, ¿el cuello de botella codifica la edad?, subconjunto de 38 años o más. |
-| `10_interpretabilidad.py` | Permutación, SHAP, LIME e ICE/PDP por grupo (descriptor, cuello de botella, clínico) del sistema seleccionado. |
+| `09_control_edad.py` | Piso de la edad, edad por partición (Mann-Whitney), subconjunto de 38 años o más (con IC en prueba), sensibilidad a los datos clínicos originales, ablación por grupos con 6 variantes (diferencias pareadas y regla de aporte de cada grupo) y ¿el cuello de botella, el descriptor o el vector sin clínicas codifican la edad? |
+| `10_interpretabilidad.py` | Permutación, Shapley exacto por grupos (3 jugadores, 160 imágenes), LIME e ICE/PDP por grupo (descriptor, cuello de botella, clínico) del sistema seleccionado. |
 | `11_csv_clinicos.py` | Documenta las correcciones de los CSV clínicos originales de NewHandPD. |
 
 ## Criterios de decisión
@@ -164,7 +164,7 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 - **Rank Sum.** Menor es mejor; los empates comparten posición. Métricas: F1 y MCC. En la verificación con el conjunto de prueba hay 8 bloques (4 clasificadores × 2 métricas); con 8 bloques el p mínimo de Wilcoxon es 0,0078, por lo que Wilcoxon-Holm frente a 11 rivales no puede dar significancia: se reporta con esa limitación. En validación cruzada los bloques son las 25 particiones.
 - **Regla de desempate** cuando no hay ganador significativo (Friedman no significativo, o Wilcoxon-Holm no separa al primero del resto), en este orden: (1) menor suma de rangos F1 + MCC; (2) mayor estabilidad (menor promedio, sobre los clasificadores, de la desviación estándar de F1 y MCC entre folds); (3) mayor simplicidad (menor dimensión del vector o modelo más simple); (4) en BoVW, menor costo (menos puntos clave y menos palabras); (5) el conjunto de prueba solo como último desempate. Sin diferencias significativas es una conclusión válida. La regla está implementada en `comun.rank_sum` (columnas `std_prom` y `dimension`); en la corrida de los vectores el empate del primer puesto se había resuelto aplicando la regla a mano y ahora la aplica el código, con el mismo resultado ([`resultados/decisiones.md`](resultados/decisiones.md)).
 - **Consistencia CV frente a prueba** (definida antes de ver los resultados de prueba): para los vectores, correlación de Spearman entre el Rank Sum en CV y en prueba con p < 0,05 **y** el vector elegido queda entre los 3 mejores en prueba; para los clasificadores (n = 4), el elegido debe quedar entre los 2 primeros. Si no se cumple se dice "la selección no se confirma".
-- **Semillas.** 42 en divisiones, modelos, SHAP, LIME y *bootstrap*; las repeticiones de la validación cruzada usan 42 + r.
+- **Semillas.** 42 en divisiones, modelos, Shapley, LIME y *bootstrap*; las repeticiones de la validación cruzada usan 42 + r.
 
 ## Resultados
 
@@ -173,22 +173,36 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 | Carpeta | Contenido | Script |
 |---|---|---|
 | `00_particiones/` | `particiones.csv` (sujeto, clase, conjunto, fold de cada repetición, validación interna de la U-Net), `resumen_particiones.json` y `folds_base.csv` (folds de la repetición 0) | `00` |
-| `01_bovw/` | Métricas por fold de la malla de BoVW, Rank Sum de SIFT y ORB, combinación elegida | `02` |
+| `01_bovw/` | Métricas por fold de la malla de BoVW, Rank Sum de SIFT y ORB, combinación elegida (`02`); `puntos_por_imagen.csv`: puntos clave detectados por imagen y descriptor (`01`) | `01`, `02` |
 | `02_descriptores/` | Métricas por fold y Rank Sum de los 23 candidatos, los 3 seleccionados | `03` |
 | `03_unet/` | Métricas por fold y Rank Sum de las 4 variantes, Dice e IoU en prueba, la variante elegida | `05` |
 | `04_vectores/` | Hiperparámetros elegidos y malla completa, métricas por partición (25), predicciones fuera de fold y en prueba, Rank Sum de vectores y clasificadores, sistema seleccionado (`_por_vector/` guarda el avance por vector) | `06` |
 | `05_pruebas/` | Friedman, Wilcoxon-Holm, W de Kendall, p mínimos, consistencia CV–prueba y métricas en prueba con umbral 0,5 | `07` |
 | `06_evaluacion_final/` | Umbral de Youden, calibración (Brier), métricas por imagen y por sujeto con IC, curvas ROC y diferencias de AUC | `08` |
-| `07_control_edad/` | Piso de la edad, ablación por grupos, regresión de la edad desde el cuello de botella | `09` |
-| `08_interpretabilidad/` | Importancia por grupo (permutación, SHAP), LIME (casos y 160 imágenes), ICE y PDP | `10` |
+| `07_control_edad/` | Ver la tabla siguiente | `09` |
+| `08_interpretabilidad/` | Importancia por grupo (permutación, Shapley por grupos), `shap_grupos_por_imagen.csv` (valor de cada grupo por imagen y error de aditividad), LIME (casos y 160 imágenes), ICE y PDP (solo con la muestra de 100 imágenes, sin duplicados) | `10` |
 | `09_csv_clinicos/` | Correcciones de los CSV clínicos y consistencia por sujeto | `11` |
-| `decisiones.md` | Situaciones que aparecieron al ejecutar el ajuste (QDA no ajustable, empate en el primer puesto) | |
+| `decisiones.md` | Situaciones que aparecieron al ejecutar el ajuste (QDA no ajustable, empate en el primer puesto resuelto ahora por el código) | |
+
+Salidas de `07_control_edad/` (script `09`):
+
+| Archivo | Contenido |
+|---|---|
+| `piso_edad.csv`, `diferencia_auc_sistema_edad.csv` | Solo edad y 3 clínicas (LDA y regresión logística) en validación cruzada y prueba; diferencia de AUC con el sistema |
+| `edad_por_particion.csv`, `edad_mann_whitney_entrenamiento_vs_prueba.json` | Edad (n, media, DE muestral, mínimo, máximo y menores de 38) por partición (entrenamiento, prueba, total) y clase; Mann-Whitney bilateral entre entrenamiento y prueba |
+| `subconjunto_38_o_mas.json` | Sujetos de 38 años o más; AUC del sistema y de la edad sola (LDA) en prueba (con IC por *bootstrap* por sujeto) y en validación cruzada (por repetición, media y conjunto de las repeticiones) |
+| `sensibilidad_datos_originales.csv` | AUC y MCC de la edad sola y del sistema (hiperparámetros fijos) con los datos clínicos corregidos y con los originales de NewHandPD (reconstruidos con `09_csv_clinicos/correcciones_detalle.csv`; género M = 0, F = 1; mano R = 0, L = 1) |
+| `ablacion_grupos.csv` | Ablación con 6 variantes: solo cuello, solo descriptor, cuello + descriptor, cuello + clínicas, descriptor + clínicas y vector completo |
+| `ablacion_predicciones_prueba.csv`, `ablacion_predicciones_oof.parquet`, `ablacion_metricas_por_particion.csv` | Probabilidades en prueba y fuera de fold (25 particiones) y métricas por partición de cada variante (`_ablacion_parcial/` guarda el avance por variante) |
+| `ablacion_diferencias.csv` | Vector completo menos cada otra variante: diferencia de AUC en prueba con IC del 95 % por *bootstrap* por sujeto y Wilcoxon pareado sobre las 25 particiones (MCC principal, AUC secundaria; Holm por las 5 comparaciones; mediana de la diferencia y particiones a favor de cada lado) |
+| `ablacion_aporte_grupos.csv` | Regla de lectura fijada antes de calcular: un grupo aporta solo si quitarlo empeora el AUC en prueba con IC que excluye 0 y el Wilcoxon-Holm sobre el MCC es significativo a favor del completo; incluye el contraste descriptivo `cuello + descriptor − solo descriptor` |
+| `ridge_edad.csv`, `ridge_edad_desde_cuello.json` | Regresión Ridge de la edad (solo sanos de entrenamiento, folds por sujeto) desde el cuello de botella, el descriptor y el vector sin clínicas: R², MAE y MAE de predecir la media |
 
 ## Si algo falla
 
 - **El script 01 se detiene en la verificación del HOG:** el preprocesamiento replicado no coincide con el del notebook 01; revisar que las imágenes sean las mismas y los parámetros de `src/config.py`.
 - **Memoria llena en el script 03:** bajar `TESIS_N_JOBS` a 2 (los candidatos con HOG 4x4 ya corren en serie).
-- **El script 06 se interrumpe:** volver a ejecutarlo; salta los vectores ya terminados (`resultados/04_vectores/_por_vector/`).
+- **El script 06 se interrumpe:** volver a ejecutarlo; salta los vectores ya terminados (`resultados/04_vectores/_por_vector/`). Lo mismo con el 09: salta las variantes de la ablación ya terminadas (`resultados/07_control_edad/_ablacion_parcial/`).
 - **Faltan las carpetas de descriptores:** `src/config.py` busca `tesis_gray_dual_rgb/` y, si no existe, `tesis_gray_single/` (los HOG y Sobel son idénticos en ambas).
 
 ## Autor

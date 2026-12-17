@@ -2,7 +2,7 @@
 
 Crea una raíz temporal con imágenes de espirales y meandros dibujadas, tablas de descriptores con el
 mismo formato que el notebook 01_preprocesamiento, CSV clínicos y cuellos de botella falsos, y ejecuta los
-scripts 00 a 11 (salvo la U-Net, que se entrena en Colab) con mallas y repeticiones reducidas (TESIS_PRUEBA=1).
+scripts 00 a 11 (el 11 antes del 09; salvo la U-Net, que se entrena en Colab) con mallas y repeticiones reducidas (TESIS_PRUEBA=1).
 Uso:  python scripts/prueba_sintetica.py [carpeta_temporal]
 """
 import os
@@ -147,8 +147,29 @@ val = sorted(pd.read_csv(C.DIR_RES / '00_particiones' / 'particiones.csv').query
 for clave, ruta in C.METRICAS_SEGMENTACION.items():
     json.dump({'lr_elegida': 1e-4, 'mejor_epoca': 10, 'val_sujetos': val, 'prueba_dice': 0.9, 'prueba_iou': 0.8,
                'n_parametros': 3026011}, open(ruta, 'w'))
-for paso in ['05_unet_seleccion', '06_vectores_ajuste_cv', '07_pruebas_estadisticas', '08_evaluacion_final',
-             '09_control_edad', '10_interpretabilidad', '11_csv_clinicos']:
+# el 09 (sensibilidad a los datos originales) necesita las correcciones del 11, que puede correr en cualquier momento
+for paso in ['11_csv_clinicos', '05_unet_seleccion', '06_vectores_ajuste_cv', '07_pruebas_estadisticas',
+             '08_evaluacion_final', '09_control_edad', '10_interpretabilidad']:
     print(f'\n=================== {paso}', flush=True)
     subprocess.run([sys.executable, str(AQUI / f'{paso}.py')], check=True)
+# el 01 vuelve a correr sin nada que extraer: solo debe reescribir el resumen de puntos por imagen
+print('\n=================== 01_bovw_descriptores_locales (solo resumen de puntos)', flush=True)
+subprocess.run([sys.executable, str(AQUI / '01_bovw_descriptores_locales.py')], check=True)
+
+# -------- comprobar que existen todas las salidas
+esperadas = ['01_bovw/puntos_por_imagen.csv', '04_vectores/rank_sum_vectores.csv',
+             '07_control_edad/ablacion_predicciones_prueba.csv', '07_control_edad/ablacion_predicciones_oof.parquet',
+             '07_control_edad/ablacion_metricas_por_particion.csv', '07_control_edad/ablacion_diferencias.csv',
+             '07_control_edad/ablacion_aporte_grupos.csv', '07_control_edad/ablacion_grupos.csv',
+             '07_control_edad/edad_por_particion.csv', '07_control_edad/edad_mann_whitney_entrenamiento_vs_prueba.json',
+             '07_control_edad/subconjunto_38_o_mas.json', '07_control_edad/ridge_edad.csv',
+             '07_control_edad/ridge_edad_desde_cuello.json', '07_control_edad/sensibilidad_datos_originales.csv',
+             '08_interpretabilidad/shap_grupos_por_imagen.csv', '08_interpretabilidad/importancia_grupos.csv',
+             '08_interpretabilidad/pdp.csv', '08_interpretabilidad/pdp_cambio.csv']
+faltan = [e for e in esperadas if not (C.DIR_RES / e).exists()]
+assert not faltan, f'Faltan salidas: {faltan}'
+ab = pd.read_csv(C.DIR_RES / '07_control_edad' / 'ablacion_grupos.csv')
+assert len(ab) == 6 and 'descriptor + clínicas' in set(ab['variante']), 'La ablación debe tener 6 variantes'
+sh = pd.read_csv(C.DIR_RES / '08_interpretabilidad' / 'shap_grupos_por_imagen.csv')
+assert sh['error_aditividad'].max() < 1e-6, 'Shapley por grupos no es aditivo'
 print('\nPRUEBA COMPLETA OK. Resultados en', C.DIR_RES)
