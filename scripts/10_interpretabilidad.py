@@ -3,16 +3,21 @@
 # Vector seleccionado en el script 06 con los 4 clasificadores (hiperparámetros del script 06), entrenados con todo el
 # entrenamiento; técnicas sobre el conjunto de prueba, por grupo (descriptor, cuello, clínico):
 # - Permutación de grupo (caída del AUC, 20 repeticiones, semilla 42), 160 imágenes.
-# - SHAP KernelExplainer (100 imágenes de prueba; fondo: k-means de 50 sobre el entrenamiento); suma
-#   de |SHAP| por grupo.
+# - Shapley exacto por grupos (3 jugadores: descriptor, cuello, clínico; 8 coaliciones; función = probabilidad de EP;
+#   los grupos ausentes se reemplazan por el fondo: k-means de 50 sobre el entrenamiento, promediando la predicción
+#   con los pesos de sus centros), para las 160 imágenes de prueba. Se verifica la aditividad por imagen
+#   (suma + valor base = probabilidad). Importancia = media de |S_g|.
 # - LIME por grupos (2000 perturbaciones, Ridge alfa = 1, núcleo exponencial), 160 imágenes; casos:
 #   acierto confiado, falso positivo, caso límite, falso negativo (con el umbral de Youden del script 08).
-# - ICE/PDP sobre la proyección en la primera componente principal de cada grupo (15 puntos, p5-p95).
-# Requiere los scripts 06 y 08. Tiempo: 30 a 90 min (SHAP es lo más lento).
+# - ICE/PDP sobre la proyección en la primera componente principal de cada grupo (15 puntos, p5-p95), con una muestra
+#   de 100 imágenes de prueba (sin duplicados); el PDP promedia solo esa muestra, no los casos individuales.
+# Requiere los scripts 06 y 08. Tiempo: 10 a 30 min (LIME es lo más lento).
 
 # %%
 import sys, os; _dir_scripts = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.getcwd(); sys.path.insert(0, os.path.join(_dir_scripts, '..', 'src') if os.path.isdir(os.path.join(_dir_scripts, '..', 'src')) else os.path.join(_dir_scripts, 'src'))  # noqa
 import ast
+from itertools import combinations
+from math import factorial
 
 import matplotlib
 matplotlib.use('Agg')
@@ -65,16 +70,70 @@ for c, m in modelos.items():
         filas.append({'Clasificador': c, 'tecnica': 'permutacion', 'grupo': g, 'valor': np.mean(caidas),
                       'std': np.std(caidas), 'auc_base': base})
 
-# %% SHAP por grupo
+# %% Shapley exacto por grupos (3 jugadores), 160 imágenes
+# Muestra de 100 imágenes para las curvas ICE/PDP (misma semilla y mismos valores que antes).
 idx_shap = np.random.default_rng(C.SEMILLA).choice(len(Xte), size=min(C.SHAP_MUESTRA, len(Xte)), replace=False)
 fondo = shap.kmeans(Xtr, C.SHAP_FONDO)
+Z = np.asarray(fondo.data, dtype=np.float64)
+wz = np.asarray(fondo.weights, dtype=np.float64)
+wz = wz / wz.sum()
+nom_g = list(G)
+n_g = len(nom_g)
+coaliciones = [S for r in range(n_g + 1) for S in combinations(range(n_g), r)]
+
+
+def valores_coaliciones(m, X):
+    """v(S) de cada imagen y coalición S: probabilidad de EP con los grupos de S tomados de la imagen y los demás
+    reemplazados por el fondo, promediada con los pesos de los centros del fondo."""
+    n, K = len(X), len(Z)
+    v = {}
+    for S in coaliciones:
+        if len(S) == n_g:
+            v[S] = m.predict_proba(X)[:, 1]
+        elif len(S) == 0:
+            v[S] = np.full(n, m.predict_proba(Z)[:, 1] @ wz)
+        else:
+            Xm = np.repeat(Z[None, :, :], n, axis=0)
+            for g in S:
+                Xm[:, :, G[nom_g[g]]] = X[:, None, G[nom_g[g]]]
+            v[S] = m.predict_proba(Xm.reshape(n * K, -1))[:, 1].reshape(n, K) @ wz
+    return v
+
+
+def shapley_grupos(v):
+    """Valor de Shapley exacto de cada grupo: suma ponderada de v(S + g) - v(S) sobre las coaliciones S sin g."""
+    phi = []
+    for j in range(n_g):
+        otros = [i for i in range(n_g) if i != j]
+        tot = 0
+        for r in range(n_g):
+            w = factorial(r) * factorial(n_g - r - 1) / factorial(n_g)
+            for S in combinations(otros, r):
+                tot = tot + w * (v[tuple(sorted(S + (j,)))] - v[S])
+        phi.append(tot)
+    return np.column_stack(phi)
+
+
+shap_filas = []
+err_max = 0.0
 for c, m in modelos.items():
-    log('SHAP', c)
-    ex = shap.KernelExplainer(lambda x, m=m: m.predict_proba(x)[:, 1], fondo)
-    sv = ex.shap_values(Xte[idx_shap], nsamples='auto', silent=True)
-    for g, sl in G.items():
-        v = np.abs(sv[:, sl]).sum(axis=1)
-        filas.append({'Clasificador': c, 'tecnica': 'shap', 'grupo': g, 'valor': v.mean(), 'std': v.std()})
+    log('Shapley por grupos', c)
+    v = valores_coaliciones(m, Xte)
+    phi = shapley_grupos(v)
+    base = v[()]
+    prob = v[tuple(range(n_g))]
+    err = np.abs(phi.sum(axis=1) + base - prob)
+    err_max = max(err_max, float(err.max()))
+    log(f'  aditividad {c}: error máximo {err.max():.2e}')
+    df_c = pd.DataFrame({'Clasificador': c, 'filename': nombres_te, 'y': yte, 'prob': prob, 'valor_base': base,
+                         **{f'S_{g}': phi[:, j] for j, g in enumerate(nom_g)}, 'error_aditividad': err})
+    shap_filas.append(df_c)
+    for j, g in enumerate(nom_g):
+        filas.append({'Clasificador': c, 'tecnica': 'shap', 'grupo': g, 'valor': np.abs(phi[:, j]).mean(),
+                      'std': np.abs(phi[:, j]).std(), 'media_con_signo': phi[:, j].mean()})
+log(f'aditividad de Shapley: error máximo sobre las 160 imágenes y los 4 clasificadores = {err_max:.2e}')
+assert err_max < 1e-6, 'La suma de los valores de Shapley más el valor base no reproduce la probabilidad'
+pd.concat(shap_filas, ignore_index=True).to_csv(out / 'shap_grupos_por_imagen.csv', index=False)
 
 # %% LIME por grupos (160 imágenes)
 medias = {g: Xtr[:, sl].mean(axis=0) for g, sl in G.items()}
@@ -166,8 +225,13 @@ plt.tight_layout()
 plt.savefig(out / 'ice_pdp.png', dpi=150)
 ice = pd.DataFrame(ice_rows)
 ice.to_csv(out / 'ice_curvas.csv', index=False)
-pdp = ice[ice.tipo == 'muestra'].groupby(['Clasificador', 'grupo', 'meta'])['prob'].mean().reset_index()
+# PDP: solo las filas 'muestra', sin duplicados (cada imagen de la muestra cuenta una vez; los casos no entran)
+muestra = ice[ice.tipo == 'muestra']
+assert not muestra.duplicated(['Clasificador', 'grupo', 'indice', 'meta']).any(), 'Hay imágenes repetidas en la muestra del PDP'
+assert (muestra.groupby(['Clasificador', 'grupo'])['indice'].nunique() == len(idx_shap)).all()
+pdp = muestra.groupby(['Clasificador', 'grupo', 'meta'])['prob'].mean().reset_index()
 pdp.to_csv(out / 'pdp.csv', index=False)
 pdp.groupby(['Clasificador', 'grupo'])['prob'].agg(lambda s: s.max() - s.min()).rename('cambio_pdp') \
     .reset_index().to_csv(out / 'pdp_cambio.csv', index=False)
+log('cambio del PDP, LDA clínico:', round(float(pdp[(pdp.Clasificador == 'LDA') & (pdp.grupo == 'clinico')]['prob'].agg(lambda s: s.max() - s.min())), 3))
 log('listo')
