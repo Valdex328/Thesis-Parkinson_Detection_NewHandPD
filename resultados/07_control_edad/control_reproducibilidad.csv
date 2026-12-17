@@ -1,0 +1,21 @@
+variante,metrica,anterior,recalculado,diferencia_abs,supera_0_002
+solo cuello de botella,AUC_cv,0.9765625,0.9765625,0.0,False
+solo cuello de botella,MCC_cv,0.8172509930269942,0.8172509930269942,0.0,False
+solo cuello de botella,AUC_prueba,0.8166035353535352,0.8166035353535352,0.0,False
+solo cuello de botella,MCC_prueba,0.508606063909334,0.508606063909334,0.0,False
+solo descriptor,AUC_cv,0.96134375,0.96134375,0.0,False
+solo descriptor,MCC_cv,0.7172770270682666,0.7172770270682666,0.0,False
+solo descriptor,AUC_prueba,0.900094696969697,0.900094696969697,0.0,False
+solo descriptor,MCC_prueba,0.6872608246346077,0.6872608246346077,0.0,False
+cuello + descriptor (sin clínicas),AUC_cv,0.98555,0.98555,0.0,False
+cuello + descriptor (sin clínicas),MCC_cv,0.8679042594411283,0.8679042594411283,0.0,False
+cuello + descriptor (sin clínicas),AUC_prueba,0.872790404040404,0.872790404040404,0.0,False
+cuello + descriptor (sin clínicas),MCC_prueba,0.6658941751258747,0.6658941751258747,0.0,False
+cuello + clínicas,AUC_cv,0.97063125,0.97063125,0.0,False
+cuello + clínicas,MCC_cv,0.8057974028799276,0.8057974028799276,0.0,False
+cuello + clínicas,AUC_prueba,0.8104482323232323,0.8104482323232323,0.0,False
+cuello + clínicas,MCC_prueba,0.5435667108543161,0.5435667108543161,0.0,False
+vector completo,AUC_cv,0.981175,0.981175,0.0,False
+vector completo,MCC_cv,0.8385269988668224,0.8385269988668224,0.0,False
+vector completo,AUC_prueba,0.8549558080808081,0.8549558080808081,0.0,False
+vector completo,MCC_prueba,0.6004033978995506,0.6004033978995506,0.0,False

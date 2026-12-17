@@ -1,0 +1,7 @@
+particion,clase,n,media,DE,minimo,maximo,n_menores_de_38
+entrenamiento,EP,22,58.954544,5.4202204,43.0,67.0,0
+entrenamiento,sano,24,39.708332,14.528769,14.0,61.0,10
+prueba,EP,9,55.77778,10.997475,38.0,78.0,0
+prueba,sano,11,51.272728,14.512691,24.0,79.0,1
+total,EP,31,58.032257,7.4138784,38.0,78.0,0
+total,sano,35,43.342857,15.310401,14.0,79.0,11

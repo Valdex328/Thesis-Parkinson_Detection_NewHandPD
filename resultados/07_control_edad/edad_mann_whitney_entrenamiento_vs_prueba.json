@@ -1,0 +1,16 @@
+{
+  "sano": {
+    "n_entrenamiento": 24,
+    "n_prueba": 11,
+    "U_entrenamiento": 80.0,
+    "U_prueba": 184.0,
+    "p_bilateral": 0.06702407449483871
+  },
+  "EP": {
+    "n_entrenamiento": 22,
+    "n_prueba": 9,
+    "U_entrenamiento": 130.5,
+    "U_prueba": 67.5,
+    "p_bilateral": 0.17642970383167267
+  }
+}

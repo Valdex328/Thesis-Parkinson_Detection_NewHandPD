@@ -1,0 +1,5 @@
+tipo,grupo,variante_sin_el_grupo,dif_auc_prueba,ic_inf,ic_sup,mcc_cv_mediana_dif,mcc_cv_n_favor_completo,mcc_cv_n_favor_variante,mcc_cv_n_empates,mcc_cv_p,mcc_cv_p_holm,aporta
+regla,clínico,cuello + descriptor (sin clínicas),-0.01783459595959591,-0.07718197601010109,0.03630445075757578,0.0,9,12,4,0.19243418492041608,0.5773025547612483,False
+regla,descriptor,cuello + clínicas,0.0445075757575758,0.006778724747474722,0.09013573232323231,0.027501949791711944,17,5,3,0.014239798947219488,0.05695919578887795,False
+regla,cuello,descriptor + clínicas,0.032670454545454586,-0.027493686868686976,0.10089172979797985,0.0,12,11,2,0.3010854851057816,0.5773025547612483,False
+descriptivo,cuello (añadido al descriptor),cuello + descriptor (sin clínicas) - solo descriptor,-0.02730429292929304,-0.0898476957070707,0.03095407196969694,0.15488229375536888,23,2,0,5.245208740234375e-06,,
