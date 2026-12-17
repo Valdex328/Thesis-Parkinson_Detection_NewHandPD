@@ -40,7 +40,7 @@ Notas sobre tres situaciones que aparecieron al ejecutar el ajuste de LDA, QDA y
   empatan exactamente en Rank Sum (29). Cuando se ejecutó el script 06, `comun.rank_sum` ordenaba solo por la
   suma de rangos (`sort_values`), así que el empate se resolvió por orden alfabético del nombre
   (`otsu_resnet + HOG 8x8`), no por la regla de desempate del protocolo (sección "Criterios de decisión" del
-  `README.md`: Rank Sum, estabilidad, simplicidad, prueba).
+  `README.md`: Rank Sum, estabilidad, simplicidad, costo).
 - **Análisis.** Se aplicó a mano la regla con la definición de estabilidad (media sobre los 4 clasificadores
   de la desviación estándar de F1 y de MCC; `std_prom` = promedio de ambas), sin mirar la prueba:
   - con las 25 particiones: `otsu_resnet + HOG 8x8` 0,1037 frente a 0,1080 → gana HOG 8x8;
@@ -49,7 +49,7 @@ Notas sobre tres situaciones que aparecieron al ejecutar el ajuste de LDA, QDA y
     SIFT-BoVW + HOG 8x8.
 - **Qué se hizo.** La regla se pasó al código: `comun.rank_sum` ahora ordena por (1) menor suma de rangos,
   (2) menor `std_prom` (columna nueva en la salida), (3) menor dimensión si se pasa un diccionario de
-  dimensiones (script 06 lo pasa para los vectores) y (4) menor costo en BoVW (menos puntos clave y menos
+  dimensiones (el script 06 lo pasa para los vectores y el 02, k para BoVW) y (4) menor costo en BoVW (menos puntos clave y menos
   palabras; script 02). La columna `posicion` sigue reportando los empates de la suma de rangos.
 - **Verificación.** Se recalcularon los Rank Sum desde los CSV de resultados (`cv_resumen_25_particiones.csv`,
   `descriptores_resumen_cv.csv`, `unet_resumen_cv.csv`, `bovw_resumen_cv.csv`), sin reescribirlos: ninguna

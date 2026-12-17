@@ -14,7 +14,8 @@ from __future__ import annotations
 import json
 import re
 import time
-from itertools import product
+from itertools import combinations, product
+from math import factorial
 from pathlib import Path
 
 import numpy as np
@@ -528,3 +529,39 @@ def filas_de_sujetos(sujetos_fila: np.ndarray, muestra) -> np.ndarray:
     """Índices de filas (con repetición) para una muestra bootstrap de sujetos."""
     por_sujeto = pd.Series(np.arange(len(sujetos_fila))).groupby(sujetos_fila).apply(list).to_dict()
     return np.concatenate([por_sujeto[s] for s in muestra])
+
+
+# =============================================================================== Shapley exacto por grupos
+def valores_coaliciones(m, X, Z, wz, G, nom_g):
+    """v(S) de cada imagen y coalición S: probabilidad de EP con los grupos de S tomados de la imagen y los demás
+    reemplazados por el fondo `Z` (pesos `wz`), promediada con los pesos de los centros del fondo.
+    `G` = {grupo: slice de columnas}; `nom_g` = lista ordenada de los grupos (jugadores)."""
+    n_g = len(nom_g)
+    coaliciones = [S for r in range(n_g + 1) for S in combinations(range(n_g), r)]
+    n, K = len(X), len(Z)
+    v = {}
+    for S in coaliciones:
+        if len(S) == n_g:
+            v[S] = m.predict_proba(X)[:, 1]
+        elif len(S) == 0:
+            v[S] = np.full(n, m.predict_proba(Z)[:, 1] @ wz)
+        else:
+            Xm = np.repeat(Z[None, :, :], n, axis=0)
+            for g in S:
+                Xm[:, :, G[nom_g[g]]] = X[:, None, G[nom_g[g]]]
+            v[S] = m.predict_proba(Xm.reshape(n * K, -1))[:, 1].reshape(n, K) @ wz
+    return v
+
+
+def shapley_grupos(v, n_g):
+    """Valor de Shapley exacto de cada grupo: suma ponderada de v(S + g) - v(S) sobre las coaliciones S sin g."""
+    phi = []
+    for j in range(n_g):
+        otros = [i for i in range(n_g) if i != j]
+        tot = 0
+        for r in range(n_g):
+            w = factorial(r) * factorial(n_g - r - 1) / factorial(n_g)
+            for S in combinations(otros, r):
+                tot = tot + w * (v[tuple(sorted(S + (j,)))] - v[S])
+        phi.append(tot)
+    return np.column_stack(phi)

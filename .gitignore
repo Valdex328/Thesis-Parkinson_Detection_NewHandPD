@@ -93,3 +93,6 @@ resultados_exportados/
 
 # ── Salidas pesadas intermedias de los scripts (cuellos de botella, BoVW, índice): no se versionan ──
 datos/
+
+# Avance parcial de la ablación del script 09 (no se versiona)
+resultados/07_control_edad/_ablacion_parcial/

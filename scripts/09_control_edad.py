@@ -28,11 +28,15 @@
 #   El contraste 'cuello + descriptor (sin clínicas)' - 'solo descriptor' se reporta como descriptivo, fuera
 #   de la regla y de la familia de Holm.
 #
-# Requiere el script 06 (y el 11 para la sensibilidad a los datos originales). Reanudable: cada variante de la
-# ablación se guarda al terminar en `_ablacion_parcial/`. Tiempo: 30 a 60 min (la ablación reajusta el clasificador).
+# Requiere el script 06 y `resultados/09_csv_clinicos/correcciones_detalle.csv` (versionado; el script 11 solo se
+# repite si cambian los CSV clínicos). Reanudable: cada variante de la ablación se guarda al terminar en
+# `_ablacion_parcial/` con una firma de su configuración; si la firma no coincide, se recalcula.
+# Tiempo: 30 a 60 min (la ablación reajusta el clasificador).
 
 # %%
 import sys, os; _dir_scripts = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.getcwd(); sys.path.insert(0, os.path.join(_dir_scripts, '..', 'src') if os.path.isdir(os.path.join(_dir_scripts, '..', 'src')) else os.path.join(_dir_scripts, 'src'))  # noqa
+import hashlib
+import json
 import re
 
 import numpy as np
@@ -50,7 +54,7 @@ from comun import (Bloques, bloque_clinico, bloque_cuello, bootstrap_por_sujeto,
                    filas_prueba, guardar_json, indice, leer_json, log, metricas, particiones, pipeline, resumen_cv,
                    spw_entrenamiento, wilcoxon_holm, y_todas)
 from motor import ajustar_hiperparametros, entrenar_final, evaluar_candidatos
-from vectores import componentes_vector, seleccion_sistema
+from vectores import componentes_descriptor, componentes_vector, seleccion_sistema
 
 out = C.DIR_RES / '07_control_edad'
 out.mkdir(parents=True, exist_ok=True)
@@ -83,12 +87,14 @@ VARIANTES = {'solo cuello de botella': dict(con_descriptor=False, con_cuello=Tru
              'descriptor + clínicas': dict(con_descriptor=True, con_cuello=False, con_clinico=True),
              'vector completo': dict(con_descriptor=True, con_cuello=True, con_clinico=True)}
 COMPLETO = 'vector completo'
+TOL_CERO = 1e-12   # tolerancia con la que un límite de un IC del 95 % cuenta como distinto de 0
 
 
 def aporta_al_vector(dif_auc_ic_inf, mediana_dif_mcc, p_holm_mcc):
-    """Regla de lectura: el IC de la diferencia de AUC en prueba (completo - sin el grupo) excluye 0 a favor del
-    completo Y el Wilcoxon-Holm sobre el MCC en validación cruzada es significativo a favor del completo."""
-    return bool(dif_auc_ic_inf > 0 and mediana_dif_mcc > 0 and p_holm_mcc < C.ALFA)
+    """Regla de lectura: el IC de la diferencia de AUC en prueba (completo - sin el grupo) excluye 0 (con tolerancia
+    `TOL_CERO`) a favor del completo Y el Wilcoxon-Holm sobre el MCC en validación cruzada es significativo a favor
+    del completo."""
+    return bool(dif_auc_ic_inf > TOL_CERO and mediana_dif_mcc > 0 and p_holm_mcc < C.ALFA)
 
 
 def ic95(B):
@@ -102,6 +108,24 @@ def auc_ic(prob, filas=te):
                                                                                prob[np.concatenate([idx_te[s] for s in m])])]))
     lo, hi = ic95(B[:, 0])
     return base, lo, hi
+
+
+def leer_correcciones():
+    """`09_csv_clinicos/correcciones_detalle.csv`, exigiendo que esté completo (se lee al empezar, antes de los análisis)."""
+    ruta = C.DIR_RES / '09_csv_clinicos' / 'correcciones_detalle.csv'
+    try:
+        det = pd.read_csv(ruta)
+    except (FileNotFoundError, pd.errors.EmptyDataError):
+        det = pd.DataFrame()
+    if (not {'tarea', 'IMAGE_NAME', 'variable', 'original', 'corregido'} <= set(det.columns)
+            or not {'spiral', 'meander'} <= set(det['tarea'])):
+        sys.exit(f'ERROR: {ruta} falta, está vacío o incompleto (se esperan las columnas tarea, IMAGE_NAME, variable, '
+                 'original y corregido, y las tareas spiral y meander). Recuperarlo con: '
+                 'git checkout -- resultados/09_csv_clinicos')
+    return det
+
+
+CORRECCIONES = leer_correcciones()
 
 
 # %% 1. piso de referencia (solo edad, 3 clínicas)
@@ -148,7 +172,7 @@ for nom_m in modelos_piso:
     B = bootstrap_por_sujeto(suj_te, y_suj, f)[:, 0]
     lo, hi = ic95(B)
     filas.append({'comparacion': f'sistema - solo edad ({nom_m})', 'dif_auc': base, 'ic_inf': lo, 'ic_sup': hi,
-                  'supera_demostrablemente': bool(lo > 0)})
+                  'supera_demostrablemente': bool(lo > TOL_CERO)})
 pd.DataFrame(filas).to_csv(out / 'diferencia_auc_sistema_edad.csv', index=False)
 print(pd.DataFrame(filas).to_string(index=False))
 
@@ -219,25 +243,19 @@ log('subconjunto >= 38 años:', sub)
 def clinico_original():
     """Género, mano y edad ORIGINALES de NewHandPD, reconstruidos a partir de los corregidos del bloque clínico y
     de `09_csv_clinicos/correcciones_detalle.csv`. Codificación: género M=0, F=1; mano R=0, L=1; edad numérica."""
-    ruta = C.DIR_RES / '09_csv_clinicos' / 'correcciones_detalle.csv'
-    det = pd.read_csv(ruta)
+    det = CORRECCIONES
     col = {'GENDER': (C.COLUMNAS_CLINICAS.index('GENDER_ENC'), {'M': 0, 'F': 1}),
            'RIGH/LEFT-HANDED': (C.COLUMNAS_CLINICAS.index('HAND_ENC'), {'R': 0, 'L': 1}),
            'AGE': (COL_EDAD, None)}
-    col_img = next(c for c in det.columns if c not in ('tarea', 'variable', 'original', 'corregido'))
     orig = clin.copy()
     base = ind['filename'].str.extract(r'^([A-Za-z]+\d+-[HP]\d+)')[0].values   # imagen original de cada fila
     n_incoherentes = 0
     for r in det.to_dict('records'):
         j, codif = col[r['variable']]
         valor = lambda v: float(v) if codif is None else float(codif[str(v).strip()])  # noqa: E731
-        if col_img == 'IMAGE_NAME':
-            filas_r = np.where(base == re.sub(r'\.[A-Za-z0-9]+$', '', str(r[col_img])))[0]
-        else:   # nombre normalizado 'H11-1': todas las imágenes del sujeto en esa tarea
-            s = re.search(r'[HP]\d+', str(r[col_img])).group(0)
-            filas_r = np.where((ind['sujeto'].values == s) & (ind['tarea'].values == str(r['tarea'])))[0]
+        filas_r = np.where(base == re.sub(r'\.[A-Za-z0-9]+$', '', str(r['IMAGE_NAME'])))[0]
         if len(filas_r) == 0:
-            log(f'AVISO: no se encontró {r[col_img]} en el índice')
+            log(f'AVISO: no se encontró {r["IMAGE_NAME"]} en el índice')
             continue
         n_incoherentes += int(np.any(clin[filas_r, j] != valor(r['corregido'])))
         orig[filas_r, j] = valor(r['original'])
@@ -249,6 +267,7 @@ def clinico_original():
 clin_orig = clinico_original()
 cambiadas = {c: int((clin_orig[:, j] != clin[:, j]).sum()) for j, c in enumerate(C.COLUMNAS_CLINICAS)}
 log('filas del índice con valor original distinto del corregido:', cambiadas)
+guardar_json(cambiadas, out / 'sensibilidad_filas_revertidas.json')
 
 
 def edad_sola(X_edad):
@@ -280,11 +299,34 @@ def clave_archivo(nombre):
     return ''.join(c if c.isascii() and c.isalnum() else '_' for c in nombre)
 
 
+def huella(x):
+    """Hash rápido del contenido de un arreglo o de un archivo (Path)."""
+    datos = x.read_bytes() if hasattr(x, 'read_bytes') else np.ascontiguousarray(x).tobytes()
+    return hashlib.sha256(datos).hexdigest()[:16]
+
+
+HUELLAS = {'cuello': huella(bloque_cuello(CUELLO)), 'clinico': huella(clin),
+           'particiones': huella(C.DIR_RES / '00_particiones' / 'particiones.csv')}
+
+
+def firma_variante(nombre, kw):
+    """Todo lo que, si cambia, vuelve inválido el avance guardado de una variante de la ablación."""
+    f = {'variante': nombre, 'componentes': kw, 'vector': V, 'clasificador': CLF, 'descriptor': DESC, 'cuello': CUELLO,
+         'malla': C.MALLAS[CLF], 'criterio': C.CRITERIO_AJUSTE, 'repeticiones': C.N_REPETICIONES, 'k_folds': C.K_FOLDS,
+         'semilla': C.SEMILLA, 'bovw': [c for c in componentes_descriptor(DESC) if c['tipo'] == 'bovw'],
+         'huellas': HUELLAS}
+    return json.loads(json.dumps(f, sort_keys=True, default=str))
+
+
 for nombre, kw in VARIANTES.items():
     cl = clave_archivo(nombre)
+    firma = firma_variante(nombre, kw)
     if (parcial / f'{cl}_prueba.csv').exists():
-        log(f'ablación: {nombre}: ya calculada')
-        continue
+        if (parcial / f'{cl}_params.json').exists() and leer_json(parcial / f'{cl}_params.json').get('firma') == firma:
+            log(f'ablación: {nombre}: ya calculada')
+            continue
+        log(f'ablación: {nombre}: el avance guardado tiene otra configuración o no trae firma; se recalcula')
+        (parcial / f'{cl}_prueba.csv').unlink()
     log('ablación:', nombre)
     comp = componentes_vector(DESC, CUELLO, **kw)
     mejores, _ = ajustar_hiperparametros(comp, clfs=[CLF])
@@ -293,7 +335,7 @@ for nombre, kw in VARIANTES.items():
                                     guardar_pred=True)
     met.to_csv(parcial / f'{cl}_cv.csv', index=False)
     oof_v.to_parquet(parcial / f'{cl}_oof.parquet', index=False)
-    guardar_json({'params': params}, parcial / f'{cl}_params.json')
+    guardar_json({'params': params, 'firma': firma}, parcial / f'{cl}_params.json')
     b, modelo = entrenar_final(comp, CLF, params)
     p = modelo.predict_proba(b.transform(te))[:, 1]
     pd.DataFrame({'fila': te, 'prob': p}).to_csv(parcial / f'{cl}_prueba.csv', index=False)   # marca de variante terminada
@@ -335,17 +377,36 @@ ablacion = pd.DataFrame(filas_ab)
 ablacion.to_csv(out / 'ablacion_grupos.csv', index=False)
 print(ablacion.to_string(index=False))
 
-# control de reproducibilidad frente a la ablación anterior (5 variantes): aviso si difieren en más de 0,002
-if previo is not None:
+# la variante 'vector completo' es el sistema del script 06: debe reproducir sus predicciones en prueba
+d_auc = abs(roc_auc_score(y[te], prob_te[COMPLETO]) - roc_auc_score(y[te], p_sis))
+if d_auc > 0.002:
+    log(f'AVISO: la variante "{COMPLETO}" no reproduce las predicciones en prueba del script 06: diferencia de AUC {d_auc:.4f}')
+else:
+    log(f'la variante "{COMPLETO}" reproduce el AUC en prueba del script 06 (diferencia {d_auc:.4f})')
+
+# control de reproducibilidad frente a la ablación anterior (5 variantes): aviso si difieren en más de 0,002.
+# Solo tiene sentido si `previo` es la ablación anterior: si ya trae las 6 variantes, es la salida de una corrida
+# anterior de este mismo script y compararla con el resultado actual no controla nada.
+if previo is None:
+    log('control de reproducibilidad: no había una ablación anterior con la que comparar')
+elif set(VARIANTES) <= set(previo['variante']):
+    log(f'control de reproducibilidad: ablacion_grupos.csv ya tenía las {len(VARIANTES)} variantes (corrida anterior de '
+        'este script); no se compara consigo mismo')
+else:
     comun_v = [v for v in previo['variante'] if v in set(ablacion['variante'])]
-    n_dif = 0
+    filas_ctrl = []
     for v in comun_v:
         a_p, a_n = previo[previo.variante == v].iloc[0], ablacion[ablacion.variante == v].iloc[0]
         for c in ('AUC_cv', 'MCC_cv', 'AUC_prueba', 'MCC_prueba'):
-            if abs(a_p[c] - a_n[c]) > 0.002:
-                n_dif += 1
+            d = abs(a_p[c] - a_n[c])
+            filas_ctrl.append({'variante': v, 'metrica': c, 'anterior': a_p[c], 'recalculado': a_n[c],
+                               'diferencia_abs': d, 'supera_0_002': bool(d > 0.002)})
+            if d > 0.002:
                 log(f'AVISO reproducibilidad: {v}, {c}: anterior {a_p[c]:.4f} frente a recalculado {a_n[c]:.4f}')
-    log(f'control de reproducibilidad: {len(comun_v)} variantes comparadas, {n_dif} diferencias > 0,002')
+    pd.DataFrame(filas_ctrl).to_csv(out / 'control_reproducibilidad.csv', index=False)
+    n_dif = sum(f['supera_0_002'] for f in filas_ctrl)
+    log(f'control de reproducibilidad: {len(comun_v)} variantes comparadas, {n_dif} diferencias > 0,002 '
+        '(detalle en control_reproducibilidad.csv)')
 
 # %% 6b. diferencias pareadas: vector completo - cada una de las otras 5 variantes
 nombres_v = list(VARIANTES)
@@ -385,7 +446,7 @@ filas_d = []
 for v in otras:
     base, lo, hi = dif_prueba(COMPLETO, v)
     fila = {'comparacion': f'{COMPLETO} - {v}', 'variante': v, 'dif_auc_prueba': base, 'ic_inf': lo, 'ic_sup': hi,
-            'ic_excluye_cero': bool(lo > 0 or hi < 0)}
+            'ic_excluye_cero': bool(lo > TOL_CERO or hi < -TOL_CERO)}
     for m, pref in (('MCC', 'MCC'), ('AUC-ROC', 'AUC')):
         w = wil[m].loc[v]
         fila.update({f'{pref}_cv_mediana_dif': w['mediana_dif'], f'{pref}_cv_n_favor_completo': int(w['mejor_primero']),

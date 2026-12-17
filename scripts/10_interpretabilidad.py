@@ -16,8 +16,6 @@
 # %%
 import sys, os; _dir_scripts = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.getcwd(); sys.path.insert(0, os.path.join(_dir_scripts, '..', 'src') if os.path.isdir(os.path.join(_dir_scripts, '..', 'src')) else os.path.join(_dir_scripts, 'src'))  # noqa
 import ast
-from itertools import combinations
-from math import factorial
 
 import matplotlib
 matplotlib.use('Agg')
@@ -30,7 +28,8 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import roc_auc_score
 
 import config as C
-from comun import filas_entrenamiento, filas_prueba, indice, leer_json, log, y_todas
+from comun import (filas_entrenamiento, filas_prueba, indice, leer_json, log, shapley_grupos, valores_coaliciones,
+                   y_todas)
 from motor import entrenar_final
 from vectores import componentes_vector, seleccion_sistema
 
@@ -79,47 +78,14 @@ wz = np.asarray(fondo.weights, dtype=np.float64)
 wz = wz / wz.sum()
 nom_g = list(G)
 n_g = len(nom_g)
-coaliciones = [S for r in range(n_g + 1) for S in combinations(range(n_g), r)]
-
-
-def valores_coaliciones(m, X):
-    """v(S) de cada imagen y coalición S: probabilidad de EP con los grupos de S tomados de la imagen y los demás
-    reemplazados por el fondo, promediada con los pesos de los centros del fondo."""
-    n, K = len(X), len(Z)
-    v = {}
-    for S in coaliciones:
-        if len(S) == n_g:
-            v[S] = m.predict_proba(X)[:, 1]
-        elif len(S) == 0:
-            v[S] = np.full(n, m.predict_proba(Z)[:, 1] @ wz)
-        else:
-            Xm = np.repeat(Z[None, :, :], n, axis=0)
-            for g in S:
-                Xm[:, :, G[nom_g[g]]] = X[:, None, G[nom_g[g]]]
-            v[S] = m.predict_proba(Xm.reshape(n * K, -1))[:, 1].reshape(n, K) @ wz
-    return v
-
-
-def shapley_grupos(v):
-    """Valor de Shapley exacto de cada grupo: suma ponderada de v(S + g) - v(S) sobre las coaliciones S sin g."""
-    phi = []
-    for j in range(n_g):
-        otros = [i for i in range(n_g) if i != j]
-        tot = 0
-        for r in range(n_g):
-            w = factorial(r) * factorial(n_g - r - 1) / factorial(n_g)
-            for S in combinations(otros, r):
-                tot = tot + w * (v[tuple(sorted(S + (j,)))] - v[S])
-        phi.append(tot)
-    return np.column_stack(phi)
 
 
 shap_filas = []
 err_max = 0.0
 for c, m in modelos.items():
     log('Shapley por grupos', c)
-    v = valores_coaliciones(m, Xte)
-    phi = shapley_grupos(v)
+    v = valores_coaliciones(m, Xte, Z, wz, G, nom_g)
+    phi = shapley_grupos(v, n_g)
     base = v[()]
     prob = v[tuple(range(n_g))]
     err = np.abs(phi.sum(axis=1) + base - prob)

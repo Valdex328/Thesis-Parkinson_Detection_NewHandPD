@@ -112,9 +112,9 @@ Los pasos 4 y 5 (Colab) corren en paralelo con los pasos 6 a 8 (local). El paso 
 | 10 | Local | `python scripts/06_vectores_ajuste_cv.py` (reanudable) | 2–4 h | `resultados/04_vectores/` |
 | 11 | Local | `python scripts/07_pruebas_estadisticas.py` | segundos | `resultados/05_pruebas/` |
 | 12 | Local | `python scripts/08_evaluacion_final.py` | 1–3 min | `resultados/06_evaluacion_final/` |
-| 13 | Local | `python scripts/09_control_edad.py` (reanudable; necesita antes el paso 15) | 30–60 min | `resultados/07_control_edad/` |
+| 13 | Local | `python scripts/09_control_edad.py` (reanudable; lee `resultados/09_csv_clinicos/`, que ya está versionado) | 30–60 min | `resultados/07_control_edad/` |
 | 14 | Local | `python scripts/10_interpretabilidad.py` | 10–30 min | `resultados/08_interpretabilidad/` |
-| 15 | Local | `python scripts/11_csv_clinicos.py` (antes del paso 13: el 09 usa `correcciones_detalle.csv`) | segundos | `resultados/09_csv_clinicos/` |
+| 15 | Local | `python scripts/11_csv_clinicos.py` (solo si se cambian los CSV clínicos: no hace falta repetirlo antes del paso 13, sus resultados están versionados; si falta algún CSV de entrada termina con error sin escribir nada) | segundos | `resultados/09_csv_clinicos/` |
 
 ### Colab (pasos 4 y 5)
 
@@ -138,10 +138,10 @@ De cada carpeta de Drive `unet_<backbone>_<máscara>/`, copiar `bottleneck_featu
 ### Prueba de punta a punta con datos sintéticos
 
 ```
-python scripts/prueba_sintetica.py <carpeta_temporal>
+python scripts/prueba_sintetica.py <carpeta_nueva_o_vacia>
 ```
 
-Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falsos en una carpeta temporal, ejecuta los scripts 00 a 11 (el 11 antes del 09) con mallas y repeticiones reducidas (≈ 10 min) y no toca los datos reales ni `resultados/`.
+Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falsos en una carpeta nueva o vacía (no reutiliza corridas anteriores), ejecuta los scripts 00 a 11 (el 11 antes del 09) con mallas y repeticiones reducidas (≈ 10 min) y no toca los datos reales ni `resultados/`. Además de comprobar que existen las salidas, verifica cálculos: el signo de las diferencias de AUC de la ablación, los valores de Shapley frente a un modelo de valor conocido y que la sensibilidad a los datos originales revierte género, mano y edad.
 
 ## Qué hace cada script
 
@@ -162,7 +162,7 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 ## Criterios de decisión
 
 - **Rank Sum.** Menor es mejor; los empates comparten posición. Métricas: F1 y MCC. En la verificación con el conjunto de prueba hay 8 bloques (4 clasificadores × 2 métricas); con 8 bloques el p mínimo de Wilcoxon es 0,0078, por lo que Wilcoxon-Holm frente a 11 rivales no puede dar significancia: se reporta con esa limitación. En validación cruzada los bloques son las 25 particiones.
-- **Regla de desempate** cuando no hay ganador significativo (Friedman no significativo, o Wilcoxon-Holm no separa al primero del resto), en este orden: (1) menor suma de rangos F1 + MCC; (2) mayor estabilidad (menor promedio, sobre los clasificadores, de la desviación estándar de F1 y MCC entre folds); (3) mayor simplicidad (menor dimensión del vector o modelo más simple); (4) en BoVW, menor costo (menos puntos clave y menos palabras); (5) el conjunto de prueba solo como último desempate. Sin diferencias significativas es una conclusión válida. La regla está implementada en `comun.rank_sum` (columnas `std_prom` y `dimension`); en la corrida de los vectores el empate del primer puesto se había resuelto aplicando la regla a mano y ahora la aplica el código, con el mismo resultado ([`resultados/decisiones.md`](resultados/decisiones.md)).
+- **Regla de desempate** cuando no hay ganador significativo (Friedman no significativo, o Wilcoxon-Holm no separa al primero del resto), en este orden: (1) menor suma de rangos F1 + MCC; (2) mayor estabilidad (menor promedio, sobre los clasificadores, de la desviación estándar de F1 y MCC entre folds); (3) mayor simplicidad (menor dimensión del vector o modelo más simple); (4) en BoVW, menor costo (menos puntos clave y menos palabras); ninguna decisión usa el conjunto de prueba. Sin diferencias significativas es una conclusión válida. La regla está implementada en `comun.rank_sum` (columnas `std_prom` y `dimension`; el script 02 también pasa la dimensión, k); en la corrida de los vectores el empate del primer puesto se había resuelto aplicando la regla a mano y ahora la aplica el código, con el mismo resultado ([`resultados/decisiones.md`](resultados/decisiones.md)).
 - **Consistencia CV frente a prueba** (definida antes de ver los resultados de prueba): para los vectores, correlación de Spearman entre el Rank Sum en CV y en prueba con p < 0,05 **y** el vector elegido queda entre los 3 mejores en prueba; para los clasificadores (n = 4), el elegido debe quedar entre los 2 primeros. Si no se cumple se dice "la selección no se confirma".
 - **Semillas.** 42 en divisiones, modelos, Shapley, LIME y *bootstrap*; las repeticiones de la validación cruzada usan 42 + r.
 
@@ -184,6 +184,8 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 | `09_csv_clinicos/` | Correcciones de los CSV clínicos y consistencia por sujeto | `11` |
 | `decisiones.md` | Situaciones que aparecieron al ejecutar el ajuste (QDA no ajustable, empate en el primer puesto resuelto ahora por el código) | |
 
+<!-- quitar tras ejecutar 01, 09 y 10 --> **Nota.** Las salidas nuevas de los scripts 01, 09 y 10 (`puntos_por_imagen.csv`, la variante `descriptor + clínicas` y los archivos de la ablación, el control de reproducibilidad, `sensibilidad_filas_revertidas.json` y `shap_grupos_por_imagen.csv`) se generan en la próxima ejecución; hasta entonces, las filas `shap` de `importancia_grupos.csv` son de la versión por dimensión (KernelExplainer).
+
 Salidas de `07_control_edad/` (script `09`):
 
 | Archivo | Contenido |
@@ -191,9 +193,10 @@ Salidas de `07_control_edad/` (script `09`):
 | `piso_edad.csv`, `diferencia_auc_sistema_edad.csv` | Solo edad y 3 clínicas (LDA y regresión logística) en validación cruzada y prueba; diferencia de AUC con el sistema |
 | `edad_por_particion.csv`, `edad_mann_whitney_entrenamiento_vs_prueba.json` | Edad (n, media, DE muestral, mínimo, máximo y menores de 38) por partición (entrenamiento, prueba, total) y clase; Mann-Whitney bilateral entre entrenamiento y prueba |
 | `subconjunto_38_o_mas.json` | Sujetos de 38 años o más; AUC del sistema y de la edad sola (LDA) en prueba (con IC por *bootstrap* por sujeto) y en validación cruzada (por repetición, media y conjunto de las repeticiones) |
-| `sensibilidad_datos_originales.csv` | AUC y MCC de la edad sola y del sistema (hiperparámetros fijos) con los datos clínicos corregidos y con los originales de NewHandPD (reconstruidos con `09_csv_clinicos/correcciones_detalle.csv`; género M = 0, F = 1; mano R = 0, L = 1) |
+| `sensibilidad_datos_originales.csv` | AUC y MCC de la edad sola y del sistema (hiperparámetros fijos) con los datos clínicos corregidos y con los originales de NewHandPD (reconstruidos con `09_csv_clinicos/correcciones_detalle.csv`; género M = 0, F = 1; mano R = 0, L = 1); `sensibilidad_filas_revertidas.json` cuenta las filas del índice que se revierten en cada variable |
 | `ablacion_grupos.csv` | Ablación con 6 variantes: solo cuello, solo descriptor, cuello + descriptor, cuello + clínicas, descriptor + clínicas y vector completo |
-| `ablacion_predicciones_prueba.csv`, `ablacion_predicciones_oof.parquet`, `ablacion_metricas_por_particion.csv` | Probabilidades en prueba y fuera de fold (25 particiones) y métricas por partición de cada variante (`_ablacion_parcial/` guarda el avance por variante) |
+| `control_reproducibilidad.csv` | Solo si `ablacion_grupos.csv` traía antes las 5 variantes anteriores: comparación de AUC y MCC (validación cruzada y prueba) de esas variantes con su recálculo (tolerancia 0,002) |
+| `ablacion_predicciones_prueba.csv`, `ablacion_predicciones_oof.parquet`, `ablacion_metricas_por_particion.csv` | Probabilidades en prueba y fuera de fold (25 particiones) y métricas por partición de cada variante (`_ablacion_parcial/` guarda el avance por variante con una firma de su configuración, no se versiona y se recalcula si la firma cambia) |
 | `ablacion_diferencias.csv` | Vector completo menos cada otra variante: diferencia de AUC en prueba con IC del 95 % por *bootstrap* por sujeto y Wilcoxon pareado sobre las 25 particiones (MCC principal, AUC secundaria; Holm por las 5 comparaciones; mediana de la diferencia y particiones a favor de cada lado) |
 | `ablacion_aporte_grupos.csv` | Regla de lectura fijada antes de calcular: un grupo aporta solo si quitarlo empeora el AUC en prueba con IC que excluye 0 y el Wilcoxon-Holm sobre el MCC es significativo a favor del completo; incluye el contraste descriptivo `cuello + descriptor − solo descriptor` |
 | `ridge_edad.csv`, `ridge_edad_desde_cuello.json` | Regresión Ridge de la edad (solo sanos de entrenamiento, folds por sujeto) desde el cuello de botella, el descriptor y el vector sin clínicas: R², MAE y MAE de predecir la media |
@@ -202,7 +205,7 @@ Salidas de `07_control_edad/` (script `09`):
 
 - **El script 01 se detiene en la verificación del HOG:** el preprocesamiento replicado no coincide con el del notebook 01; revisar que las imágenes sean las mismas y los parámetros de `src/config.py`.
 - **Memoria llena en el script 03:** bajar `TESIS_N_JOBS` a 2 (los candidatos con HOG 4x4 ya corren en serie).
-- **El script 06 se interrumpe:** volver a ejecutarlo; salta los vectores ya terminados (`resultados/04_vectores/_por_vector/`). Lo mismo con el 09: salta las variantes de la ablación ya terminadas (`resultados/07_control_edad/_ablacion_parcial/`).
+- **El script 06 se interrumpe:** volver a ejecutarlo; salta los vectores ya terminados (`resultados/04_vectores/_por_vector/`). Lo mismo con el 09: salta las variantes de la ablación ya terminadas (`resultados/07_control_edad/_ablacion_parcial/`, que no se versiona) siempre que su configuración no haya cambiado; si cambió, las recalcula. Si el 09 dice que `correcciones_detalle.csv` falta o está incompleto: `git checkout -- resultados/09_csv_clinicos`.
 - **Faltan las carpetas de descriptores:** `src/config.py` busca `tesis_gray_dual_rgb/` y, si no existe, `tesis_gray_single/` (los HOG y Sobel son idénticos en ambas).
 
 ## Autor

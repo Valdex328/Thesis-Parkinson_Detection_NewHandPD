@@ -3,12 +3,17 @@
 Crea una raíz temporal con imágenes de espirales y meandros dibujadas, tablas de descriptores con el
 mismo formato que el notebook 01_preprocesamiento, CSV clínicos y cuellos de botella falsos, y ejecuta los
 scripts 00 a 11 (el 11 antes del 09; salvo la U-Net, que se entrena en Colab) con mallas y repeticiones reducidas (TESIS_PRUEBA=1).
-Uso:  python scripts/prueba_sintetica.py [carpeta_temporal]
+Además de comprobar que existen las salidas, verifica cálculos: el signo de las diferencias de AUC de la ablación
+(vector completo - variante), los valores de Shapley frente a un modelo de valor conocido y que la sensibilidad a los
+datos originales revierte las tres variables clínicas.
+Uso:  python scripts/prueba_sintetica.py [carpeta]   (la carpeta debe no existir o estar vacía; sin argumento se crea una temporal)
 """
 import os
 import subprocess
 import sys
 import tempfile
+import zlib
+from itertools import permutations
 from pathlib import Path
 
 import cv2
@@ -17,17 +22,79 @@ import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
 raiz = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix='tesis_prueba_'))
+if raiz.exists() and (not raiz.is_dir() or any(raiz.iterdir())):
+    sys.exit(f'ERROR: {raiz} no está vacía; usar una carpeta nueva o vacía (no se reutilizan corridas anteriores)')
 raiz.mkdir(parents=True, exist_ok=True)
 os.environ['TESIS_PRUEBA'] = '1'
 os.environ['TESIS_RAIZ'] = str(raiz)
 os.environ.setdefault('TESIS_N_JOBS', '2')
 sys.path.insert(0, str(AQUI.parent / 'src'))
 import config as C  # noqa: E402
-from comun import aumentar, preprocesar  # noqa: E402
+from comun import aumentar, preprocesar, shapley_grupos, valores_coaliciones  # noqa: E402
 from skimage.feature import hog  # noqa: E402
 
 rng = np.random.default_rng(0)
 N_H, N_P = 10, 10
+
+
+def comprobar_shapley():
+    """Compara `valores_coaliciones` y `shapley_grupos` con modelos de valor conocido: uno lineal (Shapley de cada grupo
+    = su contribución respecto al fondo, con su signo) y otro con interacciones (valores v(S) calculados a mano y
+    Shapley por promedio sobre todos los órdenes). Intercambiar grupos presentes y ausentes hace fallar ambos."""
+    r = np.random.default_rng(1)
+    G = {'descriptor': slice(0, 2), 'cuello': slice(2, 4), 'clinico': slice(4, 5)}
+    nom_g = list(G)
+    n_g = len(nom_g)
+    w = r.normal(size=5)
+
+    class Lineal:
+        def predict_proba(self, X):
+            p = np.asarray(X) @ w
+            return np.column_stack([-p, p])
+
+    class Interacciones:
+        def predict_proba(self, X):
+            X = np.asarray(X)
+            p = X @ w + 0.7 * X[:, 0] * X[:, 2] + 0.4 * X[:, 2] * X[:, 4] + 0.3 * X[:, 1] * X[:, 3] * X[:, 4]
+            return np.column_stack([-p, p])
+
+    Z = r.normal(size=(4, 5))
+    wz = r.random(4)
+    wz /= wz.sum()
+    X = r.normal(size=(6, 5))
+    # lineal: phi_g = w_g . (x_g - promedio ponderado del fondo en g)
+    m = Lineal()
+    phi = shapley_grupos(valores_coaliciones(m, X, Z, wz, G, nom_g), n_g)
+    esp = np.column_stack([(X[:, G[g]] - wz @ Z[:, G[g]]) @ w[G[g]] for g in nom_g])
+    assert np.allclose(phi, esp, atol=1e-10), 'Shapley (modelo lineal): no coincide con la contribución de cada grupo'
+    # con interacciones: v(S) a mano y Shapley como promedio sobre los 6 órdenes de los grupos
+    m = Interacciones()
+    v = valores_coaliciones(m, X, Z, wz, G, nom_g)
+    v_esp = {}
+    for S in v:
+        v_esp[S] = np.zeros(len(X))
+        for i, x in enumerate(X):
+            for k in range(len(Z)):
+                z = Z[k].copy()
+                for g in S:
+                    z[G[nom_g[g]]] = x[G[nom_g[g]]]
+                v_esp[S][i] += wz[k] * m.predict_proba(z[None, :])[0, 1]
+        assert np.allclose(v[S], v_esp[S], atol=1e-10), f'v(S) incorrecto en la coalición {S}'
+    phi = shapley_grupos(v, n_g)
+    esp = np.zeros((len(X), n_g))
+    ordenes = list(permutations(range(n_g)))
+    for orden in ordenes:
+        S = ()
+        for g in orden:
+            S2 = tuple(sorted(S + (g,)))
+            esp[:, g] += (v_esp[S2] - v_esp[S]) / len(ordenes)
+            S = S2
+    assert np.allclose(phi, esp, atol=1e-10), 'Shapley (con interacciones): no coincide con el promedio sobre órdenes'
+    assert np.allclose(phi.sum(axis=1) + v[()], v[tuple(range(n_g))], atol=1e-10), 'Shapley no es aditivo'
+    print('comprobación de Shapley con modelos de valor conocido: OK', flush=True)
+
+
+comprobar_shapley()
 
 
 def dibujar(tipo, temblor, semilla):
@@ -57,7 +124,7 @@ for clase, pref, n in ((0, 'H', N_H), (1, 'P', N_P)):
             d.mkdir(parents=True, exist_ok=True)
             for k in range(1, 5):
                 nombre = f'{abrev}{k}-{pref}{s}.jpg'
-                cv2.imwrite(str(d / nombre), dibujar(tipo, clase + rng.random() * 0.3, hash(nombre) % 10000))
+                cv2.imwrite(str(d / nombre), dibujar(tipo, clase + rng.random() * 0.3, zlib.crc32(nombre.encode()) % 10000))
                 registros.append((nombre, clase, tipo, f'{pref}{s}', d / nombre))
 suj = sorted({r[3] for r in registros})
 lab = {s: int(s.startswith('P')) for s in suj}
@@ -113,6 +180,8 @@ for nombre, dim in (('hog_8x8_features', 600), ('hog_4x4_features', 900)):
     guardar(nombre, rng.normal(size=(len(meta), dim)).astype(np.float32) + y[:, None] * 0.05, 'h')
 
 # -------- clínicos y CSV originales / corregidos
+# Correcciones sintéticas (filas de `suj`, en las dos tareas): una edad, y géneros y manos invertidos en los originales
+EDICIONES_ORIGINALES = {(0,): ('AGE', 999), (1, len(suj) - 1): ('GENDER', None), (2, len(suj) - 1): ('RIGH/LEFT-HANDED', None)}
 C.DIR_CLINICOS.mkdir(parents=True, exist_ok=True)
 for t, abrev in (('spiral', 'sp'), ('meander', 'mea')):
     cl = pd.DataFrame({'_ID_EXAM': suj, 'GENDER_ENC': rng.integers(0, 2, len(suj)),
@@ -120,10 +189,14 @@ for t, abrev in (('spiral', 'sp'), ('meander', 'mea')):
                        'AGE': [int(rng.normal(58 if lab[s] else 43, 8)) for s in suj]})
     cl.to_csv(C.DIR_CLINICOS / f'clinical_features_{t}.csv', index=False)
     fix = pd.DataFrame({'_ID_EXAM': suj, 'IMAGE_NAME': [f'{abrev}1-{s}.jpg' for s in suj], 'ID_PATIENT': range(len(suj)),
-                        'CLASS_TYPE': [lab[s] for s in suj], 'GENDER': ['M'] * len(suj),
-                        'RIGH/LEFT-HANDED': ['R'] * len(suj), 'AGE': cl['AGE']})
+                        'CLASS_TYPE': [lab[s] for s in suj],
+                        'GENDER': np.where(cl['GENDER_ENC'] == 0, 'M', 'F'),
+                        'RIGH/LEFT-HANDED': np.where(cl['HAND_ENC'] == 0, 'R', 'L'), 'AGE': cl['AGE']})
     orig = fix.copy()
-    orig.loc[0, 'AGE'] = 999
+    invertir = {'M': 'F', 'F': 'M', 'R': 'L', 'L': 'R'}
+    for filas_e, (col, valor) in EDICIONES_ORIGINALES.items():
+        for j in filas_e:
+            orig.loc[j, col] = valor if valor is not None else invertir[orig.loc[j, col]]
     fix.to_csv(C.CSV_CLINICOS_FIXED[t], index=False)
     orig.to_csv(C.CSV_CLINICOS_ORIGINALES[t], index=False)
 
@@ -147,7 +220,7 @@ val = sorted(pd.read_csv(C.DIR_RES / '00_particiones' / 'particiones.csv').query
 for clave, ruta in C.METRICAS_SEGMENTACION.items():
     json.dump({'lr_elegida': 1e-4, 'mejor_epoca': 10, 'val_sujetos': val, 'prueba_dice': 0.9, 'prueba_iou': 0.8,
                'n_parametros': 3026011}, open(ruta, 'w'))
-# el 09 (sensibilidad a los datos originales) necesita las correcciones del 11, que puede correr en cualquier momento
+# el 09 (sensibilidad a los datos originales) necesita las correcciones del 11 (en el repositorio real ya están versionadas)
 for paso in ['11_csv_clinicos', '05_unet_seleccion', '06_vectores_ajuste_cv', '07_pruebas_estadisticas',
              '08_evaluacion_final', '09_control_edad', '10_interpretabilidad']:
     print(f'\n=================== {paso}', flush=True)
@@ -172,4 +245,50 @@ ab = pd.read_csv(C.DIR_RES / '07_control_edad' / 'ablacion_grupos.csv')
 assert len(ab) == 6 and 'descriptor + clínicas' in set(ab['variante']), 'La ablación debe tener 6 variantes'
 sh = pd.read_csv(C.DIR_RES / '08_interpretabilidad' / 'shap_grupos_por_imagen.csv')
 assert sh['error_aditividad'].max() < 1e-6, 'Shapley por grupos no es aditivo'
+
+# -------- comprobaciones de cálculo
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis  # noqa: E402
+from sklearn.metrics import roc_auc_score  # noqa: E402
+from sklearn.pipeline import make_pipeline  # noqa: E402
+from sklearn.preprocessing import StandardScaler  # noqa: E402
+from comun import bloque_clinico, filas_entrenamiento, filas_prueba, indice, leer_json, y_todas  # noqa: E402
+ctrl = C.DIR_RES / '07_control_edad'
+
+# (a) diferencias de AUC de la ablación recalculadas desde las predicciones en prueba, con su signo (completo - variante)
+pr = pd.read_csv(ctrl / 'ablacion_predicciones_prueba.csv')
+dif = pd.read_csv(ctrl / 'ablacion_diferencias.csv')
+auc = {v: roc_auc_score(g['y'], g['prob']) for v, g in pr.groupby('variante')}
+assert len(dif) == 5 and set(dif['variante']) == set(auc) - {'vector completo'}
+esperadas = []
+for f in dif.itertuples():
+    esp = auc['vector completo'] - auc[f.variante]
+    esperadas.append(esp)
+    assert f.comparacion == f'vector completo - {f.variante}'
+    assert abs(f.dif_auc_prueba - esp) < 1e-9, (f'{f.comparacion}: la diferencia de AUC del CSV ({f.dif_auc_prueba:.6f}) no coincide '
+                                                f'con la recalculada (vector completo - variante = {esp:.6f})')
+    assert bool(f.ic_excluye_cero) == bool(f.ic_inf > 1e-12 or f.ic_sup < -1e-12), f'{f.comparacion}: ic_excluye_cero'
+assert max(abs(e) for e in esperadas) > 1e-6, 'Las variantes tienen el mismo AUC: la prueba del signo no distinguiría nada'
+print('diferencias de AUC de la ablación (signo completo - variante): OK', flush=True)
+
+# (c) la sensibilidad a los datos originales revierte género, mano y edad
+ind, clin, y = indice(), bloque_clinico(), y_todas()
+base = ind['filename'].str.replace(r'(_.*)?\.[A-Za-z0-9]+$', '', regex=True)
+nombres = {col: {f'{a}1-{suj[j]}' for a in ('sp', 'mea') for j in filas_e}
+           for filas_e, (col, _) in EDICIONES_ORIGINALES.items()}
+esperado = {'GENDER_ENC': int(base.isin(nombres['GENDER']).sum()), 'HAND_ENC': int(base.isin(nombres['RIGH/LEFT-HANDED']).sum()),
+            'AGE': int(base.isin(nombres['AGE']).sum())}
+assert all(v > 0 for v in esperado.values())
+revertidas = leer_json(ctrl / 'sensibilidad_filas_revertidas.json')
+assert revertidas == esperado, f'Filas revertidas {revertidas}; se esperaban {esperado}'
+tr, te = filas_entrenamiento(), filas_prueba()
+sens = pd.read_csv(ctrl / 'sensibilidad_datos_originales.csv')
+assert len(sens) == 4 and set(sens['datos']) == {'corregidos', 'originales'}
+edad_c = clin[:, [C.COLUMNAS_CLINICAS.index('AGE')]]
+edad_o = edad_c.copy()
+edad_o[base.isin(nombres['AGE']).values, 0] = 999
+for nombre, X in (('corregidos', edad_c), ('originales', edad_o)):
+    p = make_pipeline(StandardScaler(), LinearDiscriminantAnalysis()).fit(X[tr], y[tr]).predict_proba(X[te])[:, 1]
+    fila = sens[(sens['datos'] == nombre) & (sens['entrada'] == 'edad sola (LDA)')].iloc[0]
+    assert abs(fila['AUC_prueba'] - roc_auc_score(y[te], p)) < 1e-9, f'Edad sola ({nombre}): AUC en prueba distinto del recalculado'
+print('sensibilidad a los datos originales (género, mano y edad revertidos): OK', flush=True)
 print('\nPRUEBA COMPLETA OK. Resultados en', C.DIR_RES)
