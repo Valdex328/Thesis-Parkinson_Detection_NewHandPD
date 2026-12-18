@@ -103,8 +103,8 @@ Los pasos 4 y 5 (Colab) corren en paralelo con los pasos 6 a 8 (local). El paso 
 | 1 | Local | `notebooks/01_preprocesamiento.ipynb`, con `MASK_MODE='single'` (Otsu) y con `'dual_rgb'` (HSV) | horas (HOG 4x4 es lo más lento) | `tesis_gray_single/` y `tesis_gray_dual_rgb/` con las tablas HOG y Sobel-Hist (`.parquet`/`.csv`) y `processed_images/{train,test}_images.npz` |
 | 2 | Local | `notebooks/02_caracteristicas_clinicas.ipynb` | segundos | `tesis_features/clinical_features_{spiral,meander}.csv` |
 | 3 | Local | `python scripts/00_particiones.py` | segundos | `resultados/00_particiones/` (imprime los 8 sujetos de validación de la U-Net) |
-| 4 | Colab | `notebooks/03_unet_efficientnet_colab.ipynb` con `MASCARA='gray_dual_rgb'` y `LR_CANDIDATAS=[1e-3, 3e-4, 1e-4]` | 3 entrenamientos | tasa elegida para EfficientNet-B1 |
-| 5 | Colab | `notebooks/04_unet_resnet_colab.ipynb`, igual (otra sesión o cuenta, en paralelo); después, cada notebook con `MASCARA='gray_single'` y `LR_CANDIDATAS=[tasa elegida]` | 1 entrenamiento cada uno | `bottleneck_features.npz`, `metricas_prueba.json` y `seleccion_lr.json` en Drive |
+| 4 | Colab | `notebooks/03_unet_efficientnet_colab.ipynb`, una vez con `MASCARA='gray_dual_rgb'` y otra con `'gray_single'`, siempre con `LR_CANDIDATAS=[1e-3, 3e-4, 1e-4]` | 3 entrenamientos por máscara | `bottleneck_features.npz`, `metricas_prueba.json` y `seleccion_lr.json` en Drive |
+| 5 | Colab | `notebooks/04_unet_resnet_colab.ipynb`, igual (otra sesión o cuenta, en paralelo) | 3 entrenamientos por máscara | ídem |
 | 6 | Local | `python scripts/01_bovw_descriptores_locales.py` | 15–40 min | `datos/bovw/` |
 | 7 | Local | `python scripts/02_bovw_malla.py` | 1,5–3 h | `resultados/01_bovw/` |
 | 8 | Local | `python scripts/03_descriptores_seleccion.py` | 1–2 h | `resultados/02_descriptores/` (3 descriptores) |
@@ -182,9 +182,7 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 | `07_control_edad/` | Ver la tabla siguiente | `09` |
 | `08_interpretabilidad/` | Importancia por grupo (permutación, Shapley por grupos), `shap_grupos_por_imagen.csv` (valor de cada grupo por imagen y error de aditividad), LIME (casos y 160 imágenes), ICE y PDP (solo con la muestra de 100 imágenes, sin duplicados) | `10` |
 | `09_csv_clinicos/` | Correcciones de los CSV clínicos y consistencia por sujeto | `11` |
-| `decisiones.md` | Situaciones que aparecieron al ejecutar el ajuste (QDA no ajustable, empate en el primer puesto resuelto ahora por el código) | |
-
-<!-- quitar tras ejecutar 01, 09 y 10 --> **Nota.** Las salidas nuevas de los scripts 01, 09 y 10 (`puntos_por_imagen.csv`, la variante `descriptor + clínicas` y los archivos de la ablación, el control de reproducibilidad, `sensibilidad_filas_revertidas.json` y `shap_grupos_por_imagen.csv`) se generan en la próxima ejecución; hasta entonces, las filas `shap` de `importancia_grupos.csv` son de la versión por dimensión (KernelExplainer).
+| `decisiones.md` | Situaciones que aparecieron al ejecutar el ajuste (QDA no ajustable, empate en el primer puesto, resuelto con la regla de desempate) | |
 
 Salidas de `07_control_edad/` (script `09`):
 
