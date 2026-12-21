@@ -71,7 +71,7 @@ Detalle completo en [`resultados/`](resultados) (CSV y JSON sin redondear).
 │   ├── motor.py                            búsqueda en malla y validación cruzada en paralelo
 │   └── vectores.py                         definición de los vectores multimodales
 ├── scripts/                        Pipeline numerado en el orden de ejecución
-│   ├── 00_particiones.py … 11_csv_clinicos.py
+│   ├── 00_particiones.py … 14_lime_fidelidad.py
 │   └── prueba_sintetica.py                 prueba de punta a punta con datos sintéticos
 ├── resultados/                     Resultados de cada etapa (se versionan)
 └── datos/                          Salidas pesadas intermedias (no se versionan)
@@ -115,6 +115,9 @@ Los pasos 4 y 5 (Colab) corren en paralelo con los pasos 6 a 8 (local). El paso 
 | 13 | Local | `python scripts/09_control_edad.py` (reanudable; lee `resultados/09_csv_clinicos/`, que ya está versionado) | 30–60 min | `resultados/07_control_edad/` |
 | 14 | Local | `python scripts/10_interpretabilidad.py` | 10–30 min | `resultados/08_interpretabilidad/` |
 | 15 | Local | `python scripts/11_csv_clinicos.py` (solo si se cambian los CSV clínicos: no hace falta repetirlo antes del paso 13, sus resultados están versionados; si falta algún CSV de entrada termina con error sin escribir nada) | segundos | `resultados/09_csv_clinicos/` |
+| 16 | Local | `python scripts/12_ablacion_correccion.py` (después del paso 13) | segundos | `resultados/07_control_edad/ablacion_correccion_prueba.csv` |
+| 17 | Local | `python scripts/13_sesgo_cuello.py` (después del paso 13) | minutos | `resultados/10_sesgo_cuello/` |
+| 18 | Local | `python scripts/14_lime_fidelidad.py` (después del paso 14) | segundos | `resultados/08_interpretabilidad/lime_casos_fidelidad.csv` |
 
 ### Colab (pasos 4 y 5)
 
@@ -158,6 +161,9 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 | `09_control_edad.py` | Piso de la edad, edad por partición (Mann-Whitney), subconjunto de 38 años o más (con IC en prueba), sensibilidad a los datos clínicos originales, ablación por grupos con 6 variantes (diferencias pareadas y regla de aporte de cada grupo) y ¿el cuello de botella, el descriptor o el vector sin clínicas codifican la edad? |
 | `10_interpretabilidad.py` | Permutación, Shapley exacto por grupos (3 jugadores, 160 imágenes), LIME e ICE/PDP por grupo (descriptor, cuello de botella, clínico) del sistema seleccionado. |
 | `11_csv_clinicos.py` | Documenta las correcciones de los CSV clínicos originales de NewHandPD. |
+| `12_ablacion_correccion.py` | Complementa la ablación: valor p *bootstrap* bilateral de cada diferencia de AUC en prueba (mismos 1000 remuestreos por sujeto, semilla 42) con corrección de Holm por las 5 comparaciones, y aplicación post hoc de la regla de aporte con el AUC en validación cruzada. Comprueba que reproduce los IC del script 09. |
+| `13_sesgo_cuello.py` | Sesgo del cuello de botella: posición media en CV y en prueba de los vectores de cada cuello de botella, y cada cuello de botella y cada descriptor seleccionado evaluados solos con LDA (misma malla y criterio), con la caída del AUC entre CV y prueba y la regla de lectura fijada antes de calcular (`regla_sesgo.json`). |
+| `14_lime_fidelidad.py` | Fidelidad de LIME en los cuatro casos del sistema seleccionado: R² ponderado del modelo local y suma del intercepto y los coeficientes frente a la probabilidad. Comprueba que reproduce los coeficientes del script 10. |
 
 ## Criterios de decisión
 
@@ -179,9 +185,10 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 | `04_vectores/` | Hiperparámetros elegidos y malla completa, métricas por partición (25), predicciones fuera de fold y en prueba, Rank Sum de vectores y clasificadores, sistema seleccionado (`_por_vector/` guarda el avance por vector) | `06` |
 | `05_pruebas/` | Friedman, Wilcoxon-Holm, W de Kendall, p mínimos, consistencia CV–prueba y métricas en prueba con umbral 0,5 | `07` |
 | `06_evaluacion_final/` | Umbral de Youden, calibración (Brier), métricas por imagen y por sujeto con IC, curvas ROC y diferencias de AUC | `08` |
-| `07_control_edad/` | Ver la tabla siguiente | `09` |
-| `08_interpretabilidad/` | Importancia por grupo (permutación, Shapley por grupos), `shap_grupos_por_imagen.csv` (valor de cada grupo por imagen y error de aditividad), LIME (casos y 160 imágenes), ICE y PDP (solo con la muestra de 100 imágenes, sin duplicados) | `10` |
+| `07_control_edad/` | Ver la tabla siguiente | `09`, `12` |
+| `08_interpretabilidad/` | Importancia por grupo (permutación, Shapley por grupos), `shap_grupos_por_imagen.csv` (valor de cada grupo por imagen y error de aditividad), LIME (casos y 160 imágenes), ICE y PDP (solo con la muestra de 100 imágenes, sin duplicados); `lime_casos_fidelidad.csv` (`14`) | `10`, `14` |
 | `09_csv_clinicos/` | Correcciones de los CSV clínicos y consistencia por sujeto | `11` |
+| `10_sesgo_cuello/` | `posicion_por_cuello.csv`, `componentes_solos.csv` y `regla_sesgo.json` | `13` |
 | `decisiones.md` | Situaciones que aparecieron al ejecutar el ajuste (QDA no ajustable, empate en el primer puesto, resuelto con la regla de desempate) | |
 
 Salidas de `07_control_edad/` (script `09`):
@@ -197,6 +204,7 @@ Salidas de `07_control_edad/` (script `09`):
 | `ablacion_predicciones_prueba.csv`, `ablacion_predicciones_oof.parquet`, `ablacion_metricas_por_particion.csv` | Probabilidades en prueba y fuera de fold (25 particiones) y métricas por partición de cada variante (`_ablacion_parcial/` guarda el avance por variante con una firma de su configuración, no se versiona y se recalcula si la firma cambia) |
 | `ablacion_diferencias.csv` | Vector completo menos cada otra variante: diferencia de AUC en prueba con IC del 95 % por *bootstrap* por sujeto y Wilcoxon pareado sobre las 25 particiones (MCC principal, AUC secundaria; Holm por las 5 comparaciones; mediana de la diferencia y particiones a favor de cada lado) |
 | `ablacion_aporte_grupos.csv` | Regla de lectura fijada antes de calcular: un grupo aporta solo si quitarlo empeora el AUC en prueba con IC que excluye 0 y el Wilcoxon-Holm sobre el MCC es significativo a favor del completo; incluye el contraste descriptivo `cuello + descriptor − solo descriptor` |
+| `ablacion_correccion_prueba.csv` (script `12`) | Valor p *bootstrap* de cada diferencia de AUC en prueba, con Holm, y regla de aporte post hoc con el AUC en validación cruzada |
 | `ridge_edad.csv`, `ridge_edad_desde_cuello.json` | Regresión Ridge de la edad (solo sanos de entrenamiento, folds por sujeto) desde el cuello de botella, el descriptor y el vector sin clínicas: R², MAE y MAE de predecir la media |
 
 ## Si algo falla

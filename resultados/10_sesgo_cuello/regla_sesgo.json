@@ -1,0 +1,9 @@
+{
+  "A_caidas_cuellos_mayores_que_descriptores": false,
+  "caida_minima_cuellos": 0.07838781565656572,
+  "caida_maxima_descriptores": 0.12667948232323223,
+  "B_spearman_posicion_cv_vs_caida": -0.7999999999999999,
+  "B_p": 0.2000000000000001,
+  "B_cumple": true,
+  "sesgo_explica_cambio_de_orden": false
+}
