@@ -136,3 +136,73 @@ print(suj[suj.Clasificador == CLF].round(3).to_string(index=False))
 print(vec.pivot(index='Vector', columns='conjunto', values=['AUC', 'orden']).round(3).sort_values(('orden', 'todos')).to_string())
 print(ab.round(3).to_string(index=False))
 print(ed.round(3).to_string(index=False))
+
+# %% 5. consistencia CV-prueba (script 07) y corrección de la ablación (script 12), con y sin los repetidos
+from scipy import stats  # noqa: E402
+from comun import rank_sum  # noqa: E402
+
+rs_v_cv = pd.read_csv(C.DIR_RES / '04_vectores' / 'rank_sum_vectores.csv')
+rs_c_cv = pd.read_csv(C.DIR_RES / '04_vectores' / 'rank_sum_clasificadores.csv')
+dif_cv = pd.read_csv(C.DIR_RES / '07_control_edad' / 'ablacion_diferencias.csv').set_index('variante')
+GRUPO_QUITADO = {'cuello + descriptor (sin clínicas)': 'clínico', 'cuello + clínicas': 'descriptor',
+                 'descriptor + clínicas': 'cuello'}
+
+
+def holm(p):
+    p = np.asarray(p, dtype=float); orden = np.argsort(p); m = len(p); ajust = np.empty(m); acc = 0.0
+    for k, i in enumerate(orden):
+        acc = max(acc, min(1.0, (m - k) * p[i])); ajust[i] = acc
+    return ajust
+
+
+f_cons, f_corr = [], []
+for nombre, filtro in conjuntos.items():
+    filas = []
+    for (v, c), g in filtro(pru).groupby(['Vector', 'Clasificador']):
+        mm = metricas(g['y'].values, (g['prob'].values >= C.UMBRAL_DEFECTO).astype(int), g['prob'].values)
+        filas.append({'Vector': v, 'Clasificador': c, **{f'{k}_mean': mm[k] for k in C.METRICAS}})
+    mp = pd.DataFrame(filas)
+    rs_vp, rs_cp = rank_sum(mp, 'Vector', 'Clasificador'), rank_sum(mp, 'Clasificador', 'Vector')
+    cv = rs_v_cv[['Vector', 'posicion']].merge(rs_vp[['Vector', 'posicion']], on='Vector', suffixes=('_cv', '_prueba'))
+    rho, p_rho = stats.spearmanr(cv.posicion_cv, cv.posicion_prueba)
+    f_cons.append({'conjunto': nombre, 'spearman_rho': rho, 'spearman_p': p_rho,
+                   'posicion_prueba_vector': int(rs_vp.loc[rs_vp.Vector == V, 'posicion'].iloc[0]),
+                   'posicion_prueba_clasificador': int(rs_cp.loc[rs_cp.Clasificador == CLF, 'posicion'].iloc[0]),
+                   'orden_clasificadores_prueba': rs_cp.Clasificador.tolist()})
+    # corrección de la ablación
+    pa = filtro(abl)
+    variantes = list(dict.fromkeys(pa.variante))
+    ref = pa[pa.variante == 'vector completo'].reset_index(drop=True)
+    yy, su = ref.y.values, ref.sujeto.values
+    idx = {s: np.where(su == s)[0] for s in np.unique(su)}
+    prob = {v: pa[pa.variante == v].prob.values for v in variantes}
+    for v in variantes:
+        assert (pa[pa.variante == v].filename.values == ref.filename.values).all()
+    B = bootstrap_por_sujeto(su, y_suj, lambda m: np.array(
+        [roc_auc_score(yy[np.concatenate([idx[s] for s in m])], prob[v][np.concatenate([idx[s] for s in m])])
+         for v in variantes]))
+    fc = []
+    for v in dif_cv.index:
+        D = B[:, variantes.index('vector completo')] - B[:, variantes.index(v)]
+        lo, hi = np.percentile(D, [2.5, 97.5])
+        fc.append({'conjunto': nombre, 'variante': v, 'grupo_quitado': GRUPO_QUITADO.get(v),
+                   'dif_auc_prueba': roc_auc_score(yy, prob['vector completo']) - roc_auc_score(yy, prob[v]),
+                   'ic_inf': lo, 'ic_sup': hi, 'p_bootstrap': min(1.0, 2 * min((D <= 0).mean(), (D >= 0).mean())),
+                   'AUC_cv_mediana_dif': dif_cv.loc[v, 'AUC_cv_mediana_dif'], 'AUC_cv_p_holm': dif_cv.loc[v, 'AUC_cv_p_holm']})
+    fc = pd.DataFrame(fc)
+    fc['p_bootstrap_holm'] = holm(fc.p_bootstrap)
+    ap = (fc.ic_inf > 1e-12) & (fc.AUC_cv_mediana_dif > 0) & (fc.AUC_cv_p_holm < C.ALFA)
+    fc['aporta_post_hoc_auc'] = ap.where(fc.grupo_quitado.notna())
+    f_corr.append(fc)
+cons = pd.DataFrame(f_cons); corr = pd.concat(f_corr)
+cons.to_csv(out / 'consistencia_cv_prueba.csv', index=False)
+corr.to_csv(out / 'ablacion_correccion.csv', index=False)
+ref05 = pd.read_json(C.DIR_RES / '05_pruebas' / 'verificacion_prueba.json', typ='series')
+ref12 = pd.read_csv(C.DIR_RES / '07_control_edad' / 'ablacion_correccion_prueba.csv').set_index('variante')
+c20 = corr[corr.conjunto == 'todos'].set_index('variante')
+control.update({'dif_spearman_07': float(abs(cons.spearman_rho.iloc[0] - ref05['spearman_rho'])),
+                'dif_p_bootstrap_holm_12': float(np.max(np.abs(c20.p_bootstrap_holm - ref12.loc[c20.index, 'p_bootstrap_holm'])))})
+guardar_json({'retirados': REPETIDOS, 'vector': V, 'clasificador': CLF, 'control': control}, out / 'resumen.json')
+log('control:', control)
+print(cons.round(3).to_string(index=False))
+print(corr.round(3).to_string(index=False))

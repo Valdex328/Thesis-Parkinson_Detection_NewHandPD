@@ -1,0 +1,3 @@
+conjunto,spearman_rho,spearman_p,posicion_prueba_vector,posicion_prueba_clasificador,orden_clasificadores_prueba
+todos,-0.26970269031026334,0.3965800331472625,11,2,"['QDA', 'LDA', 'RF', 'XGB']"
+sin_repetidos,0.45534220441992507,0.13688243277260356,9,2,"['QDA', 'LDA', 'RF', 'XGB']"
