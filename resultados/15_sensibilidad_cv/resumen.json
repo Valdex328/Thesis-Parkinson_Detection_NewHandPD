@@ -1,0 +1,274 @@
+{
+  "copias_fuera_de_validacion": [
+    "P1",
+    "P4",
+    "P25",
+    "P14",
+    "P16"
+  ],
+  "control_mcc_script06": 1.1102230246251565e-16,
+  "flujo_actual": {
+    "actual_todos": {
+      "vector_1": "otsu_resnet + HOG 8x8",
+      "top3_vectores": [
+        "otsu_resnet + HOG 8x8",
+        "otsu_resnet + SIFT-BoVW + HOG 8x8",
+        "otsu_resnet + HOG 16x16"
+      ],
+      "rank_sum_top3": [
+        29.0,
+        29.0,
+        37.0
+      ],
+      "clasificadores": [
+        "LDA",
+        "RF",
+        "XGB",
+        "QDA"
+      ],
+      "rank_sum_clasificadores": [
+        34.0,
+        56.0,
+        67.0,
+        83.0
+      ],
+      "vectores": {
+        "LDA": {
+          "friedman_p": 0.21939079206130482,
+          "W": 0.051701112877583597,
+          "n_significativos_frente_al_primero": 1,
+          "de": 11
+        }
+      },
+      "clasificadores_friedman": {
+        "p": 0.24995728940269146,
+        "W": 0.055100401606425514
+      },
+      "clasificadores_wilcoxon_holm": [
+        {
+          "frente_a": "QDA",
+          "mediana_dif": 0.03277985276536943,
+          "p": 0.01597297191619873,
+          "p_holm": 0.04791891574859619
+        },
+        {
+          "frente_a": "RF",
+          "mediana_dif": 0.019798087628541294,
+          "p": 0.2634761333465576,
+          "p_holm": 0.5269522666931152
+        },
+        {
+          "frente_a": "XGB",
+          "mediana_dif": 0.007175734874700024,
+          "p": 0.5964998602867126,
+          "p_holm": 0.5964998602867126
+        }
+      ],
+      "sistema": {
+        "AUC-ROC": 0.981175,
+        "MCC": 0.8385269988668224,
+        "F1": 0.9154720068373939,
+        "Sensibilidad": 0.94575,
+        "Especificidad": 0.88875,
+        "MCC_std": 0.10889992631947622
+      }
+    },
+    "actual_sin_copias": {
+      "vector_1": "otsu_resnet + HOG 8x8",
+      "top3_vectores": [
+        "otsu_resnet + HOG 8x8",
+        "otsu_resnet + SIFT-BoVW + HOG 8x8",
+        "otsu_resnet + HOG 16x16"
+      ],
+      "rank_sum_top3": [
+        29.0,
+        30.0,
+        37.0
+      ],
+      "clasificadores": [
+        "LDA",
+        "RF",
+        "XGB",
+        "QDA"
+      ],
+      "rank_sum_clasificadores": [
+        35.0,
+        56.0,
+        68.0,
+        81.0
+      ],
+      "vectores": {
+        "LDA": {
+          "friedman_p": 0.1698148450833006,
+          "W": 0.05534547557097412,
+          "n_significativos_frente_al_primero": 1,
+          "de": 11
+        }
+      },
+      "clasificadores_friedman": {
+        "p": 0.16628128636273581,
+        "W": 0.0676305220883537
+      },
+      "clasificadores_wilcoxon_holm": [
+        {
+          "frente_a": "QDA",
+          "mediana_dif": 0.030450803622489364,
+          "p": 0.021908342838287354,
+          "p_holm": 0.06572502851486206
+        },
+        {
+          "frente_a": "RF",
+          "mediana_dif": 0.019798087628541294,
+          "p": 0.21998637914657593,
+          "p_holm": 0.43997275829315186
+        },
+        {
+          "frente_a": "XGB",
+          "mediana_dif": -0.0018595583838528773,
+          "p": 0.615043044090271,
+          "p_holm": 0.615043044090271
+        }
+      ],
+      "sistema": {
+        "AUC-ROC": 0.9771390625,
+        "MCC": 0.8149717753139446,
+        "F1": 0.888437613411048,
+        "Sensibilidad": 0.9338333333333334,
+        "Especificidad": 0.88875,
+        "MCC_std": 0.12071822706821664
+      }
+    }
+  },
+  "descriptores_sin_copias": [
+    "HOG 16x16",
+    "SIFT-BoVW + HOG 8x8",
+    "SIFT-BoVW + Sobel-Hist Global"
+  ],
+  "flujo_sin_copias": {
+    "vector_1": "otsu_resnet + SIFT-BoVW + HOG 8x8",
+    "top3_vectores": [
+      "otsu_resnet + SIFT-BoVW + HOG 8x8",
+      "otsu_resnet + HOG 16x16",
+      "otsu_resnet + SIFT-BoVW + Sobel-Hist Global"
+    ],
+    "rank_sum_top3": [
+      23.0,
+      35.0,
+      36.0
+    ],
+    "clasificadores": [
+      "RF",
+      "LDA",
+      "XGB",
+      "QDA"
+    ],
+    "rank_sum_clasificadores": [
+      47.0,
+      56.0,
+      68.0,
+      69.0
+    ],
+    "vectores": {
+      "LDA": {
+        "friedman_p": 5.9765949094380406e-05,
+        "W": 0.13423397528025288,
+        "n_significativos_frente_al_primero": 1,
+        "de": 11
+      },
+      "RF": {
+        "friedman_p": 0.0009975935694849594,
+        "W": 0.10996213842192945,
+        "n_significativos_frente_al_primero": 2,
+        "de": 11
+      }
+    },
+    "clasificadores_friedman": {
+      "p": 0.23090713873088797,
+      "W": 0.05758064516129022
+    },
+    "clasificadores_wilcoxon_holm": [
+      {
+        "frente_a": "QDA",
+        "mediana_dif": 0.01807088112863431,
+        "p": 0.08513903617858887,
+        "p_holm": 0.2554171085357666
+      },
+      {
+        "frente_a": "LDA",
+        "mediana_dif": 0.005343543429310316,
+        "p": 0.8948604464530945,
+        "p_holm": 1.0
+      },
+      {
+        "frente_a": "XGB",
+        "mediana_dif": -0.013896615241134724,
+        "p": 1.0,
+        "p_holm": 1.0
+      }
+    ]
+  },
+  "sistema_vs_alternativo": {
+    "sistema": "otsu_resnet + HOG 8x8 / LDA",
+    "alternativo": "otsu_resnet + SIFT-BoVW + HOG 8x8 / RF",
+    "AUC-ROC": {
+      "sistema": 0.9771390625,
+      "alternativo": 0.9680442708333333,
+      "mediana_dif": 0.0007812500000000666,
+      "p_wilcoxon": 0.18855734984983819
+    },
+    "MCC": {
+      "sistema": 0.8149717753139446,
+      "alternativo": 0.8121043034970556,
+      "mediana_dif": -0.0031771760857300935,
+      "p_wilcoxon": 0.9316935455667716
+    },
+    "F1": {
+      "sistema": 0.888437613411048,
+      "alternativo": 0.8851315587311394,
+      "mediana_dif": -0.0016666666666665941,
+      "p_wilcoxon": 0.9090113066460508
+    },
+    "prueba_20": {
+      "AUC_sistema": 0.8549558080808081,
+      "AUC_alternativo": 0.7904040404040404,
+      "dif_auc": 0.06455176767676762,
+      "ic_inf": -0.007737531565656671,
+      "ic_sup": 0.1706281565656566
+    },
+    "prueba_17": {
+      "AUC_sistema": 0.8605587121212122,
+      "AUC_alternativo": 0.8146306818181818,
+      "dif_auc": 0.04592803030303039,
+      "ic_inf": -0.01708096590909095,
+      "ic_sup": 0.14986387310606053
+    }
+  },
+  "descriptores": {
+    "bloques": 20,
+    "friedman_p": 0.00018240057018108511,
+    "W": 0.11791462387956236,
+    "posicion_HOG8x8": 5,
+    "HOG8x8_frente_a_los_anteriores": [
+      {
+        "frente_a": "HOG 16x16",
+        "mediana_dif_HOG8x8_menos_otro": -0.02422571851458677,
+        "p_wilcoxon": 0.19888473153236397
+      },
+      {
+        "frente_a": "SIFT-BoVW + HOG 8x8",
+        "mediana_dif_HOG8x8_menos_otro": 0.013412561435212023,
+        "p_wilcoxon": 0.9272785186767578
+      },
+      {
+        "frente_a": "SIFT-BoVW + Sobel-Hist Global",
+        "mediana_dif_HOG8x8_menos_otro": -0.042660281908358744,
+        "p_wilcoxon": 0.36827659606933594
+      },
+      {
+        "frente_a": "SIFT-BoVW + HOG 16x16",
+        "mediana_dif_HOG8x8_menos_otro": -0.029569309741018956,
+        "p_wilcoxon": 0.6215133666992188
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "sujetos_retirados": [
+    "P4",
+    "P25",
+    "P16"
+  ],
+  "seleccionados": {
+    "script03": [
+      "HOG 16x16",
+      "SIFT-BoVW + HOG 8x8",
+      "HOG 8x8"
+    ],
+    "todos": [
+      "HOG 16x16",
+      "SIFT-BoVW + HOG 8x8",
+      "HOG 8x8"
+    ],
+    "sin_copias": [
+      "HOG 16x16",
+      "SIFT-BoVW + HOG 8x8",
+      "SIFT-BoVW + Sobel-Hist Global"
+    ]
+  },
+  "misma_seleccion_todos_vs_sin_copias": false,
+  "misma_seleccion_script03_vs_sin_copias": false,
+  "diferencia_mcc_todos_vs_script03_por_clasificador": {
+    "LDA": 0.0,
+    "QDA": 0.0,
+    "RF": 0.035296108049196806,
+    "XGB": 0.15236674728114702
+  }
+}

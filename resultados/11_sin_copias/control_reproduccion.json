@@ -1,0 +1,20 @@
+{
+  "candidatos": [
+    "Sobel-Hist Global",
+    "HOG 16x16",
+    "SIFT-BoVW",
+    "SIFT-BoVW + HOG 8x8"
+  ],
+  "diferencia_maxima": {
+    "F1": 0.030303030303030276,
+    "MCC": 0.05598816770176196,
+    "AUC-ROC": 0.015625
+  },
+  "diferencia_mcc_por_clasificador": {
+    "LDA": 0.0,
+    "QDA": 0.0,
+    "RF": 0.0,
+    "XGB": 0.05598816770176196
+  },
+  "reproduce": false
+}

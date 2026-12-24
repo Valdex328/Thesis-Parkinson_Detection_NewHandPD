@@ -1,0 +1,5 @@
+Candidato,rank_sum_todos,posicion_todos,rank_sum_sin_copias,posicion_sin_copias
+otsu_resnet,11.0,1,9.0,1
+hsv_efficientnet,16.0,2,16.0,2
+hsv_resnet,23.0,3,25.0,3
+otsu_efficientnet,30.0,4,30.0,4

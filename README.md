@@ -71,7 +71,7 @@ Detalle completo en [`resultados/`](resultados) (CSV y JSON sin redondear).
 │   ├── motor.py                            búsqueda en malla y validación cruzada en paralelo
 │   └── vectores.py                         definición de los vectores multimodales
 ├── scripts/                        Pipeline numerado en el orden de ejecución
-│   ├── 00_particiones.py … 14_lime_fidelidad.py
+│   ├── 00_particiones.py … 20_csv_corregidos.py
 │   └── prueba_sintetica.py                 prueba de punta a punta con datos sintéticos
 ├── resultados/                     Resultados de cada etapa (se versionan)
 └── datos/                          Salidas pesadas intermedias (no se versionan)
@@ -81,7 +81,7 @@ La numeración de los scripts deja libre el **04**: es el entrenamiento de la U-
 
 ## Datos y entorno
 
-1. **Dataset (no incluido).** Descargar *NewHandPD with Signals* y colocar en la raíz del repositorio `Spiral/` y `Meander/` (imágenes y los CSV corregidos `NewSpiral_fixed.csv` y `NewMeander_fixed.csv`). Para el script 11 también se necesitan los CSV **originales** (`Spiral/NewSpiral.csv` y `Meander/NewMeander.csv`); si están en otra carpeta, ajustar `CSV_CLINICOS_ORIGINALES` en `src/config.py`.
+1. **Dataset (no incluido).** Descargar *NewHandPD with Signals* y colocar en la raíz del repositorio `Spiral/` y `Meander/` (imágenes y los CSV corregidos `NewSpiral_fixed.csv` y `NewMeander_fixed.csv`). Los CSV corregidos se generan con `python scripts/20_csv_corregidos.py` a partir de los originales de la descarga (`NewSpiral.csv` y `NewMeander.csv`) y de `resultados/09_csv_clinicos/correcciones_detalle.csv`. Para el script 11 también se necesitan los CSV **originales** (`Spiral/NewSpiral.csv` y `Meander/NewMeander.csv`); si están en otra carpeta, ajustar `CSV_CLINICOS_ORIGINALES` en `src/config.py`.
 2. **Entorno.** Python 3.12 y `pip install -r requirements.txt`. Los notebooks `03` y `04` se ejecutan en Google Colab (GPU T4, PyTorch).
 3. **Variables de entorno** (opcionales):
 
@@ -118,6 +118,11 @@ Los pasos 4 y 5 (Colab) corren en paralelo con los pasos 6 a 8 (local). El paso 
 | 16 | Local | `python scripts/12_ablacion_correccion.py` (después del paso 13) | segundos | `resultados/07_control_edad/ablacion_correccion_prueba.csv` |
 | 17 | Local | `python scripts/13_sesgo_cuello.py` (después del paso 13) | minutos | `resultados/10_sesgo_cuello/` |
 | 18 | Local | `python scripts/14_lime_fidelidad.py` (después del paso 14) | segundos | `resultados/08_interpretabilidad/lime_casos_fidelidad.csv` |
+| 19 | Colab o local | `python scripts/15_descriptores_sin_copias.py` (o `notebooks/05_descriptores_sin_copias_colab.ipynb`; reanudable) | 4–5 h | `resultados/11_sin_copias/` |
+| 20 | Local | `python scripts/16_vectores_sin_copias.py` (después del paso 10; reanudable) | 2–3 h | `resultados/12_vectores_sin_copias/` |
+| 21 | Local | `python scripts/17_sensibilidad_prueba.py` (después de los pasos 12 y 13) | 25 min | `resultados/13_sensibilidad_prueba/` |
+| 22 | Local | `python scripts/18_unet_sin_copias.py` (después del paso 9) | 5–10 min | `resultados/14_unet_sin_copias/` |
+| 23 | Local | `python scripts/19_sensibilidad_cv.py` (después de los pasos 19 y 20) | 1 min | `resultados/15_sensibilidad_cv/` |
 
 ### Colab (pasos 4 y 5)
 
@@ -164,11 +169,17 @@ Crea imágenes, tablas de descriptores, CSV clínicos y cuellos de botella falso
 | `12_ablacion_correccion.py` | Complementa la ablación: valor p *bootstrap* bilateral de cada diferencia de AUC en prueba (mismos 1000 remuestreos por sujeto, semilla 42) con corrección de Holm por las 5 comparaciones, y aplicación post hoc de la regla de aporte con el AUC en validación cruzada. Comprueba que reproduce los IC del script 09. |
 | `13_sesgo_cuello.py` | Sesgo del cuello de botella: posición media en CV y en prueba de los vectores de cada cuello de botella, y cada cuello de botella y cada descriptor seleccionado evaluados solos con LDA (misma malla y criterio), con la caída del AUC entre CV y prueba y la regla de lectura fijada antes de calcular (`regla_sesgo.json`). |
 | `14_lime_fidelidad.py` | Fidelidad de LIME en los cuatro casos del sistema seleccionado: R² ponderado del modelo local y suma del intercepto y los coeficientes frente a la probabilidad. Comprueba que reproduce los coeficientes del script 10. |
+| `15_descriptores_sin_copias.py` | Repite la selección de descriptores (script 03) sin P4, P25 y P16, sujetos cuyas imágenes son copias de las de P1 y P14 (NewHandPD trae imágenes idénticas entre pacientes). Calcula también la referencia con todos los sujetos en el mismo entorno. |
+| `16_vectores_sin_copias.py` | Construye con el procedimiento del script 06 los vectores del descriptor que entra sin las copias (SIFT-BoVW + Sobel-Hist Global) y compara los 16 vectores con y sin los sujetos con copias en la validación. |
+| `17_sensibilidad_prueba.py` | Prueba sin P26, P13 y P27 (imágenes repetidas de P2, P15 y P9): métricas con IC, por sujeto, consistencia con la validación cruzada, ablación y modelo de solo edad. Con los 20 sujetos reproduce los scripts 07, 08, 09 y 12. |
+| `18_unet_sin_copias.py` | Repite la selección de la variante de U-Net (script 05) sin P4, P25 y P16 (las U-Net no se reentrenan). |
+| `19_sensibilidad_cv.py` | Sin reentrenar: validación cruzada sin los sujetos con copias, selección que habría hecho el flujo sin ellas, pruebas de Friedman y Wilcoxon-Holm, y comparación del sistema seleccionado con el alternativo. |
+| `20_csv_corregidos.py` | Genera `NewSpiral_fixed.csv` y `NewMeander_fixed.csv` desde los CSV originales y `correcciones_detalle.csv`; con `--comparar` verifica que coinciden con otros archivos corregidos. |
 
 ## Criterios de decisión
 
 - **Rank Sum.** Menor es mejor; los empates comparten posición. Métricas: F1 y MCC. En la verificación con el conjunto de prueba hay 8 bloques (4 clasificadores × 2 métricas); con 8 bloques el p mínimo de Wilcoxon es 0,0078, por lo que Wilcoxon-Holm frente a 11 rivales no puede dar significancia: se reporta con esa limitación. En validación cruzada los bloques son las 25 particiones.
-- **Regla de desempate** cuando no hay ganador significativo (Friedman no significativo, o Wilcoxon-Holm no separa al primero del resto), en este orden: (1) menor suma de rangos F1 + MCC; (2) mayor estabilidad (menor promedio, sobre los clasificadores, de la desviación estándar de F1 y MCC entre folds); (3) mayor simplicidad (menor dimensión del vector o modelo más simple); (4) en BoVW, menor costo (menos puntos clave y menos palabras); ninguna decisión usa el conjunto de prueba. Sin diferencias significativas es una conclusión válida. La regla está implementada en `comun.rank_sum` (columnas `std_prom` y `dimension`; el script 02 también pasa la dimensión, k); en la corrida de los vectores el empate del primer puesto se había resuelto aplicando la regla a mano y ahora la aplica el código, con el mismo resultado ([`resultados/decisiones.md`](resultados/decisiones.md)).
+- **Regla de desempate** cuando no hay ganador significativo (Friedman no significativo, o Wilcoxon-Holm no separa al primero del resto), en este orden: (1) menor suma de rangos F1 + MCC; (2) mayor estabilidad (menor promedio, sobre los clasificadores, de la desviación estándar de F1 y MCC entre folds); (3) mayor simplicidad (menor dimensión del vector o modelo más simple); (4) en BoVW, menor costo (menos puntos clave y menos palabras); ninguna decisión usa el conjunto de prueba. Sin diferencias significativas es una conclusión válida. La regla está implementada en `comun.rank_sum` (columnas `std_prom` y `dimension`; el script 02 también pasa la dimensión, k); en la corrida de los vectores el empate del primer puesto se había resuelto por el orden alfabético del nombre y después se aplicó la regla, implementada en el código, con el mismo resultado ([`resultados/decisiones.md`](resultados/decisiones.md)).
 - **Consistencia CV frente a prueba** (definida antes de ver los resultados de prueba): para los vectores, correlación de Spearman entre el Rank Sum en CV y en prueba con p < 0,05 **y** el vector elegido queda entre los 3 mejores en prueba; para los clasificadores (n = 4), el elegido debe quedar entre los 2 primeros. Si no se cumple se dice "la selección no se confirma".
 - **Semillas.** 42 en divisiones, modelos, Shapley, LIME y *bootstrap*; las repeticiones de la validación cruzada usan 42 + r.
 

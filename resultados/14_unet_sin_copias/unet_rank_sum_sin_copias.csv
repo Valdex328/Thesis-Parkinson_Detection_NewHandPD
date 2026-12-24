@@ -1,0 +1,5 @@
+Candidato,rangos_F1,rangos_MCC,rank_sum,std_prom,posicion
+otsu_resnet,4.0,5.0,9.0,0.07769111715672271,1
+hsv_efficientnet,8.0,8.0,16.0,0.16395070131701284,2
+hsv_resnet,13.0,12.0,25.0,0.14491087482980328,3
+otsu_efficientnet,15.0,15.0,30.0,0.09773543640673563,4

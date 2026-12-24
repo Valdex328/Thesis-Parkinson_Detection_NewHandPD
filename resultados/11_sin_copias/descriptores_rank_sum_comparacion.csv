@@ -1,0 +1,24 @@
+Candidato,rank_sum_script03,posicion_script03,rank_sum_todos,posicion_todos,rank_sum_sin_copias,posicion_sin_copias
+HOG 16x16,30.0,1,31.0,1,35.0,1
+SIFT-BoVW + HOG 8x8,51.0,2,46.0,2,40.0,2
+SIFT-BoVW + Sobel-Hist Global,54.0,4,60.0,4,45.0,3
+SIFT-BoVW + HOG 16x16,67.0,5,72.0,8,49.0,4
+HOG 8x8,53.0,3,53.0,3,64.0,5
+ORB-BoVW + HOG 8x8,84.0,11,89.0,11,69.0,6
+SIFT-BoVW + HOG 4x4,71.0,8,60.0,4,77.0,7
+HOG 16x16 + Sobel-Hist Global,69.0,6,70.0,7,77.0,7
+ORB-BoVW + HOG 4x4,72.0,9,72.0,8,80.0,9
+HOG 4x4,82.0,10,78.0,10,90.0,10
+ORB-BoVW + HOG 16x16,101.0,14,101.0,14,91.0,11
+HOG 4x4 + Sobel-Hist Global,70.0,7,63.0,6,94.0,12
+SIFT-BoVW + Sobel-Hist 4x4,98.0,13,100.0,13,100.0,13
+HOG 8x8 + Sobel-Hist Global,106.0,15,101.0,14,104.0,14
+SIFT-BoVW,110.0,16,109.0,16,114.0,15
+Sobel-Hist 4x4,93.0,12,95.0,12,115.0,16
+HOG 8x8 + Sobel-Hist 4x4,141.0,20,135.0,19,116.0,17
+HOG 4x4 + Sobel-Hist 4x4,122.0,18,134.0,18,131.0,18
+ORB-BoVW + Sobel-Hist Global,116.0,17,117.0,17,136.0,19
+HOG 16x16 + Sobel-Hist 4x4,160.0,22,155.0,21,136.0,19
+Sobel-Hist Global,154.0,21,155.0,21,137.0,21
+ORB-BoVW,131.0,19,137.0,20,147.0,22
+ORB-BoVW + Sobel-Hist 4x4,173.0,23,175.0,23,161.0,23

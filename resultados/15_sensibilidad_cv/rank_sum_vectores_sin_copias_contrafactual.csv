@@ -1,0 +1,13 @@
+Vector,rangos_F1,rangos_MCC,rank_sum,std_prom,dimension,posicion
+otsu_resnet + SIFT-BoVW + HOG 8x8,11.5,11.5,23.0,0.13337449601833493,609,1
+otsu_resnet + HOG 16x16,17.0,18.0,35.0,0.13837584312165083,459,2
+otsu_resnet + SIFT-BoVW + Sobel-Hist Global,17.0,19.0,36.0,0.1370454410337531,441,3
+hsv_resnet + SIFT-BoVW + HOG 8x8,23.0,19.0,42.0,0.13258602672002096,609,4
+otsu_efficientnet + SIFT-BoVW + HOG 8x8,24.5,26.5,51.0,0.1468698113023728,609,5
+hsv_efficientnet + SIFT-BoVW + HOG 8x8,26.0,26.0,52.0,0.13934874714665835,609,6
+hsv_efficientnet + HOG 16x16,30.0,28.0,58.0,0.1381855588152318,459,7
+otsu_efficientnet + SIFT-BoVW + Sobel-Hist Global,30.0,30.0,60.0,0.1408108742578888,441,8
+otsu_efficientnet + HOG 16x16,30.0,31.0,61.0,0.13507598903415624,459,9
+hsv_resnet + SIFT-BoVW + Sobel-Hist Global,31.0,31.0,62.0,0.14183259882618235,441,10
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,32.0,34.0,66.0,0.14563326362269044,441,11
+hsv_resnet + HOG 16x16,40.0,38.0,78.0,0.1285819070628436,459,12

@@ -1,0 +1,17 @@
+{
+  "sujetos_retirados": [
+    "P4",
+    "P25",
+    "P16"
+  ],
+  "spw_sin_copias": 1.263157894736842,
+  "control_diferencia_maxima": {
+    "F1": 1.1102230246251565e-16,
+    "MCC": 1.1102230246251565e-16,
+    "AUC-ROC": 1.1102230246251565e-16
+  },
+  "reproduce": true,
+  "primero_todos": "otsu_resnet",
+  "primero_sin_copias": "otsu_resnet",
+  "mismo_orden": true
+}
