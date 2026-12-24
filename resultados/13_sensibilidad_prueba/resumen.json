@@ -11,6 +11,7 @@
     "max_dif_ic_auc_08": 1.1102230246251565e-16,
     "dif_auc_edad_09": 0.0,
     "dif_spearman_07": 3.3306690738754696e-16,
-    "dif_p_bootstrap_holm_12": 0.0
+    "dif_p_bootstrap_holm_12": 0.0,
+    "dif_auc_38_09": 8.881784197001252e-16
   }
 }

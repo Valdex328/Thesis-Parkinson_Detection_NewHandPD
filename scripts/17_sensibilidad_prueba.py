@@ -206,3 +206,19 @@ guardar_json({'retirados': REPETIDOS, 'vector': V, 'clasificador': CLF, 'control
 log('control:', control)
 print(cons.round(3).to_string(index=False))
 print(corr.round(3).to_string(index=False))
+
+# %% 6. subconjunto de 38 años o más (como el script 09), con y sin los repetidos
+sis_all = pru[(pru.Vector == V) & (pru.Clasificador == CLF)].set_index('fila').loc[te]
+mayores = edad[te, 0] >= C.EDAD_MINIMA_SUBCONJUNTO
+f38 = []
+for nombre, m in [('todos', mayores), ('sin_repetidos', mayores & ~np.isin(ind['sujeto'].values[te], REPETIDOS))]:
+    f38.append({'conjunto': nombre, 'n_sujetos': int(len(set(ind['sujeto'].values[te][m]))),
+                'AUC_sistema': roc_auc_score(y[te][m], sis_all.prob.values[m]),
+                'AUC_solo_edad_LDA': roc_auc_score(y[te][m], p_edad[m])})
+f38 = pd.DataFrame(f38)
+f38.to_csv(out / 'subconjunto_38_o_mas.csv', index=False)
+ref38 = pd.read_json(C.DIR_RES / '07_control_edad' / 'subconjunto_38_o_mas.json', typ='series')
+control['dif_auc_38_09'] = float(abs(f38.AUC_sistema.iloc[0] - ref38['AUC_sistema_prueba']))
+guardar_json({'retirados': REPETIDOS, 'vector': V, 'clasificador': CLF, 'control': control}, out / 'resumen.json')
+log('control:', control)
+print(f38.round(3).to_string(index=False))
