@@ -1,0 +1,34 @@
+{
+  "Vector": "otsu_resnet + SIFT-BoVW + Sobel-Hist Global",
+  "mejores": {
+    "RF": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 1
+      },
+      "MCC_malla": 0.8344248064514199
+    },
+    "LDA": {
+      "params": {
+        "solver": "lsqr",
+        "shrinkage": 0.9
+      },
+      "MCC_malla": 0.8052802360184781
+    },
+    "QDA": {
+      "params": {
+        "reg_param": 0.9
+      },
+      "MCC_malla": 0.7975760256485356
+    },
+    "XGB": {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.001
+      },
+      "MCC_malla": 0.8174218405483307
+    }
+  }
+}

@@ -1,0 +1,193 @@
+Vector,Clasificador,params,MCC,ajustable
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 3, 'min_samples_leaf': 1}",0.7751746962089524,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 3, 'min_samples_leaf': 4}",0.7751746962089524,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 3, 'min_samples_leaf': 8}",0.7796666443601559,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 4, 'min_samples_leaf': 1}",0.7794356701730611,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 4, 'min_samples_leaf': 4}",0.7794356701730611,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 4, 'min_samples_leaf': 8}",0.7727976126543467,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 6, 'min_samples_leaf': 1}",0.7998288269791145,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 6, 'min_samples_leaf': 4}",0.7925273198846505,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 6, 'min_samples_leaf': 8}",0.7886837434901474,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 1}",0.7813360638646808,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 4}",0.7802475252358781,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 8}",0.7868570427571131,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 12, 'min_samples_leaf': 1}",0.7629269180987779,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 12, 'min_samples_leaf': 4}",0.785728493343474,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': 12, 'min_samples_leaf': 8}",0.7874108687084884,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1}",0.763662517596387,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 4}",0.7799105184550187,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 8}",0.785728493343474,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 3, 'min_samples_leaf': 1}",0.7754357710215076,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 3, 'min_samples_leaf': 4}",0.7799091831698319,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 3, 'min_samples_leaf': 8}",0.7667418941874586,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 4, 'min_samples_leaf': 1}",0.7838180493532654,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 4, 'min_samples_leaf': 4}",0.7838180493532654,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 4, 'min_samples_leaf': 8}",0.7774990877021257,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 6, 'min_samples_leaf': 1}",0.7764212124434657,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 6, 'min_samples_leaf': 4}",0.7760516682131607,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 6, 'min_samples_leaf': 8}",0.7886837434901474,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 8, 'min_samples_leaf': 1}",0.7690498916955257,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 8, 'min_samples_leaf': 4}",0.786513013702162,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 8, 'min_samples_leaf': 8}",0.7804731923443198,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 12, 'min_samples_leaf': 1}",0.7680457970242958,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 12, 'min_samples_leaf': 4}",0.785728493343474,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': 12, 'min_samples_leaf': 8}",0.7804731923443198,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 1}",0.7584612447343786,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 4}",0.77330109802345,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 8}",0.7804731923443198,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 3, 'min_samples_leaf': 1}",0.774667012637441,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 3, 'min_samples_leaf': 4}",0.7682577755038642,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 3, 'min_samples_leaf': 8}",0.7682577755038642,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 4, 'min_samples_leaf': 1}",0.785525811439063,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 4, 'min_samples_leaf': 4}",0.785525811439063,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 4, 'min_samples_leaf': 8}",0.785525811439063,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 6, 'min_samples_leaf': 1}",0.7936957790255186,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 6, 'min_samples_leaf': 4}",0.7925273198846505,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 6, 'min_samples_leaf': 8}",0.7886837434901474,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 8, 'min_samples_leaf': 1}",0.7804731923443198,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 8, 'min_samples_leaf': 4}",0.7804731923443198,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 8, 'min_samples_leaf': 8}",0.7804731923443198,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 12, 'min_samples_leaf': 1}",0.77330109802345,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 12, 'min_samples_leaf': 4}",0.7910951742430403,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': 12, 'min_samples_leaf': 8}",0.7804731923443198,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': None, 'min_samples_leaf': 1}",0.7619734126674411,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': None, 'min_samples_leaf': 4}",0.79658819051615,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,RF,"{'n_estimators': 500, 'max_depth': None, 'min_samples_leaf': 8}",0.774207703878036,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': None}",0.7165794088153037,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': 'auto'}",0.7563672559844361,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': 0.01}",0.761762363119141,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': 0.1}",0.7315473868855362,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': 0.3}",0.7181845692343246,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': 0.5}",0.7394799043411973,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': 0.7}",0.7341679071593282,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,LDA,"{'solver': 'lsqr', 'shrinkage': 0.9}",0.7606112272152071,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.01},0.7454396771814855,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.02},0.7286188905237736,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.05},0.7276297466290819,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.1},0.7279523856840899,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.3},0.7068438363266857,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.5},0.750905739503841,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.7},0.75351120668851,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.9},0.7420501182054042,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.95},0.758984441647682,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,QDA,{'reg_param': 0.99},0.7338518939758941,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.001}",0.7082275535782013,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.0025}",0.7174416014895308,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.005}",0.7565995724123937,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.01}",0.7508979340126334,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.05}",0.7427423477017226,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 1, 'learning_rate': 0.1}",0.7079150502966375,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.001}",0.7892841629725721,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.0025}",0.7892841629725721,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.005}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.01}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.05}",0.6999900764506688,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 2, 'learning_rate': 0.1}",0.6873707757921915,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.001}",0.772100185650576,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.0025}",0.7779374171993261,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.005}",0.7821964420131989,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.01}",0.7854500974710001,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.05}",0.685981061167308,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1}",0.6916382176533455,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.001}",0.7568043321543954,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.0025}",0.7790662470582068,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.005}",0.7790662470582068,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.01}",0.7666388517381828,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.05}",0.7056520027215178,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.1}",0.7148052436468714,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.001}",0.7594508467714988,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.0025}",0.7516651424424563,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.005}",0.7508463974072577,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.01}",0.7330808843681373,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.05}",0.741553793129086,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1}",0.7132617006501766,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.001}",0.712799022888347,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.0025}",0.7565995724123937,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.005}",0.7508979340126334,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.01}",0.7210732099782913,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.05}",0.708236630323466,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 1, 'learning_rate': 0.1}",0.7056546501370642,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.001}",0.7892841629725721,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.0025}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.005}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.01}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.05}",0.6816010872701822,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.1}",0.6926268545680895,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.001}",0.7779374171993261,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.0025}",0.7821964420131989,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.005}",0.7854500974710001,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.01}",0.7854500974710001,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.05}",0.6798849962171767,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.1}",0.6973782430179082,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.001}",0.7732290155094566,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.0025}",0.7749751029435841,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.005}",0.7687096144773002,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.01}",0.7431572936878454,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.05}",0.6862176174345127,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.1}",0.7129034971400755,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.001}",0.7623770774766919,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.0025}",0.7522315281959852,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.005}",0.7371609330095015,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.01}",0.7256039146103939,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.05}",0.7307383590053464,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.1}",0.7074507157923279,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.001}",0.7221648068770591,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.0025}",0.7565995724123937,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.005}",0.7145770514857179,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.01}",0.7303491529313858,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.05}",0.7180159578483527,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 1, 'learning_rate': 0.1}",0.6997515461227942,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.001}",0.7892841629725721,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.0025}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.005}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.01}",0.7829003125597787,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.05}",0.6809615386586148,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.1}",0.706284838582085,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.001}",0.7864934781631158,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.0025}",0.7779374171993261,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.005}",0.7854500974710001,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.01}",0.7666388517381828,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.05}",0.691193536520454,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.1}",0.6994142573162061,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.001}",0.7732290155094566,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.0025}",0.7687096144773002,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.005}",0.7488245620663662,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.01}",0.7194982692308518,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.05}",0.6970197871907803,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.1}",0.7129034971400755,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.001}",0.7583039125528397,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.0025}",0.7476728105281853,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.005}",0.7336629706462091,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.01}",0.7256039146103939,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.05}",0.7248924410881793,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 300, 'max_depth': 6, 'learning_rate': 0.1}",0.7132617006501766,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.001}",0.7565995724123937,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.0025}",0.7564631684772991,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.005}",0.7303491529313858,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.01}",0.728933437773534,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.05}",0.7054375883297177,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 1, 'learning_rate': 0.1}",0.6808831814481447,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.001}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.0025}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.005}",0.7932174945820089,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.01}",0.7044716456797637,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.05}",0.6901268557855655,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 2, 'learning_rate': 0.1}",0.706284838582085,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.001}",0.7821964420131989,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.0025}",0.7854500974710001,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.005}",0.772800758591923,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.01}",0.7030713004840555,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}",0.688238365920333,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.1}",0.705823494449783,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.001}",0.7749751029435841,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.0025}",0.7564753232667055,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.005}",0.7194982692308518,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.01}",0.7213207566859918,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.05}",0.6970197871907803,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.1}",0.7168412579451694,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.001}",0.7568427580856018,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.0025}",0.7395963974072578,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.005}",0.7256039146103939,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.01}",0.741553793129086,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.05}",0.7307383590053464,True
+hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global,XGB,"{'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.1}",0.7132617006501766,True

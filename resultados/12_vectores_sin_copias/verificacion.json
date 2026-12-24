@@ -1,0 +1,64 @@
+{
+  "control_rank_sum_12_originales": true,
+  "vectores_nuevos": [
+    "hsv_efficientnet + SIFT-BoVW + Sobel-Hist Global",
+    "hsv_resnet + SIFT-BoVW + Sobel-Hist Global",
+    "otsu_efficientnet + SIFT-BoVW + Sobel-Hist Global",
+    "otsu_resnet + SIFT-BoVW + Sobel-Hist Global"
+  ],
+  "copias_fuera_de_validacion": [
+    "P1",
+    "P4",
+    "P25",
+    "P14",
+    "P16"
+  ],
+  "variantes": {
+    "todos": {
+      "sujetos_validacion": 46,
+      "vector_1": "otsu_resnet + SIFT-BoVW + HOG 8x8",
+      "top3": [
+        "otsu_resnet + SIFT-BoVW + HOG 8x8",
+        "otsu_resnet + HOG 8x8",
+        "otsu_resnet + HOG 16x16"
+      ],
+      "posicion_sistema": 2,
+      "rank_sum_sistema": 36.0,
+      "mejor_nuevo": "otsu_resnet + SIFT-BoVW + Sobel-Hist Global",
+      "posicion_mejor_nuevo": 4,
+      "rank_sum_mejor_nuevo": 49.0,
+      "clasificador_1": "LDA",
+      "friedman_vectores_lda": {
+        "p": 6.030080600368922e-05,
+        "W": 0.11715353998311459
+      },
+      "wilcoxon_sistema_vs_mejor_nuevo_lda": {
+        "mediana_dif": 0.026280393879489328,
+        "p": 0.08297978868920647
+      }
+    },
+    "sin_copias_validacion": {
+      "sujetos_validacion": 41,
+      "vector_1": "otsu_resnet + SIFT-BoVW + HOG 8x8",
+      "top3": [
+        "otsu_resnet + SIFT-BoVW + HOG 8x8",
+        "otsu_resnet + HOG 8x8",
+        "otsu_resnet + HOG 16x16"
+      ],
+      "posicion_sistema": 2,
+      "rank_sum_sistema": 37.0,
+      "mejor_nuevo": "otsu_resnet + SIFT-BoVW + Sobel-Hist Global",
+      "posicion_mejor_nuevo": 4,
+      "rank_sum_mejor_nuevo": 52.0,
+      "clasificador_1": "LDA",
+      "friedman_vectores_lda": {
+        "p": 2.813541693687296e-05,
+        "W": 0.1221321755909312
+      },
+      "wilcoxon_sistema_vs_mejor_nuevo_lda": {
+        "mediana_dif": 0.03180542911782813,
+        "p": 0.08297978868920647
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "vector": "otsu_resnet + HOG 8x8",
+  "clasificadores": [
+    "LDA",
+    "QDA"
+  ],
+  "diferencia_maxima": {
+    "F1": 1.1102230246251565e-16,
+    "MCC": 1.1102230246251565e-16,
+    "AUC-ROC": 1.1102230246251565e-16
+  },
+  "reproduce": true
+}
